@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="小满 MK-01 信件精灵表情库">
+  <rect width="1200" height="360" fill="#F7F2E7"/>
+
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF8F0"/>
+      <stop offset="1" stop-color="#F1EBDD"/>
+    </linearGradient>
+    <g id="xm-letter-base">
+      <path d="M76 226 C76 210 94 202 128 202 C162 202 180 210 180 226 L180 248 L76 248 Z" fill="url(#paper)" stroke="#E4DAC6" stroke-width="1.5"/>
+      <path d="M100 210 L128 232 L156 210 L156 222 L128 244 L100 222 Z" fill="#17594A"/>
+      <rect x="112" y="188" width="32" height="20" rx="7" fill="#0F4A3C"/>
+      <rect x="52" y="44" width="152" height="158" rx="24" fill="url(#paper)" stroke="#E4DAC6" stroke-width="1.8"/>
+      <path d="M52 74 L128 18 L204 74" fill="#FBF8F0" stroke="#E4DAC6" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M52 74 L128 130 L204 74" fill="none" stroke="#E4DAC6" stroke-width="1.8" opacity="0.6"/>
+      <path d="M52 74 L52 196 M204 74 L204 196" stroke="#E4DAC6" stroke-width="1.5" opacity="0.4"/>
+      <rect x="78" y="96" width="100" height="80" rx="6" fill="#F7F2E7"/>
+      <rect x="83" y="101" width="90" height="70" rx="5" fill="#0E2B25" stroke="#F7F2E7" stroke-width="5" stroke-dasharray="1 9" stroke-linecap="round"/>
+      <circle cx="200" cy="166" r="16" fill="#B5432E"/>
+      <circle cx="200" cy="166" r="16" fill="none" stroke="#8E3323" stroke-width="1.5"/>
+      <rect x="193" y="162" width="14" height="9" rx="1.2" fill="#F7F2E7"/>
+      <path d="M193 162 L200 167 L207 162" fill="none" stroke="#B5432E" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M192 56 L206 24" stroke="#0F4A3C" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="206" cy="24" r="3.5" fill="#D9A441"/>
+    </g>
+  </defs>
+
+  <text x="40" y="38" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="600" fill="#17594A">小满 · 表情库</text>
+  <text x="40" y="60" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#8A8F98">一张会看信的脸：情绪在邮票里，旗子是状态</text>
+
+  <!-- 平静 -->
+  <g transform="translate(30,80) scale(0.7)">
+    <use xlink:href="#xm-letter-base" href="#xm-letter-base"/>
+    <g transform="rotate(75 206 24)"><path d="M206 24 L230 32 L225 46 L201 38 Z" fill="#B5432E"/></g>
+    <path d="M100 118 Q111 114 122 118" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <path d="M134 118 Q145 114 156 118" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <rect x="100" y="128" width="20" height="8" rx="4" fill="#D9A441"/>
+    <rect x="136" y="128" width="20" height="8" rx="4" fill="#D9A441"/>
+    <path d="M117 152 Q128 157 139 152" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <text x="100" y="308" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#17594A">平静</text>
+
+  <!-- 思考 -->
+  <g transform="translate(230,80) scale(0.7)">
+    <use xlink:href="#xm-letter-base" href="#xm-letter-base"/>
+    <g transform="rotate(35 206 24)"><path d="M206 24 L230 32 L225 46 L201 38 Z" fill="#B5432E"/></g>
+    <path d="M100 116 Q111 111 122 117" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <path d="M134 119 Q145 115 156 119" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <rect x="102" y="124" width="18" height="7" rx="3.5" fill="#D9A441"/>
+    <rect x="136" y="126" width="18" height="7" rx="3.5" fill="#D9A441"/>
+    <path d="M118 153 L138 151" fill="none" stroke="#D9A441" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <text x="300" y="308" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#17594A">思考</text>
+
+  <!-- 警觉 -->
+  <g transform="translate(430,80) scale(0.7)">
+    <use xlink:href="#xm-letter-base" href="#xm-letter-base"/>
+    <g transform="rotate(0 206 24)"><path d="M206 24 L230 32 L225 46 L201 38 Z" fill="#B5432E"/></g>
+    <path d="M100 112 Q111 107 122 112" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+    <path d="M134 112 Q145 107 156 112" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+    <rect x="98" y="124" width="24" height="12" rx="5.5" fill="#D9A441"/>
+    <rect x="134" y="124" width="24" height="12" rx="5.5" fill="#D9A441"/>
+    <ellipse cx="128" cy="152" rx="4" ry="5" fill="#D9A441"/>
+  </g>
+  <text x="500" y="308" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#17594A">警觉</text>
+
+  <!-- 专注 -->
+  <g transform="translate(630,80) scale(0.7)">
+    <use xlink:href="#xm-letter-base" href="#xm-letter-base"/>
+    <g transform="rotate(45 206 24)"><path d="M206 24 L230 32 L225 46 L201 38 Z" fill="#B5432E"/></g>
+    <path d="M100 120 Q111 116 122 120" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <path d="M134 120 Q145 116 156 120" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <rect x="100" y="130" width="20" height="6" rx="3" fill="#D9A441"/>
+    <rect x="136" y="130" width="20" height="6" rx="3" fill="#D9A441"/>
+    <path d="M118 152 L138 152" fill="none" stroke="#D9A441" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <text x="700" y="308" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#17594A">专注</text>
+
+  <!-- 柔和 -->
+  <g transform="translate(830,80) scale(0.7)">
+    <use xlink:href="#xm-letter-base" href="#xm-letter-base"/>
+    <g transform="rotate(72 206 24)"><path d="M206 24 L230 32 L225 46 L201 38 Z" fill="#B5432E"/></g>
+    <path d="M100 118 Q111 113 122 118" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <path d="M134 118 Q145 113 156 118" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <path d="M100 130 Q110 138 120 130" fill="none" stroke="#D9A441" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M136 130 Q146 138 156 130" fill="none" stroke="#D9A441" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M117 151 Q128 159 139 151" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <text x="900" y="308" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#17594A">柔和</text>
+
+  <!-- 认错 -->
+  <g transform="translate(1030,80) scale(0.7) rotate(-4 128 128)">
+    <use xlink:href="#xm-letter-base" href="#xm-letter-base"/>
+    <g transform="rotate(90 206 24)"><path d="M206 24 L230 32 L225 46 L201 38 Z" fill="#B5432E" opacity="0.85"/></g>
+    <path d="M100 116 Q111 113 122 118" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <path d="M134 118 Q145 113 156 116" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+    <path d="M100 128 L120 134" stroke="#D9A441" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M136 134 L156 128" stroke="#D9A441" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M117 154 Q128 149 139 154" fill="none" stroke="#D9A441" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <text x="1100" y="308" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#17594A">认错</text>
+</svg>

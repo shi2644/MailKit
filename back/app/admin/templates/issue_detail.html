@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}问题汇报 · {{ report.user_label }} · MailKit Admin{% endblock %}
+{% block content %}
+  <a class="back-link" href="/admin/issues">← 问题汇报</a>
+
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Issue Report</p>
+      <h1>{{ report.user_label }}</h1>
+      <p class="page-sub">
+        {{ report.login_email or "—" }}
+        <span class="dot-sep">·</span>
+        {{ ISSUE_SOURCE_LABELS.get(report.source, report.source) }}
+        <span class="dot-sep">·</span>
+        提交于 {{ report.created_at|dt }}
+        <span class="dot-sep">·</span>
+        <span class="badge badge-{{ 'warn' if report.status == 'open' else ('ok' if report.status == 'resolved' else 'danger') }}">{{ ISSUE_STATUS_LABELS.get(report.status, report.status) }}</span>
+      </p>
+    </div>
+    {% if report.session_id %}
+      <a class="button button-ghost" href="/admin/chats/{{ report.session_id }}">查看原会话</a>
+    {% endif %}
+  </header>
+
+  {% if saved %}
+    <p class="form-note form-note--ok">处理结果已保存。</p>
+  {% endif %}
+
+  <section class="panel">
+    <header class="panel-head">
+      <h2>问题原文</h2>
+      <button class="button button-ghost button-sm" type="button" data-copy-target="issue-text">复制问题</button>
+    </header>
+    <div class="issue-text" id="issue-text">{{ report.issue_text }}</div>
+  </section>
+
+  <section class="panel panel-flush">
+    <header class="panel-head">
+      <h2>反馈时的对话快照</h2>
+      <span class="muted small">{{ report.message_count }} 条消息</span>
+    </header>
+    {% if report.summary %}
+      <details class="chat-summary">
+        <summary>会话摘要</summary>
+        <p>{{ report.summary }}</p>
+      </details>
+    {% endif %}
+    <div class="chat-thread__list">
+      {% for message in report.messages %}
+        <article class="chat-message chat-message--{{ message.role }}">
+          <span class="chat-avatar chat-avatar--{{ message.role }}" aria-hidden="true">
+            {% if message.role == "assistant" %}AI{% else %}{{ report.user_label[0] }}{% endif %}
+          </span>
+          <div class="chat-message__main">
+            <header class="chat-message__head">
+              <span class="chat-role chat-role--{{ message.role }}">{{ CHAT_ROLE_LABELS.get(message.role, message.role) }}</span>
+              {% if message.created_at %}<span class="chat-time">{{ message.created_at }}</span>{% endif %}
+              {% if message.task %}
+                <span class="chip chip-sm">{{ message.task }}{% if message.action and message.action != "none" %}/{{ message.action }}{% endif %}</span>
+              {% endif %}
+            </header>
+            <div class="chat-message__body">{{ message.text }}</div>
+          </div>
+        </article>
+      {% else %}
+        <div class="empty"><p>反馈时还没有可用的对话上下文。</p></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if report.trace %}
+    <section class="panel">
+      <header class="panel-head">
+        <h2>上一轮 Agent 轨迹</h2>
+        <span class="muted small">{{ report.trace.route_source or "—" }}</span>
+      </header>
+      <div class="info-grid">
+        <div><span>任务 / 动作</span><strong>{{ report.trace.task }}/{{ report.trace.action }}</strong></div>
+        <div><span>置信度</span><strong>{{ "%.2f"|format(report.trace.confidence or 0) }}</strong></div>
+        <div><span>模型调用</span><strong>{{ report.trace.llm_calls|length }} 轮</strong></div>
+      </div>
+      {% if report.trace.reason %}
+        <p class="muted small issue-trace-reason">判断依据：{{ report.trace.reason }}</p>
+      {% endif %}
+      <details class="raw">
+        <summary>展开查看轨迹快照 JSON</summary>
+        <pre>{{ report.trace|tojson(indent=2) }}</pre>
+      </details>
+    </section>
+  {% endif %}
+
+  <section class="panel">
+    <header class="panel-head">
+      <h2>处理记录</h2>
+      {% if report.resolved_at %}<span class="muted small">处理于 {{ report.resolved_at|dt }}</span>{% endif %}
+    </header>
+    <form method="post" action="/admin/issues/{{ report.id }}" class="issue-form">
+      <label for="issue-status">处理状态</label>
+      <select id="issue-status" name="status">
+        {% for key in status_options %}
+          <option value="{{ key }}"{% if report.status == key %} selected{% endif %}>{{ ISSUE_STATUS_LABELS.get(key, key) }}</option>
+        {% endfor %}
+      </select>
+      <label for="issue-note">管理员备注 / 分析结论</label>
+      <textarea
+        id="issue-note"
+        name="admin_note"
+        rows="5"
+        maxlength="4000"
+        placeholder="例如：日期解析把「下周三」理解成了本周三；同类问题已合并到提示词修正。"
+      >{{ report.admin_note or "" }}</textarea>
+      <div class="annotation-actions">
+        <span class="muted small">备注只在后台保存，不返回给用户。</span>
+        <button class="button button-primary" type="submit">保存处理结果</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}

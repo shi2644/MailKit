@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}日志 · MailKit Admin{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Logs</p>
+      <h1>组件日志</h1>
+      <p class="page-sub">按组件查看容器最近日志；每个日志页面都附带该组件的阅读说明。</p>
+    </div>
+  </header>
+
+  <section class="db-grid">
+    {% for component in components %}
+      <a class="db-card" href="/admin/logs/{{ component.key }}">
+        <div class="db-card-head">
+          <strong>{{ component.name }}</strong>
+          <span class="count-pill">cove-{{ component.service }}</span>
+        </div>
+        <p class="db-card-comment">{{ component.summary }}</p>
+        <span class="db-card-foot">查看日志 ›</span>
+      </a>
+    {% endfor %}
+  </section>
+{% endblock %}

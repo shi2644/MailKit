@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="600" height="700" role="img" aria-label="小满 MK-01 邮戳守门机概念图">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1F6F1"/>
+      <stop offset="1" stop-color="#E4EDE6"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="300" cy="350" r="270" fill="url(#paper)"/>
+  <circle cx="300" cy="350" r="270" fill="none" stroke="#D8E4DA" stroke-width="2"/>
+  <ellipse cx="300" cy="606" rx="150" ry="14" fill="#0F4A3C" opacity="0.08"/>
+
+  <!-- 悬浮底座 -->
+  <ellipse cx="300" cy="570" rx="120" ry="30" fill="#0F4A3C"/>
+  <ellipse cx="300" cy="556" rx="104" ry="24" fill="#1D6B56"/>
+  <ellipse cx="300" cy="556" rx="80" ry="17" fill="none" stroke="#D9A441" stroke-width="5" opacity="0.8"/>
+  <ellipse cx="300" cy="548" rx="58" ry="8" fill="#D9A441" opacity="0.16"/>
+
+  <!-- 身体 -->
+  <path d="M300 238 C 362 238 392 270 395 312 L408 500 C410 528 382 545 300 545 C218 545 190 528 192 500 L205 312 C208 270 238 238 300 238 Z" fill="#17594A"/>
+  <path d="M205 312 L192 500 C190 528 218 545 300 545 L300 528 C245 528 212 515 214 495 L226 312 Z" fill="#0F4A3C" opacity="0.12"/>
+  <path d="M214 300 L386 300" stroke="#0F4A3C" stroke-width="2" opacity="0.2"/>
+
+  <!-- 胸前奶油面板 -->
+  <rect x="235" y="312" width="130" height="168" rx="24" fill="#F7F2E7"/>
+  <rect x="260" y="320" width="80" height="28" rx="3" fill="#FBF8F0" stroke="#D9CDB8" stroke-width="2"/>
+  <path d="M260 322 L300 342 L340 322" fill="none" stroke="#D9CDB8" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="300" cy="332" r="5" fill="#B5432E"/>
+  <rect x="252" y="338" width="96" height="14" rx="7" fill="#0F4A3C"/>
+
+  <circle cx="300" cy="404" r="16" fill="#B5432E"/>
+  <circle cx="300" cy="404" r="8" fill="none" stroke="#F7F2E7" stroke-width="3"/>
+  <circle cx="300" cy="404" r="3" fill="#F7F2E7"/>
+
+  <text x="300" y="452" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" letter-spacing="2" fill="#8A8F98">MK-01</text>
+
+  <!-- 左臂：拿着信 -->
+  <circle cx="205" cy="340" r="16" fill="#0F4A3C"/>
+  <path d="M205 340 L172 378" stroke="#17594A" stroke-width="26" stroke-linecap="round"/>
+  <circle cx="172" cy="378" r="13" fill="#0F4A3C"/>
+  <path d="M172 378 L158 408" stroke="#17594A" stroke-width="24" stroke-linecap="round"/>
+  <g transform="translate(0,-26) rotate(-8 130 435)">
+    <rect x="90" y="408" width="80" height="54" rx="5" fill="#FBF8F0" stroke="#D9CDB8" stroke-width="2"/>
+    <path d="M90 410 L130 436 L170 410" fill="none" stroke="#D9CDB8" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="130" cy="434" r="6" fill="#B5432E"/>
+  </g>
+  <path d="M158 408 L149 402 M158 408 L153 417" stroke="#F7F2E7" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- 右臂：拿着火漆印章 -->
+  <circle cx="395" cy="340" r="16" fill="#0F4A3C"/>
+  <path d="M395 340 L433 370" stroke="#17594A" stroke-width="26" stroke-linecap="round"/>
+  <circle cx="433" cy="370" r="13" fill="#0F4A3C"/>
+  <path d="M433 370 L448 398" stroke="#17594A" stroke-width="24" stroke-linecap="round"/>
+  <path d="M448 398 L448 416" stroke="#0F4A3C" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="448" cy="432" r="17" fill="#B5432E"/>
+  <rect x="441" y="428" width="14" height="9" rx="1.5" fill="#F7F2E7"/>
+  <path d="M441 428 L448 433 L455 428" fill="none" stroke="#B5432E" stroke-width="1.5" stroke-linejoin="round"/>
+
+  <!-- 机械信箱旗 -->
+  <path d="M398 310 L430 225" stroke="#0F4A3C" stroke-width="8" stroke-linecap="round"/>
+  <path d="M430 225 L478 241 L468 271 L422 255 Z" fill="#B5432E"/>
+  <circle cx="430" cy="225" r="6" fill="#0F4A3C"/>
+
+  <!-- 颈部 -->
+  <rect x="280" y="208" width="40" height="38" rx="10" fill="#0F4A3C"/>
+
+  <!-- 邮戳表盘头 -->
+  <circle cx="300" cy="155" r="100" fill="#0F4A3C"/>
+  <circle cx="300" cy="155" r="86" fill="#F7F2E7"/>
+  <circle cx="300" cy="155" r="92" fill="none" stroke="#D9A441" stroke-width="2.5" opacity="0.55"/>
+
+  <!-- 屏幕窗：它的脸 -->
+  <rect x="246" y="120" width="108" height="68" rx="24" fill="#0E2B25"/>
+  <rect x="272" y="141" width="20" height="8" rx="4" fill="#D9A441"/>
+  <rect x="308" y="141" width="20" height="8" rx="4" fill="#D9A441"/>
+  <rect x="282" y="158" width="24" height="3" rx="1.5" fill="#D9A441" opacity="0.55"/>
+  <circle cx="316" cy="159.5" r="1.5" fill="#D9A441" opacity="0.55"/>
+
+  <!-- 邮戳波纹与日期 -->
+  <g fill="none" stroke="#17594A" stroke-width="2.2" opacity="0.28" stroke-linecap="round">
+    <path d="M258 200 Q270 194 282 200 T306 200 T330 200"/>
+    <path d="M258 208 Q270 202 282 208 T306 208 T330 208"/>
+    <path d="M258 216 Q270 210 282 216 T306 216 T330 216"/>
+  </g>
+  <text x="300" y="236" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" letter-spacing="3" fill="#17594A" opacity="0.5">09·20</text>
+
+  <!-- 侧传感器 -->
+  <circle cx="202" cy="155" r="5" fill="#D9A441" opacity="0.65"/>
+  <circle cx="398" cy="155" r="5" fill="#D9A441" opacity="0.65"/>
+
+  <!-- 思维火花 -->
+  <path d="M500 120 L505 135 L520 140 L505 145 L500 160 L495 145 L480 140 L495 135 Z" fill="#D9A441" opacity="0.85"/>
+</svg>

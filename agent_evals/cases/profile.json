@@ -1,0 +1,75 @@
+[
+  {
+    "name": "查看画像结构",
+    "turns": [
+      {
+        "text": "我的画像",
+        "expect": {
+          "task": "profile",
+          "action": "query",
+          "contains": [
+            "角色",
+            "喜欢"
+          ]
+        }
+      }
+    ],
+    "category": "profile"
+  },
+  {
+    "name": "更新身份",
+    "turns": [
+      {
+        "text": "我是计算机专业的学生",
+        "expect": {
+          "task": "profile",
+          "action": "update"
+        }
+      }
+    ],
+    "category": "profile"
+  },
+  {
+    "name": "删除画像项",
+    "turns": [
+      {
+        "text": "音乐、rap 这几个删掉",
+        "expect": {
+          "task": "profile",
+          "action": "delete",
+          "contains": [
+            "画像"
+          ]
+        }
+      }
+    ],
+    "category": "profile"
+  },
+  {
+    "name": "同义偏好冲突",
+    "turns": [
+      {
+        "text": "我不喜欢唱歌跳舞",
+        "expect": {
+          "task": "profile",
+          "action": "update"
+        }
+      }
+    ],
+    "category": "profile"
+  },
+  {
+    "name": "询问我是谁",
+    "turns": [
+      {
+        "text": "我是谁",
+        "expect": {
+          "contains": [
+            "你是"
+          ]
+        }
+      }
+    ],
+    "category": "profile"
+  }
+]

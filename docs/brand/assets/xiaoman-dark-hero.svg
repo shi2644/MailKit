@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="600" height="700" role="img" aria-label="小满 MK-01 暗黑科技守门 AI">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="38%" r="60%">
+      <stop offset="0" stop-color="#123B31" stop-opacity="0.9"/>
+      <stop offset="0.55" stop-color="#0A1714" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#050807" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B2421"/>
+      <stop offset="0.45" stop-color="#0D1412"/>
+      <stop offset="1" stop-color="#060A09"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B201B"/>
+      <stop offset="0.5" stop-color="#0A1512"/>
+      <stop offset="1" stop-color="#040807"/>
+    </linearGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0 L0 0 0 56" fill="none" stroke="#1E4A3D" stroke-width="0.6" opacity="0.22"/>
+    </pattern>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="12" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="600" height="700" fill="#060908"/>
+  <rect width="600" height="700" fill="url(#grid)"/>
+  <rect width="600" height="700" fill="url(#bgGlow)"/>
+
+  <!-- 邮戳光环 -->
+  <g filter="url(#softGlow)" opacity="0.7">
+    <circle cx="300" cy="210" r="152" fill="none" stroke="#2AD6A0" stroke-width="2" opacity="0.55"/>
+    <circle cx="300" cy="210" r="138" fill="none" stroke="#E8B04B" stroke-width="1.2" stroke-dasharray="3 10" opacity="0.55"/>
+  </g>
+  <g opacity="0.65">
+    <path d="M300 58 L300 72 M300 348 L300 362 M148 210 L162 210 M438 210 L452 210" stroke="#2AD6A0" stroke-width="2" stroke-linecap="round"/>
+    <path d="M188 98 L198 108 M402 312 L412 322 M412 98 L402 108 M198 312 L188 322" stroke="#2AD6A0" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+  </g>
+  <text x="300" y="52" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" letter-spacing="4" fill="#6FE3B0" opacity="0.65">MK·01</text>
+
+  <!-- 悬浮头部 -->
+  <path d="M210 152 C210 104 250 82 300 82 C350 82 390 104 390 152 L390 228 C390 272 350 292 300 292 C250 292 210 272 210 228 Z" fill="url(#metal)" stroke="#2AD6A0" stroke-width="1.2" opacity="0.95"/>
+  <path d="M226 160 C226 120 258 102 300 102 C342 102 374 120 374 160 L374 222 C374 256 342 272 300 272 C258 272 226 256 226 222 Z" fill="url(#glass)" stroke="#123B31" stroke-width="2"/>
+
+  <!-- 面罩反光 -->
+  <path d="M246 126 C270 112 330 112 354 126" fill="none" stroke="#6FE3B0" stroke-width="2" stroke-linecap="round" opacity="0.22"/>
+
+  <!-- 眼睛 -->
+  <g filter="url(#glow)">
+    <rect x="254" y="184" width="26" height="9" rx="4.5" fill="#E8B04B"/>
+    <rect x="320" y="184" width="26" height="9" rx="4.5" fill="#E8B04B"/>
+  </g>
+  <rect x="258" y="186" width="7" height="3" rx="1.5" fill="#FFF4D6" opacity="0.8"/>
+  <rect x="324" y="186" width="7" height="3" rx="1.5" fill="#FFF4D6" opacity="0.8"/>
+
+  <!-- 嘴 / 状态线 -->
+  <path d="M286 220 Q300 226 314 220" fill="none" stroke="#E8B04B" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- 火漆核心 -->
+  <g filter="url(#glow)">
+    <circle cx="398" cy="214" r="13" fill="#B5432E"/>
+  </g>
+  <circle cx="398" cy="214" r="13" fill="none" stroke="#FF7A5C" stroke-width="1.5" opacity="0.7"/>
+  <rect x="391" y="210" width="14" height="9" rx="1.2" fill="#F7F2E7"/>
+  <path d="M391 210 L398 215 L405 210" fill="none" stroke="#B5432E" stroke-width="1.3" stroke-linejoin="round"/>
+
+  <!-- 颈部光桥 -->
+  <path d="M300 292 L300 318" stroke="#2AD6A0" stroke-width="4" stroke-linecap="round" filter="url(#glow)" opacity="0.8"/>
+
+  <!-- 悬浮胸腔 -->
+  <rect x="234" y="318" width="132" height="162" rx="36" fill="url(#metal)" stroke="#2AD6A0" stroke-width="1.1"/>
+  <rect x="248" y="332" width="104" height="134" rx="26" fill="#08100E" stroke="#123B31" stroke-width="1.5"/>
+
+  <!-- 投信口与全息信 -->
+  <g opacity="0.9">
+    <rect x="264" y="338" width="72" height="26" rx="2" fill="#F7F2E7" fill-opacity="0.08" stroke="#6FE3B0" stroke-width="1.2"/>
+    <path d="M264 340 L300 360 L336 340" fill="none" stroke="#6FE3B0" stroke-width="1.2" stroke-linejoin="round" opacity="0.8"/>
+    <circle cx="300" cy="356" r="4" fill="#B5432E"/>
+  </g>
+  <rect x="258" y="368" width="84" height="8" rx="4" fill="#071A14" stroke="#2AD6A0" stroke-width="1.2" filter="url(#glow)" opacity="0.9"/>
+
+  <!-- 火漆按钮 -->
+  <g filter="url(#glow)"><circle cx="300" cy="418" r="15" fill="#B5432E"/></g>
+  <circle cx="300" cy="418" r="15" fill="none" stroke="#FF7A5C" stroke-width="1.4" opacity="0.7"/>
+  <circle cx="300" cy="418" r="7" fill="none" stroke="#F7F2E7" stroke-width="2.4"/>
+
+  <text x="300" y="462" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" letter-spacing="2.5" fill="#6FE3B0" opacity="0.55">MK-01</text>
+
+  <!-- 左臂：全息信 -->
+  <path d="M238 370 L206 420" stroke="#1B2421" stroke-width="12" stroke-linecap="round"/>
+  <path d="M206 420 L196 452" stroke="#1B2421" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="238" cy="370" r="5" fill="#2AD6A0" filter="url(#glow)"/>
+  <circle cx="206" cy="420" r="4.5" fill="#2AD6A0" filter="url(#glow)"/>
+  <rect x="192" y="448" width="18" height="16" rx="7" fill="#0D1412" stroke="#2AD6A0" stroke-width="1.2"/>
+  <g opacity="0.8">
+    <rect x="146" y="430" width="62" height="40" rx="2" fill="#F7F2E7" fill-opacity="0.06" stroke="#6FE3B0" stroke-width="1.1" transform="rotate(-8 177 450)"/>
+    <path d="M148 433 L177 453 L208 433" fill="none" stroke="#6FE3B0" stroke-width="1.1" stroke-linejoin="round" transform="rotate(-8 177 450)"/>
+  </g>
+
+  <!-- 右臂：火漆印章 -->
+  <path d="M362 370 L394 420" stroke="#1B2421" stroke-width="12" stroke-linecap="round"/>
+  <path d="M394 420 L404 452" stroke="#1B2421" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="362" cy="370" r="5" fill="#2AD6A0" filter="url(#glow)"/>
+  <circle cx="394" cy="420" r="4.5" fill="#2AD6A0" filter="url(#glow)"/>
+  <rect x="390" y="448" width="18" height="16" rx="7" fill="#0D1412" stroke="#2AD6A0" stroke-width="1.2"/>
+  <path d="M404 462 L404 474" stroke="#0F4A3C" stroke-width="7" stroke-linecap="round"/>
+  <g filter="url(#glow)"><circle cx="404" cy="488" r="13" fill="#B5432E"/></g>
+  <circle cx="404" cy="488" r="13" fill="none" stroke="#FF7A5C" stroke-width="1.4" opacity="0.7"/>
+  <rect x="397" y="484" width="14" height="9" rx="1.2" fill="#F7F2E7"/>
+  <path d="M397 484 L404 489 L411 484" fill="none" stroke="#B5432E" stroke-width="1.3" stroke-linejoin="round"/>
+
+  <!-- 悬浮环 -->
+  <g filter="url(#softGlow)" opacity="0.75">
+    <ellipse cx="300" cy="552" rx="106" ry="22" fill="none" stroke="#2AD6A0" stroke-width="2"/>
+    <ellipse cx="300" cy="552" rx="78" ry="14" fill="none" stroke="#E8B04B" stroke-width="1.2" stroke-dasharray="2 8" opacity="0.7"/>
+  </g>
+  <ellipse cx="300" cy="584" rx="70" ry="8" fill="#2AD6A0" opacity="0.08" filter="url(#softGlow)"/>
+
+  <!-- 漂浮粒子 -->
+  <circle cx="470" cy="120" r="2" fill="#6FE3B0" opacity="0.7"/>
+  <circle cx="132" cy="180" r="1.6" fill="#E8B04B" opacity="0.6"/>
+  <circle cx="478" cy="360" r="1.8" fill="#6FE3B0" opacity="0.5"/>
+  <circle cx="126" cy="430" r="1.4" fill="#E8B04B" opacity="0.5"/>
+</svg>

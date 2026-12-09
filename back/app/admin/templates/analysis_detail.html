@@ -1,0 +1,481 @@
+{% extends "base.html" %}
+{% block title %}{{ detail.subject }} · MailKit Admin{% endblock %}
+{% block content %}
+  <a class="back-link" href="/admin/analyses?user_id={{ detail.user_id }}">← 该用户的邮件</a>
+  <a class="back-link" href="/admin/analyses">全部邮件</a>
+
+  <header class="detail-head">
+    <div class="detail-title">
+      <p class="eyebrow">Mail Detail</p>
+      <h1>{{ detail.subject }}</h1>
+      <p class="meta-line">
+        <span>{{ detail.sender }}</span>
+        <span class="dot-sep">→</span>
+        <span>{{ detail.recipients|join(", ") if detail.recipients else detail.mailbox_address }}</span>
+      </p>
+      <p class="meta-line muted small">
+        <span>{{ detail.received_at|dt }}</span>
+        <span class="dot-sep">·</span>
+        <span>{{ detail.mailbox_provider }} · {{ detail.mailbox_address }}</span>
+        <span class="dot-sep">·</span>
+        <span>{{ STATUS_LABELS.get(detail.status, detail.status) }}</span>
+        {% if detail.analysis_source %}
+          <span class="dot-sep">·</span>
+          <span>{{ ANALYSIS_SOURCE_LABELS.get(detail.analysis_source, detail.analysis_source) }}</span>
+        {% endif %}
+        {% if detail.attachments %}
+          <span class="dot-sep">·</span>
+          <span>{{ detail.attachments|length }} 个附件</span>
+        {% endif %}
+      </p>
+      {% if detail.archive_reason_text %}
+        <p class="meta-line muted small">归档理由：{{ detail.archive_reason_text }}</p>
+      {% endif %}
+    </div>
+    <a class="button button-ghost" href="/admin/users/{{ detail.user_id }}">
+      <span class="avatar avatar-xs">{{ detail.user_display_name[0]|upper }}</span>
+      {{ detail.user_display_name }}
+    </a>
+  </header>
+
+  <div class="detail-grid">
+    <div class="detail-main">
+      <section class="panel">
+        <header class="panel-head">
+          <h2>原始邮件</h2>
+          <button class="button button-ghost button-sm" type="button" data-copy-target="email-body">复制正文</button>
+        </header>
+        {% if detail.body_html %}
+          <div class="email-html" id="email-body">{{ detail.body_html|safe }}</div>
+        {% elif detail.body_text %}
+          <pre class="email-text" id="email-body">{{ detail.body_text }}</pre>
+        {% else %}
+          <p class="muted" id="email-body">这封邮件没有正文。</p>
+        {% endif %}
+      </section>
+
+      <div class="analysis-compare{% if not (detail.assessment and detail.assessment.analysis_json) %} is-single{% endif %}">
+      {% if detail.assessment and detail.assessment.analysis_json %}
+        <section class="panel">
+          <header class="panel-head">
+            <h2>大模型返回 JSON</h2>
+            <span class="muted small">完整研判结构</span>
+          </header>
+          <details class="raw raw--mail">
+            <summary>展开查看完整 JSON</summary>
+            <pre>{{ detail.assessment.analysis_json|tojson(indent=2) }}</pre>
+          </details>
+        </section>
+      {% elif detail.assessment and (detail.assessment.reasoning_steps or detail.assessment.reasons or detail.assessment.extracted) %}
+        <section class="panel">
+          <header class="panel-head"><h2>原始 JSON</h2></header>
+          <details class="raw raw--mail">
+            <summary>展开查看</summary>
+            <pre>{{ {"reasons": detail.assessment.reasons, "extracted": detail.assessment.extracted, "reasoning_steps": detail.assessment.reasoning_steps}|tojson(indent=2) }}</pre>
+          </details>
+        </section>
+      {% endif %}
+
+      {% if detail.assessment %}
+        <section class="panel annotation-panel" id="annotations">
+          <header class="panel-head">
+            <h2>分析改进建议</h2>
+            <div class="learning-actions">
+              <span class="count-pill">{{ detail.annotations|length }}</span>
+              <a class="button button-ghost button-sm" href="/admin/learning?email_id={{ detail.email_id }}#gold">加入数据学习</a>
+            </div>
+          </header>
+          <p class="muted small annotation-intro">
+            写下当前 JSON 哪里判断错了、应该怎么改。提交时会同时保存当前完整 JSON 快照，
+            作为后续调整 skill 的标注数据。
+          </p>
+
+          {% if annotation_saved %}
+            <p class="form-note form-note--ok">建议已保存，已记录当前 JSON 快照。</p>
+          {% elif annotation_error == "empty" %}
+            <p class="form-note form-note--error">建议内容不能为空。</p>
+          {% endif %}
+
+          <form method="post" action="/admin/analyses/{{ detail.email_id }}/annotations" class="annotation-form">
+            <label for="annotation-suggestion">针对当前 JSON 的改进建议</label>
+            <textarea
+              id="annotation-suggestion"
+              name="suggestion"
+              rows="5"
+              maxlength="4000"
+              required
+              placeholder="例如：times 把报名截止时间误标成了活动时间；precautions 应补充「着装要求」；links 的 description 与链接对应错了……"
+            ></textarea>
+            <div class="annotation-actions">
+              <span class="muted small">建议尽量写明字段路径、错误表现和期望结果。</span>
+              <button class="button button-primary" type="submit">保存建议</button>
+            </div>
+          </form>
+
+          {% if detail.annotations %}
+            <div class="annotation-list">
+              {% for annotation in detail.annotations %}
+                <article class="annotation-item">
+                  <p class="annotation-text">{{ annotation.suggestion }}</p>
+                  <p class="annotation-meta muted small">
+                    {{ annotation.created_at|dt }} · {{ annotation.admin_email }}
+                    {% if annotation.prompt_version %} · {{ annotation.prompt_version }}{% endif %}
+                  </p>
+                  {% if annotation.analysis_json %}
+                    <details class="annotation-json">
+                      <summary>查看标注时的 JSON 快照</summary>
+                      <pre>{{ annotation.analysis_json|tojson(indent=2) }}</pre>
+                    </details>
+                  {% endif %}
+                </article>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="muted small annotation-empty">还没有建议。</p>
+          {% endif %}
+        </section>
+      {% endif %}
+      </div>
+
+      {% if detail.attachments %}
+        <section class="panel">
+          <header class="panel-head">
+            <h2>附件</h2>
+            <span class="count-pill">{{ detail.attachments|length }}</span>
+          </header>
+          <div class="attachment-grid">
+            {% for file in detail.attachments %}
+              <article class="attachment-card">
+                {% if file.is_image %}
+                  <button class="attachment-thumb" type="button" data-lightbox="/admin/attachments/{{ file.id }}" data-lightbox-title="{{ file.filename }}">
+                    <img src="/admin/attachments/{{ file.id }}" alt="{{ file.filename }}" loading="lazy">
+                  </button>
+                {% else %}
+                  <div class="attachment-thumb attachment-file" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+                  </div>
+                {% endif %}
+                <div class="attachment-meta">
+                  <strong title="{{ file.filename }}">{{ file.filename }}</strong>
+                  <span>{{ file.content_type }} · {{ file.size_bytes|filesize }}</span>
+                </div>
+                <a class="text-link" href="/admin/attachments/{{ file.id }}" download>下载</a>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+    </div>
+
+    <aside class="detail-side">
+      <section class="panel">
+        <header class="panel-head"><h2>内容指纹</h2></header>
+        <div class="info-grid">
+          <div><span>正文 SHA-256</span><strong class="hash-value">{{ detail.body_sha256 or "—" }}</strong></div>
+          <div><span>分析来源</span><strong>{{ ANALYSIS_SOURCE_LABELS.get(detail.analysis_source, detail.analysis_source or "未分析") }}</strong></div>
+        </div>
+      </section>
+
+      {% if detail.assessment %}
+        {% set assessment = detail.assessment %}
+        <section class="panel assessment-panel">
+          <div class="verdict verdict-{{ assessment.decision }}">
+            <span class="verdict-caption">{{ DECISION_LABELS.get(assessment.decision, assessment.decision) }}</span>
+            <strong class="verdict-score">{{ assessment.score }}</strong>
+            <span class="verdict-caption">重要性评分</span>
+          </div>
+
+          <div class="metric-grid">
+            <div><span>重要性</span><strong class="importance-text importance-{{ assessment.importance }}">{{ IMPORTANCE_LABELS.get(assessment.importance, assessment.importance) }}</strong></div>
+            <div><span>紧急性</span><strong>{{ URGENCY_LABELS.get(assessment.urgency, assessment.urgency) }}</strong></div>
+            <div><span>紧急分数</span><strong>{{ "%.2f"|format(assessment.urgency_score) }}</strong></div>
+            <div><span>置信度</span><strong>{{ (assessment.confidence * 100)|round(0)|int }}%</strong></div>
+            <div><span>模型</span><strong class="mono">{{ assessment.model_version }}</strong></div>
+            <div><span>Prompt</span><strong class="mono">{{ assessment.prompt_version or "—" }}</strong></div>
+            <div><span>耗时</span><strong>{{ (assessment.latency_ms ~ " ms") if assessment.latency_ms else "—" }}</strong></div>
+            <div><span>状态</span><strong>{{ STATUS_LABELS.get(assessment.status, assessment.status) }}</strong></div>
+          </div>
+
+          {% if assessment.topics %}
+            <h3 class="section-title">主题标签</h3>
+            <div class="chips">
+              {% for topic in assessment.topics %}<span class="chip chip-sm">{{ topic }}</span>{% endfor %}
+            </div>
+          {% endif %}
+
+          <div class="confidence-track" aria-hidden="true">
+            <span class="confidence-fill confidence-{{ 'high' if assessment.confidence >= 0.8 else ('mid' if assessment.confidence >= 0.6 else 'low') }}" style="width: {{ (assessment.confidence * 100)|round(0)|int }}%"></span>
+          </div>
+
+          <h3 class="section-title">列表展示摘要</h3>
+          <p class="summary">{{ assessment.summary }}</p>
+          <p class="muted small">这段文字会出现在用户收件箱列表，不是邮件原文。</p>
+
+          <h3 class="section-title">为什么这样判断</h3>
+          <p class="muted">{{ assessment.why_text }}</p>
+
+          {% if assessment.extracted %}
+            <h3 class="section-title">提取信息</h3>
+            <dl class="facts">
+              {% for key, value in assessment.extracted.items() %}
+                <div class="fact">
+                  <dt>{{ key }}</dt>
+                  <dd>
+                    {% if key == "event" and value is mapping %}
+                      <div class="event-card">
+                        <strong>{{ value.get("title", "日程") }}</strong>
+                        <span>{{ value.get("start", "") }}{% if value.get("end") %} → {{ value.get("end") }}{% endif %}</span>
+                        {% if value.get("location") %}<span class="muted small">{{ value.get("location") }}</span>{% endif %}
+                      </div>
+                    {% elif key == "action_items" and value is iterable and value is not string %}
+                      <ul class="action-items">
+                        {% for action in value %}<li>{{ action }}</li>{% endfor %}
+                      </ul>
+                    {% elif value is mapping %}
+                      <pre class="json-inline">{{ value|tojson(indent=2) }}</pre>
+                    {% else %}
+                      {{ value }}
+                    {% endif %}
+                  </dd>
+                </div>
+              {% endfor %}
+            </dl>
+          {% endif %}
+
+          <h3 class="section-title">AI 推理流程</h3>
+          <p class="muted small">按结构化研判字段还原，用于检查判断依据，不展示模型隐藏思维链。</p>
+          {% if assessment.reasoning_steps %}
+            <ol class="flow">
+              {% for step in assessment.reasoning_steps %}
+                <li class="flow-step flow-{{ step.status or 'done' }}">
+                  <span class="flow-node" aria-hidden="true">{{ loop.index }}</span>
+                  <div class="flow-body">
+                    <div class="flow-head">
+                      <strong>{{ step.title }}</strong>
+                      {% if step.weight is defined and step.weight %}
+                        <span class="flow-weight">{{ step.weight }}</span>
+                      {% endif %}
+                    </div>
+                    <p>{{ step.detail }}</p>
+                  </div>
+                </li>
+              {% endfor %}
+            </ol>
+          {% elif assessment.reasons %}
+            <div class="chips">
+              {% for reason in assessment.reasons %}
+                <span class="chip chip-sm">{{ reason.get("label") or reason.get("type") }}{% if reason.get("weight") is not none %} · {{ reason.get("weight") }}{% endif %}</span>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="muted">无推理记录。</p>
+          {% endif %}
+
+          {% if assessment.reasons %}
+            <h3 class="section-title">命中理由</h3>
+            <div class="reason-list">
+              {% for reason in assessment.reasons %}
+                <div class="reason-row">
+                  <span class="reason-label">{{ reason.get("label") or reason.get("type") }}</span>
+                  <span class="reason-type mono">{{ reason.get("type") }}</span>
+                  {% if reason.get("weight") is not none %}<span class="reason-weight">{{ reason.get("weight") }}</span>{% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <p class="muted small">研判时间 {{ assessment.assessed_at|dt }}</p>
+        </section>
+
+        <section class="panel" id="evaluation">
+          <header class="panel-head">
+            <h2>AI 推理评价</h2>
+            <span class="count-pill">{{ detail.evaluations|length }}</span>
+          </header>
+          <p class="muted small">
+            评价会连同当前研判 JSON 快照一起保存，用于后续调整 prompt、规则和推理流程。
+          </p>
+          {% if evaluation_saved %}
+            <p class="form-note form-note--ok">评价已保存。</p>
+          {% elif evaluation_error %}
+            <p class="form-note form-note--error">{{ evaluation_error }}</p>
+          {% endif %}
+          <form method="post" action="/admin/analyses/{{ detail.email_id }}/evaluations" class="evaluation-form">
+            <div class="evaluation-grid">
+              <label>总体评价
+                <select name="overall_rating" required>
+                  <option value="5">5 · 很好</option>
+                  <option value="4">4 · 较好</option>
+                  <option value="3" selected>3 · 一般</option>
+                  <option value="2">2 · 较差</option>
+                  <option value="1">1 · 很差</option>
+                </select>
+              </label>
+              <label>判断准确性
+                <select name="accuracy_rating" required>
+                  <option value="5">5</option><option value="4">4</option>
+                  <option value="3" selected>3</option><option value="2">2</option><option value="1">1</option>
+                </select>
+              </label>
+              <label>时间/紧急度
+                <select name="time_rating" required>
+                  <option value="5">5</option><option value="4">4</option>
+                  <option value="3" selected>3</option><option value="2">2</option><option value="1">1</option>
+                </select>
+              </label>
+              <label>理由充分性
+                <select name="reasoning_rating" required>
+                  <option value="5">5</option><option value="4">4</option>
+                  <option value="3" selected>3</option><option value="2">2</option><option value="1">1</option>
+                </select>
+              </label>
+            </div>
+            <fieldset class="evaluation-tags">
+              <legend>问题标签</legend>
+              {% for tag in ["摘要不准确", "时间错误", "重要性误判", "紧急度误判", "主题错误", "理由不足", "分流错误", "其他"] %}
+                <label><input type="checkbox" name="tags" value="{{ tag }}"> {{ tag }}</label>
+              {% endfor %}
+            </fieldset>
+            <label class="evaluation-comment">具体意见
+              <textarea name="comment" rows="4" maxlength="5000" placeholder="例如：活动截止时间识别错了；重要性偏高；推理步骤缺少发件人可信度判断……"></textarea>
+            </label>
+            <div class="annotation-actions">
+              <span class="muted small">评价会保存当前 JSON 快照。</span>
+              <button class="button button-primary" type="submit">保存评价</button>
+            </div>
+          </form>
+
+          {% if detail.evaluations %}
+            <div class="annotation-list">
+              {% for item in detail.evaluations %}
+                <article class="annotation-item">
+                  <p class="evaluation-stars">
+                    {% for _ in range(item.overall_rating) %}★{% endfor %}
+                    <span class="muted small">总体 {{ item.overall_rating }}/5</span>
+                  </p>
+                  {% if item.tags %}
+                    <div class="chips">{% for tag in item.tags %}<span class="chip chip-sm">{{ tag }}</span>{% endfor %}</div>
+                  {% endif %}
+                  {% if item.comment %}<p class="annotation-text">{{ item.comment }}</p>{% endif %}
+                  <p class="annotation-meta muted small">
+                    {{ item.created_at|dt }} · {{ item.admin_email }}
+                    · 准确性 {{ item.ratings.get("accuracy", "—") }}
+                    · 时间 {{ item.ratings.get("time", "—") }}
+                    · 理由 {{ item.ratings.get("reasoning", "—") }}
+                  </p>
+                  {% if item.analysis_json %}
+                    <details class="annotation-json">
+                      <summary>查看评价时的 JSON 快照</summary>
+                      <pre>{{ item.analysis_json|tojson(indent=2) }}</pre>
+                    </details>
+                  {% endif %}
+                </article>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="muted small annotation-empty">还没有评价。</p>
+          {% endif %}
+        </section>
+
+        <section class="panel">
+          <header class="panel-head">
+            <h2>当前用户画像</h2>
+            {% if detail.profile %}<span class="count-pill">{{ PROFILE_STATUS_LABELS.get(detail.profile.status, detail.profile.status) }}</span>{% endif %}
+          </header>
+          {% if detail.profile %}
+            <div class="info-grid">
+              <div><span>身份</span><strong>{{ IDENTITY_LABELS.get(detail.profile.identity_type, detail.profile.identity_type) }}</strong></div>
+              <div><span>阶段</span><strong>{{ STAGE_LABELS.get(detail.profile.stage, detail.profile.stage or "—") }}</strong></div>
+              <div><span>专业/领域</span><strong>{{ detail.profile.major or "—" }}</strong></div>
+              <div><span>提醒强度</span><strong>{{ REMINDER_LABELS.get(detail.profile.reminder_intensity, detail.profile.reminder_intensity) }}</strong></div>
+            </div>
+            {% if detail.profile.research_directions %}
+              <h3 class="section-title">研究方向</h3>
+              <div class="chips">{% for item in detail.profile.research_directions %}<span class="chip chip-sm">{{ item }}</span>{% endfor %}</div>
+            {% endif %}
+            {% if detail.profile.work_content %}
+              <h3 class="section-title">最近在忙</h3>
+              <p>{{ detail.profile.work_content }}</p>
+            {% endif %}
+            {% if detail.profile.personality %}
+              <h3 class="section-title">性格</h3>
+              <div class="chips">{% for item in detail.profile.personality %}<span class="chip chip-sm">{{ item }}</span>{% endfor %}</div>
+            {% endif %}
+            {% if detail.profile_topics %}
+              <h3 class="section-title">关注主题</h3>
+              <div class="chips">
+                {% for item in detail.profile_topics %}
+                  <span class="chip chip-sm">{{ item.name }} · {{ item.weight }}{% if item.muted %} · 静音{% endif %}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+            {% if detail.profile_facts %}
+              <h3 class="section-title">画像事实</h3>
+              <div class="reason-list">
+                {% for item in detail.profile_facts %}
+                  <div class="reason-row">
+                    <span class="reason-label">{{ FACT_CATEGORY_LABELS.get(item.category, item.category) }} · {{ item.key }}</span>
+                    <span class="reason-type">{{ item.value }}</span>
+                    <span class="reason-weight">
+                      {% if item.polarity %}{{ POLARITY_LABELS.get(item.polarity, item.polarity) }} · {% endif %}{{ item.strength }}
+                    </span>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+            <p class="muted small">画像更新 {{ detail.profile.updated_at|dt }}</p>
+          {% else %}
+            <p class="muted">该用户尚未形成画像。</p>
+          {% endif %}
+        </section>
+        {% if detail.personas %}
+          <section class="panel">
+            <header class="panel-head"><h2>历史角色画像</h2><span class="count-pill">{{ detail.personas|length }}</span></header>
+            <div class="chips">
+              {% for persona in detail.personas %}
+                <span class="chip chip-sm">{{ persona.name }}{% if persona.subtitle %} · {{ persona.subtitle }}{% endif %}</span>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+      {% else %}
+        <section class="panel">
+          <p class="muted">这封邮件尚未完成研判。</p>
+        </section>
+      {% endif %}
+
+      <section class="panel">
+        <header class="panel-head"><h2>用户反馈</h2></header>
+        {% if detail.feedback %}
+          <div class="stack-list">
+            {% for item in detail.feedback %}
+              <div class="stack-row">
+                <span class="badge badge-feedback">{{ FEEDBACK_LABELS.get(item.feedback_type, item.feedback_type) }}</span>
+                <p>{{ item.note or "无备注" }}</p>
+                <span class="muted small">{{ item.created_at|dt }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="muted">暂无用户反馈。</p>
+        {% endif %}
+      </section>
+
+      <section class="panel">
+        <header class="panel-head"><h2>用户动作</h2></header>
+        {% if detail.actions %}
+          <div class="stack-list">
+            {% for item in detail.actions %}
+              <div class="stack-row">
+                <strong>{{ ACTION_LABELS.get(item.action, item.action) }}</strong>
+                <span class="muted small">{{ item.created_at|dt }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="muted">暂无用户动作。</p>
+        {% endif %}
+      </section>
+    </aside>
+  </div>
+{% endblock %}

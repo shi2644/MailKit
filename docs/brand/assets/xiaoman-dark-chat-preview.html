@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小满 · 聊天页预览</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8ece9;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .phone {
+    width: 390px;
+    height: 844px;
+    border-radius: 42px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #f7f9f8 0%, #f3f4f5 100%);
+    box-shadow: 0 30px 70px -30px rgba(15, 74, 60, 0.45), 0 0 0 1px rgba(15, 74, 60, 0.06);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+  .statusbar {
+    height: 44px;
+    flex: 0 0 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 26px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #17181a;
+    letter-spacing: 0.2px;
+  }
+  .status-icons { display: flex; align-items: center; gap: 6px; }
+  .status-icons svg { display: block; }
+  .nav {
+    height: 58px;
+    flex: 0 0 58px;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    padding: 0 12px;
+    position: relative;
+  }
+  .back {
+    width: 36px; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .chevron {
+    width: 9px; height: 9px;
+    border-left: 2px solid #17181a;
+    border-bottom: 2px solid #17181a;
+    transform: rotate(45deg);
+    margin-left: 3px;
+  }
+  .nav-center { text-align: center; line-height: 1.1; }
+  .nav-title { font-size: 17px; font-weight: 700; color: #17181a; letter-spacing: 0.5px; }
+  .nav-sub { margin-top: 4px; font-size: 10.5px; color: #8a8f98; letter-spacing: 0.5px; }
+  .status {
+    width: 28px; height: 28px;
+    margin-left: auto;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #0F4A3C;
+    box-shadow: 0 6px 14px -8px rgba(15, 74, 60, 0.7);
+  }
+  .status::after {
+    content: "";
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #D9A441;
+    box-shadow: 0 0 0 5px rgba(217, 164, 65, 0.16);
+  }
+  .chat {
+    flex: 1;
+    min-height: 0;
+    padding: 8px 16px 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .day {
+    align-self: center;
+    margin: 4px 0 16px;
+    font-size: 10.5px;
+    color: #a7abb2;
+    letter-spacing: 0.4px;
+  }
+  .msg {
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 14px;
+  }
+  .msg.user { justify-content: flex-end; }
+  .avatar {
+    width: 32px; height: 32px;
+    flex: 0 0 32px;
+    margin-right: 8px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 5px 12px -7px rgba(15, 74, 60, 0.7);
+    background: #F7F2E7;
+  }
+  .avatar img { width: 100%; height: 100%; display: block; }
+  .bubble {
+    max-width: 78%;
+    padding: 11px 14px;
+    border-radius: 16px;
+    font-size: 14.5px;
+    line-height: 1.58;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .assistant .bubble {
+    background: #fff;
+    color: #3d4248;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 8px 24px -16px rgba(23, 40, 33, 0.35);
+  }
+  .user .bubble {
+    background: linear-gradient(135deg, #1d6b56 0%, #14523f 100%);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 10px 22px -14px rgba(15, 74, 60, 0.7);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: -2px 0 18px 40px;
+  }
+  .chip {
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    color: #17594a;
+    background: rgba(255, 255, 255, 0.94);
+    border: 0.5px solid rgba(23, 89, 74, 0.14);
+    box-shadow: 0 6px 14px -12px rgba(15, 74, 60, 0.6);
+    white-space: nowrap;
+  }
+  .spacer { flex: 1; }
+  .inputbar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 13px 22px;
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 0.5px solid rgba(23, 89, 74, 0.08);
+  }
+  .inputbox {
+    flex: 1;
+    height: 41px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: #f3f5f4;
+    border: 0.5px solid rgba(23, 89, 74, 0.06);
+    font-size: 12px;
+    color: #b6bac0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .send {
+    width: 41px; height: 41px;
+    flex: 0 0 41px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #1d6b56 0%, #14523f 100%);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 9px 18px -10px rgba(15, 74, 60, 0.75);
+  }
+  .home {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    width: 120px;
+    height: 4px;
+    margin-left: -60px;
+    border-radius: 4px;
+    background: rgba(20, 24, 26, 0.22);
+  }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="statusbar">
+      <span>9:41</span>
+      <span class="status-icons">
+        <svg width="17" height="11" viewBox="0 0 17 11" fill="#17181a"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+        <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#17181a" stroke-width="1.6" stroke-linecap="round"><path d="M1 4.2C4.6 0.9 10.4 0.9 14 4.2"/><path d="M3.6 6.7c2.2-2 5.6-2 7.8 0"/><path d="M6.2 9.1c.7-.6 1.9-.6 2.6 0"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="#17181a"/><rect x="2" y="2" width="16" height="8" rx="1.8" fill="#17181a"/><path d="M23 4v4c1.3-.2 2-1 2-2s-.7-1.8-2-2Z" fill="#17181a"/></svg>
+      </span>
+    </div>
+
+    <div class="nav">
+      <div class="back"><div class="chevron"></div></div>
+      <div class="nav-center">
+        <div class="nav-title">小满</div>
+        <div class="nav-sub">MK-01 · 守门 AI 在岗</div>
+      </div>
+      <div class="status"></div>
+    </div>
+
+    <div class="chat">
+      <div class="day">今天 09:41</div>
+
+      <div class="msg assistant">
+        <div class="avatar"><img src="xiaoman-dark-avatar.png" alt="小满"></div>
+        <div class="bubble">我是小满，MK-01。
+你的信我先看；重要的交给你，其余的收好。</div>
+      </div>
+
+      <div class="chips">
+        <div class="chip">今天有什么要处理的？</div>
+        <div class="chip">这封重要吗？</div>
+        <div class="chip">提醒我明天下午 3 点开会</div>
+      </div>
+
+      <div class="msg user">
+        <div class="bubble">今天有什么要处理的？</div>
+      </div>
+
+      <div class="msg assistant">
+        <div class="avatar"><img src="xiaoman-dark-avatar.png" alt="小满"></div>
+        <div class="bubble">收到。3 封。最急的是奖学金材料，9 月 20 日截止，还差一份推荐信。其余两封不急，我放待处理。</div>
+      </div>
+
+      <div class="msg user">
+        <div class="bubble">帮我加进日历</div>
+      </div>
+
+      <div class="msg assistant">
+        <div class="avatar"><img src="xiaoman-dark-avatar.png" alt="小满"></div>
+        <div class="bubble">好。9 月 18 日 14:00，线上初面。确认后我写进日历。</div>
+      </div>
+
+      <div class="spacer"></div>
+    </div>
+
+    <div class="inputbar">
+      <div class="inputbox">试试：找一下奖学金邮件、提醒我明天开会</div>
+      <div class="send">↑</div>
+    </div>
+    <div class="home"></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="600" height="700" role="img" aria-label="封小满全身像">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1F6F1"/>
+      <stop offset="1" stop-color="#E4EDE6"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="300" cy="350" r="270" fill="url(#paper)"/>
+  <circle cx="300" cy="350" r="270" fill="none" stroke="#D8E4DA" stroke-width="2"/>
+
+  <ellipse cx="300" cy="586" rx="158" ry="17" fill="#0F4A3C" opacity="0.08"/>
+
+  <!-- 尾巴 -->
+  <path d="M382 468 C 468 494 512 470 508 408 C 506 388 502 384 498 384" fill="none" stroke="#17594A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M498 384 C 494 376 491 369 488 362" fill="none" stroke="#F7F2E7" stroke-width="26" stroke-linecap="round"/>
+
+  <!-- 身体 -->
+  <path d="M300 300 C 372 300 402 360 398 435 C 394 510 358 552 300 552 C 242 552 206 510 202 435 C 198 360 228 300 300 300 Z" fill="#17594A"/>
+  <path d="M300 552 C 260 552 220 530 208 492 C 230 528 262 544 300 544 C 338 544 370 528 392 492 C 380 530 340 552 300 552 Z" fill="#0F4A3C" opacity="0.18"/>
+
+  <!-- 胸前的信封斑 -->
+  <path d="M258 384 Q258 374 268 374 L332 374 Q342 374 342 384 L342 456 Q342 466 332 466 L268 466 Q258 466 258 456 Z" fill="#F7F2E7"/>
+  <path d="M258 384 L300 424 L342 384" fill="none" stroke="#D9CDB8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 前爪 -->
+  <ellipse cx="266" cy="532" rx="26" ry="18" fill="#F7F2E7"/>
+  <ellipse cx="334" cy="532" rx="26" ry="18" fill="#F7F2E7"/>
+  <path d="M258 531 L258 538 M266 533 L266 540 M274 531 L274 538 M326 531 L326 538 M334 533 L334 540 M342 531 L342 538" stroke="#17594A" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- 头 -->
+  <g transform="translate(172,78)">
+    <path d="M64 98 C56 76 49 54 46 40 C44 32 52 28 58 33 C78 49 94 62 102 74 Z" fill="#17594A"/>
+    <path d="M160 74 C176 60 194 47 207 38 C213 34 220 40 216 48 C208 66 197 83 187 96 Z" fill="#17594A"/>
+    <path d="M214 46 L204 57 L217 60 Z" fill="#FBF8F0"/>
+    <path d="M64 84 C58 68 54 56 52 48 C60 54 72 63 80 72 Z" fill="#2A6B5A"/>
+    <path d="M168 78 C179 67 191 57 200 50 C196 62 188 74 179 84 Z" fill="#2A6B5A"/>
+
+    <path d="M50 132 C50 82 84 58 128 58 C172 58 206 82 206 132 C206 180 174 206 128 206 C82 206 50 180 50 132 Z" fill="#17594A"/>
+    <path d="M78 168 C98 190 158 190 178 168 C170 194 150 206 128 206 C106 206 86 194 78 168 Z" fill="#0F4A3C" opacity="0.22"/>
+
+    <path d="M84 126 Q100 119 116 126 Q100 135 84 126 Z" fill="#D9A441"/>
+    <path d="M85 125 Q100 117 115 125" fill="none" stroke="#0F4A3C" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="100" cy="127" rx="2.6" ry="4.2" fill="#0F4A3C"/>
+    <circle cx="98" cy="125" r="1.2" fill="#FFF9EC"/>
+
+    <path d="M140 126 Q156 119 172 126 Q156 135 140 126 Z" fill="#D9A441"/>
+    <path d="M141 125 Q156 117 171 125" fill="none" stroke="#0F4A3C" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="156" cy="127" rx="2.6" ry="4.2" fill="#0F4A3C"/>
+    <circle cx="154" cy="125" r="1.2" fill="#FFF9EC"/>
+
+    <path d="M94 148 Q128 138 162 148 Q168 168 144 178 Q128 183 112 178 Q88 168 94 148 Z" fill="#F7F2E7"/>
+    <path d="M124 152 L132 152 L128 157 Z" fill="#0F4A3C"/>
+    <path d="M128 157 L128 162 M128 162 Q121 168 117 164 M128 162 Q135 168 139 164" fill="none" stroke="#0F4A3C" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M92 154 L73 149 M91 161 L70 161 M164 154 L183 149 M165 161 L186 161" stroke="#F7F2E7" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+
+    <path d="M66 196 Q128 230 190 196" fill="none" stroke="#0F4A3C" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="128" cy="224" r="13.5" fill="#B5432E"/>
+    <circle cx="128" cy="224" r="13.5" fill="none" stroke="#8E3323" stroke-width="1.5"/>
+    <rect x="121" y="220" width="14" height="9" rx="1.5" fill="#F7F2E7"/>
+    <path d="M121 220 L128 225 L135 220" fill="none" stroke="#B5432E" stroke-width="1.4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 思维火花 -->
+  <path d="M448 146 L454 164 L472 170 L454 176 L448 194 L442 176 L424 170 L442 164 Z" fill="#D9A441" opacity="0.9"/>
+</svg>

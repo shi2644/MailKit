@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}{{ component.name }}日志 · MailKit Admin{% endblock %}
+{% block content %}
+  <a class="back-link" href="/admin/logs">← 组件日志</a>
+
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Logs / {{ component.key }}</p>
+      <h1>{{ component.name }}</h1>
+      <p class="page-sub">{{ component.summary }}</p>
+    </div>
+    {% if archive_day %}
+      <span class="live-pill">归档 {{ archive_day }}（UTC）{% if archive_compressed %} · 已压缩{% endif %}</span>
+    {% else %}
+      <span class="live-pill"><span class="live-dot"></span>最近 {{ tail }} 行</span>
+    {% endif %}
+  </header>
+
+  <div class="split-grid">
+    <section class="panel">
+      <header class="panel-head"><h2>日志阅读说明</h2></header>
+      <ul class="log-notes">
+        {% for note in component.notes %}
+          <li>{{ note }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="panel">
+      <header class="panel-head">
+        <h2>{% if archive_day %}归档视图{% else %}查询条件{% endif %}</h2>
+      </header>
+      {% if archive_day %}
+        <p class="log-hint">归档日志是静态文件，不支持按级别筛选；已压缩的日期需要现场解压，打开会稍慢。</p>
+        <a class="button button-ghost button-sm" href="/admin/logs/{{ component.key }}">返回实时日志</a>
+      {% else %}
+        <form class="log-toolbar" method="get" action="/admin/logs/{{ component.key }}">
+          <label class="log-field">级别
+            <select name="level">
+              {% for key, label in level_filters.items() %}
+                <option value="{{ key }}"{% if key == level %} selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label class="log-field">行数
+            <select name="tail">
+              {% for choice in tail_choices %}
+                <option value="{{ choice }}"{% if choice == tail %} selected{% endif %}>{{ choice }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label class="log-auto"><input type="checkbox" name="auto" value="1"{% if auto %} checked{% endif %}> 30 秒自动刷新</label>
+          <button class="button button-primary button-sm" type="submit">刷新</button>
+        </form>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="panel panel-flush">
+    <header class="panel-head">
+      <h2>{% if archive_day %}归档输出（{{ archive_day }}）{% else %}实时输出{% endif %}</h2>
+      <span class="muted small">
+        {% if error %}{{ error }}{% else %}共 {{ entries|length }} 行{% if archive_day %} · 仅展示每天最后 5000 行{% endif %}{% endif %}
+      </span>
+    </header>
+    {% if error %}
+      <div class="empty">
+        <span class="empty-glyph" aria-hidden="true">!</span>
+        <p>{{ error }}</p>
+      </div>
+    {% elif entries %}
+      <div class="log-list" role="log">
+        {% for entry in entries %}
+          <div class="log-row">
+            <span class="log-time">{{ entry.time or "—" }}</span>
+            <span class="log-level{% if entry.level %} log-level-{{ entry.level }}{% endif %}">{{ (entry.level|upper) if entry.level else "·" }}</span>
+            <span class="log-logger" title="{{ entry.logger }}">{{ entry.logger }}</span>
+            <span class="log-message">{{ entry.message }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">
+        <span class="empty-glyph" aria-hidden="true">◌</span>
+        <p>最近没有符合条件的日志。</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="panel panel-flush">
+    <header class="panel-head">
+      <h2>历史归档</h2>
+      <span class="muted small">每天凌晨 2 点（UTC+8）归档一次，按日期分文件；超过 30 天自动 gzip 压缩</span>
+    </header>
+    {% if archive_days %}
+      <div class="archive-chips">
+        {% for day in archive_days %}
+          <a class="chip{% if day.date == archive_day %} chip-active{% endif %}" href="/admin/logs/{{ component.key }}?date={{ day.date }}">
+            {{ day.date }} · {{ day.size_bytes|filesize }}{% if day.compressed %} · 已压缩{% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">
+        <span class="empty-glyph" aria-hidden="true">◌</span>
+        <p>尚无归档日志；每天凌晨归档任务运行后自动积累。</p>
+      </div>
+    {% endif %}
+  </section>
+
+  {% if auto %}
+    <script>window.setTimeout(function () { window.location.reload(); }, 30000);</script>
+  {% endif %}
+{% endblock %}

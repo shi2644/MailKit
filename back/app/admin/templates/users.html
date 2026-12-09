@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}用户 · MailKit Admin{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Users</p>
+      <h1>用户</h1>
+      <p class="page-sub">查看用户资料、角色画像与邮箱绑定情况。</p>
+    </div>
+  </header>
+
+  <form class="search-row" method="get" action="/admin/users" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input type="search" name="q" value="{{ q }}" placeholder="搜索邮箱或昵称" aria-label="搜索用户">
+    <button class="button button-primary button-sm" type="submit">搜索</button>
+    {% if q %}<a class="button button-ghost button-sm" href="/admin/users">重置</a>{% endif %}
+  </form>
+
+  <details class="view-settings">
+    <summary>
+      视图设置 · {{ view.fields|length }} 个字段 · {{ sort_options[view.sort] }}（{{ '降序' if view.direction == 'desc' else '升序' }}）
+    </summary>
+    <form class="view-form" method="get" action="/admin/users">
+      <input type="hidden" name="view" value="1">
+      {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+      <fieldset class="view-fieldset">
+        <legend>显示字段（姓名始终显示）</legend>
+        <div class="view-checks">
+          {% for key, label in field_options.items() %}
+            <label class="view-check">
+              <input type="checkbox" name="fields" value="{{ key }}"{% if key in view.fields %} checked{% endif %}>
+              <span>{{ label }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <div class="view-sort">
+        <label>排序
+          <select name="sort">
+            {% for key, label in sort_options.items() %}
+              <option value="{{ key }}"{% if view.sort == key %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>方向
+          <select name="dir">
+            <option value="desc"{% if view.direction == 'desc' %} selected{% endif %}>降序</option>
+            <option value="asc"{% if view.direction == 'asc' %} selected{% endif %}>升序</option>
+          </select>
+        </label>
+        <button class="button button-primary button-sm" type="submit">应用</button>
+        <a class="button button-ghost button-sm" href="{{ request.url.remove_query_params('view').remove_query_params('fields').remove_query_params('sort').remove_query_params('dir').remove_query_params('view_reset').include_query_params(view_reset=1) }}">恢复默认</a>
+      </div>
+    </form>
+  </details>
+
+  <section class="panel panel-flush">
+    <div class="list">
+      {% for row in rows %}
+        <a class="user-row user-row--cols-{{ grid_columns }}" href="/admin/users/{{ row.id }}">
+          <span class="avatar">{{ row.display_name[0]|upper }}</span>
+          <div class="user-main">
+            <div class="user-title">
+              <strong>{{ row.display_name }}</strong>
+              {% if 'status' in view.fields %}
+                <span class="status-dot status-{{ row.status }}" title="{{ STATUS_LABELS.get(row.status, row.status) }}"></span>
+              {% endif %}
+            </div>
+            {% if 'email' in view.fields %}
+              <span class="user-email">{{ row.login_email }}</span>
+            {% endif %}
+          </div>
+          {% if 'personas' in view.fields %}
+            <div class="user-personas">
+              {% for name in row.persona_names %}
+                <span class="chip chip-sm">{{ name }}</span>
+              {% else %}
+                <span class="muted small">未设置画像</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+          {% if 'counts' in view.fields %}
+            <div class="user-counts">
+              <span><strong>{{ row.mailbox_count }}</strong> 邮箱</span>
+              <span><strong>{{ row.analysis_count }}</strong> 邮件</span>
+            </div>
+          {% endif %}
+          {% if 'last_login' in view.fields %}
+            <span class="row-time">{{ row.last_login_at|dt("%m-%d %H:%M") if row.last_login_at else "从未登录" }}</span>
+          {% endif %}
+          <span class="chevron" aria-hidden="true">›</span>
+        </a>
+      {% else %}
+        <div class="empty">
+          <span class="empty-glyph" aria-hidden="true">◌</span>
+          <p>没有匹配的用户</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

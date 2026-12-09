@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ alert.title }} · MailKit Admin{% endblock %}
+{% block content %}
+  <a class="back-link" href="/admin/alerts">← 系统告警</a>
+
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Alert / {{ alert.check_code }}</p>
+      <h1>{{ alert.title }}</h1>
+      <p class="page-sub">
+        <span class="badge badge-{{ 'danger' if alert.severity == 'critical' else 'warn' }}">{{ SEVERITY_LABELS.get(alert.severity, alert.severity) }}</span>
+        <span class="badge badge-{{ 'ok' if alert.status == 'resolved' else 'danger' }}">{{ ALERT_STATUS_LABELS.get(alert.status, alert.status) }}</span>
+      </p>
+    </div>
+  </header>
+
+  <section class="panel">
+    <header class="panel-head">
+      <h2>告警内容</h2>
+      <span class="muted small">最近出现 {{ alert.last_seen_at|dt }}</span>
+    </header>
+    <p class="alert-detail-text">{{ alert.detail }}</p>
+  </section>
+
+  <section class="panel">
+    <header class="panel-head"><h2>基本信息</h2></header>
+    <div class="info-grid">
+      <div><span>自检机制</span><strong>{{ meta.name if meta else alert.check_code }}</strong></div>
+      <div><span>告警级别</span><strong>{{ SEVERITY_LABELS.get(alert.severity, alert.severity) }}</strong></div>
+      <div><span>状态</span><strong>{{ ALERT_STATUS_LABELS.get(alert.status, alert.status) }}</strong></div>
+      <div><span>首次出现</span><strong>{{ alert.first_seen_at|dt }}</strong></div>
+      <div><span>最近出现</span><strong>{{ alert.last_seen_at|dt }}</strong></div>
+      <div><span>恢复时间</span><strong>{{ alert.resolved_at|dt }}</strong></div>
+    </div>
+    {% if meta %}
+      <h3 class="section-title">自检说明</h3>
+      <p class="muted">{{ meta.description }}</p>
+    {% endif %}
+  </section>
+
+  <section class="panel panel-flush">
+    <header class="panel-head">
+      <h2>该自检最近运行记录</h2>
+      <span class="muted small">最近 {{ runs|length }} 次</span>
+    </header>
+    {% if runs %}
+      <div class="list">
+        {% for run in runs %}
+          <div class="list-row">
+            <span class="badge badge-{{ 'ok' if run.status == 'ok' else ('warn' if run.status == 'error' else 'danger') }}">{{ CHECK_STATUS_LABELS.get(run.status, run.status) }}</span>
+            <div class="row-main">
+              <div class="row-sub"><span class="truncate">{{ run.summary }}</span></div>
+            </div>
+            <div class="row-side">
+              <span class="row-time">{{ run.checked_at|dt }}</span>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">
+        <span class="empty-glyph" aria-hidden="true">◌</span>
+        <p>该自检还没有运行记录。</p>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

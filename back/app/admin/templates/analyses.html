@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}邮件分析 · MailKit Admin{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Analyses</p>
+      <h1>邮件分析</h1>
+      <p class="page-sub">共 {{ total }} 封已研判邮件，点击任意一行查看原文与推理过程。</p>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <nav class="segmented" aria-label="分流筛选">
+      <a class="segment{% if not filters.decision %} is-active{% endif %}" href="{{ request.url.remove_query_params('decision').remove_query_params('page') }}">全部</a>
+      {% for value in ["push", "digest", "archive"] %}
+        <a class="segment{% if filters.decision == value %} is-active{% endif %}" href="{{ request.url.remove_query_params('decision').remove_query_params('page').include_query_params(decision=value) }}">{{ DECISION_LABELS.get(value, value) }}</a>
+      {% endfor %}
+    </nav>
+
+    <form class="filter-form" method="get" action="/admin/analyses" role="search">
+      {% if filters.decision %}<input type="hidden" name="decision" value="{{ filters.decision }}">{% endif %}
+      <input type="search" name="q" value="{{ filters.q or '' }}" placeholder="搜索主题 / 发件人 / 用户" aria-label="搜索邮件">
+      <select name="importance" aria-label="重要性">
+        <option value="">全部重要性</option>
+        {% for value in ["important", "normal", "low"] %}
+          <option value="{{ value }}" {% if filters.importance == value %}selected{% endif %}>{{ IMPORTANCE_LABELS.get(value, value) }}</option>
+        {% endfor %}
+      </select>
+      <select name="urgency" aria-label="紧急性">
+        <option value="">全部紧急性</option>
+        {% for value in ["urgent", "today", "this_week", "later"] %}
+          <option value="{{ value }}" {% if filters.urgency == value %}selected{% endif %}>{{ URGENCY_LABELS.get(value, value) }}</option>
+        {% endfor %}
+      </select>
+      <select name="status" aria-label="邮件状态">
+        <option value="">全部状态</option>
+        {% for value in ["pending", "archived", "handled", "received", "snoozed"] %}
+          <option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ STATUS_LABELS.get(value, value) }}</option>
+        {% endfor %}
+      </select>
+      <select name="feedback" aria-label="用户反馈">
+        <option value="">全部反馈</option>
+        <option value="with" {% if filters.feedback == "with" %}selected{% endif %}>有反馈</option>
+        <option value="without" {% if filters.feedback == "without" %}selected{% endif %}>无反馈</option>
+      </select>
+      <input type="date" name="date_from" value="{{ filters.date_from.isoformat() if filters.date_from else '' }}" aria-label="开始日期">
+      <input type="date" name="date_to" value="{{ filters.date_to.isoformat() if filters.date_to else '' }}" aria-label="结束日期">
+      <button class="button button-primary button-sm" type="submit">筛选</button>
+      <a class="button button-ghost button-sm" href="/admin/analyses">重置</a>
+    </form>
+  </div>
+
+  <details class="view-settings">
+    <summary>
+      视图设置 · {{ view.fields|length }} 个字段 · {{ sort_options[view.sort] }}（{{ '降序' if view.direction == 'desc' else '升序' }}）
+    </summary>
+    <form class="view-form" method="get" action="/admin/analyses">
+      <input type="hidden" name="view" value="1">
+      {% if filters.decision %}<input type="hidden" name="decision" value="{{ filters.decision }}">{% endif %}
+      {% if filters.user_id %}<input type="hidden" name="user_id" value="{{ filters.user_id }}">{% endif %}
+      {% if filters.q %}<input type="hidden" name="q" value="{{ filters.q }}">{% endif %}
+      {% if filters.importance %}<input type="hidden" name="importance" value="{{ filters.importance }}">{% endif %}
+      {% if filters.urgency %}<input type="hidden" name="urgency" value="{{ filters.urgency }}">{% endif %}
+      {% if filters.status %}<input type="hidden" name="status" value="{{ filters.status }}">{% endif %}
+      {% if filters.feedback %}<input type="hidden" name="feedback" value="{{ filters.feedback }}">{% endif %}
+      {% if filters.date_from %}<input type="hidden" name="date_from" value="{{ filters.date_from.isoformat() }}">{% endif %}
+      {% if filters.date_to %}<input type="hidden" name="date_to" value="{{ filters.date_to.isoformat() }}">{% endif %}
+      <fieldset class="view-fieldset">
+        <legend>显示字段（主题始终显示）</legend>
+        <div class="view-checks">
+          {% for key, label in field_options.items() %}
+            <label class="view-check">
+              <input type="checkbox" name="fields" value="{{ key }}"{% if key in view.fields %} checked{% endif %}>
+              <span>{{ label }}</span>
+            </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <div class="view-sort">
+        <label>排序
+          <select name="sort">
+            {% for key, label in sort_options.items() %}
+              <option value="{{ key }}"{% if view.sort == key %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>方向
+          <select name="dir">
+            <option value="desc"{% if view.direction == 'desc' %} selected{% endif %}>降序</option>
+            <option value="asc"{% if view.direction == 'asc' %} selected{% endif %}>升序</option>
+          </select>
+        </label>
+        <button class="button button-primary button-sm" type="submit">应用</button>
+        <a class="button button-ghost button-sm" href="{{ request.url.remove_query_params('view').remove_query_params('fields').remove_query_params('sort').remove_query_params('dir').remove_query_params('view_reset').include_query_params(view_reset=1) }}">恢复默认</a>
+      </div>
+    </form>
+  </details>
+
+  <section class="panel panel-flush">
+    <div class="list">
+      {% set items = items %}
+      {% include "_analysis_list.html" %}
+    </div>
+  </section>
+
+  {% if total_pages > 1 %}
+    <nav class="pager" aria-label="分页">
+      {% if page > 1 %}
+        <a class="button button-ghost button-sm" href="{{ request.url.include_query_params(page=page - 1) }}">← 上一页</a>
+      {% endif %}
+      <span class="pager-info">第 {{ page }} / {{ total_pages }} 页</span>
+      {% if page < total_pages %}
+        <a class="button button-ghost button-sm" href="{{ request.url.include_query_params(page=page + 1) }}">下一页 →</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}

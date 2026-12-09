@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="封小满头像">
+  <defs>
+    <clipPath id="avatar-bg">
+      <circle cx="128" cy="128" r="124"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="128" cy="128" r="124" fill="#F7F2E7"/>
+  <g clip-path="url(#avatar-bg)">
+    <circle cx="128" cy="304" r="164" fill="#E9E3D5"/>
+  </g>
+
+  <!-- 耳朵 -->
+  <path d="M64 98 C56 76 49 54 46 40 C44 32 52 28 58 33 C78 49 94 62 102 74 Z" fill="#17594A"/>
+  <path d="M160 74 C176 60 194 47 207 38 C213 34 220 40 216 48 C208 66 197 83 187 96 Z" fill="#17594A"/>
+  <path d="M214 46 L204 57 L217 60 Z" fill="#F7F2E7"/>
+  <path d="M64 84 C58 68 54 56 52 48 C60 54 72 63 80 72 Z" fill="#2A6B5A"/>
+  <path d="M168 78 C179 67 191 57 200 50 C196 62 188 74 179 84 Z" fill="#2A6B5A"/>
+
+  <!-- 头 -->
+  <path d="M50 132 C50 82 84 58 128 58 C172 58 206 82 206 132 C206 180 174 206 128 206 C82 206 50 180 50 132 Z" fill="#17594A"/>
+  <path d="M78 168 C98 190 158 190 178 168 C170 194 150 206 128 206 C106 206 86 194 78 168 Z" fill="#0F4A3C" opacity="0.22"/>
+
+  <!-- 眼睛：半眯，平静 -->
+  <path d="M84 126 Q100 119 116 126 Q100 135 84 126 Z" fill="#D9A441"/>
+  <path d="M85 125 Q100 117 115 125" fill="none" stroke="#0F4A3C" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="100" cy="127" rx="2.6" ry="4.2" fill="#0F4A3C"/>
+  <circle cx="98" cy="125" r="1.2" fill="#FFF9EC"/>
+
+  <path d="M140 126 Q156 119 172 126 Q156 135 140 126 Z" fill="#D9A441"/>
+  <path d="M141 125 Q156 117 171 125" fill="none" stroke="#0F4A3C" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="156" cy="127" rx="2.6" ry="4.2" fill="#0F4A3C"/>
+  <circle cx="154" cy="125" r="1.2" fill="#FFF9EC"/>
+
+  <!-- 口鼻 -->
+  <path d="M94 148 Q128 138 162 148 Q168 168 144 178 Q128 183 112 178 Q88 168 94 148 Z" fill="#F7F2E7"/>
+  <path d="M124 152 L132 152 L128 157 Z" fill="#0F4A3C"/>
+  <path d="M128 157 L128 162 M128 162 Q121 168 117 164 M128 162 Q135 168 139 164" fill="none" stroke="#0F4A3C" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- 胡须 -->
+  <path d="M92 154 L73 149 M91 161 L70 161 M164 154 L183 149 M165 161 L186 161" stroke="#F7F2E7" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- 项圈与火漆牌 -->
+  <path d="M66 196 Q128 230 190 196" fill="none" stroke="#0F4A3C" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="128" cy="224" r="13.5" fill="#B5432E"/>
+  <circle cx="128" cy="224" r="13.5" fill="none" stroke="#8E3323" stroke-width="1.5"/>
+  <rect x="121" y="220" width="14" height="9" rx="1.5" fill="#F7F2E7"/>
+  <path d="M121 220 L128 225 L135 220" fill="none" stroke="#B5432E" stroke-width="1.4" stroke-linejoin="round"/>
+</svg>

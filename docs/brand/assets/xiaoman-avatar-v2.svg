@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="小满 MK-01 邮戳守门机头像">
+  <defs>
+    <clipPath id="avatar-bg">
+      <circle cx="128" cy="128" r="124"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="128" cy="128" r="124" fill="#F7F2E7"/>
+  <g clip-path="url(#avatar-bg)">
+    <circle cx="128" cy="304" r="164" fill="#E9E3D5"/>
+  </g>
+
+  <!-- 身体与投信口 -->
+  <path d="M52 236 C52 206 76 192 128 192 C180 192 204 206 204 236 L204 248 L52 248 Z" fill="#17594A"/>
+  <rect x="112" y="180" width="32" height="20" rx="8" fill="#0F4A3C"/>
+  <rect x="84" y="200" width="88" height="36" rx="12" fill="#F7F2E7"/>
+  <rect x="106" y="204" width="44" height="9" rx="1.5" fill="#FBF8F0"/>
+  <path d="M106 205 L128 214 L150 205" fill="none" stroke="#D9CDB8" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="98" y="211" width="60" height="9" rx="4.5" fill="#0F4A3C"/>
+  <circle cx="128" cy="230" r="6" fill="#B5432E"/>
+
+  <!-- 机械信箱旗 -->
+  <path d="M198 188 L216 150" stroke="#0F4A3C" stroke-width="6" stroke-linecap="round"/>
+  <path d="M216 150 L240 158 L234 174 L212 166 Z" fill="#B5432E"/>
+  <circle cx="216" cy="150" r="4.5" fill="#0F4A3C"/>
+
+  <!-- 邮戳表盘头 -->
+  <circle cx="128" cy="104" r="76" fill="#0F4A3C"/>
+  <circle cx="128" cy="104" r="64" fill="#F7F2E7"/>
+  <circle cx="128" cy="104" r="69.5" fill="none" stroke="#D9A441" stroke-width="2" opacity="0.55"/>
+
+  <!-- 屏幕窗：它的脸 -->
+  <rect x="90" y="76" width="76" height="54" rx="20" fill="#0E2B25"/>
+  <rect x="108" y="94" width="14" height="6" rx="3" fill="#D9A441"/>
+  <rect x="132" y="94" width="14" height="6" rx="3" fill="#D9A441"/>
+  <rect x="118" y="110" width="20" height="3" rx="1.5" fill="#D9A441" opacity="0.55"/>
+
+  <!-- 邮戳波纹与日期 -->
+  <g fill="none" stroke="#17594A" stroke-width="1.8" opacity="0.28" stroke-linecap="round">
+    <path d="M100 140 Q110 135 120 140 T140 140 T156 140"/>
+    <path d="M100 148 Q110 143 120 148 T140 148 T156 148"/>
+  </g>
+  <text x="128" y="162" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="8" letter-spacing="2" fill="#17594A" opacity="0.5">09·20</text>
+
+  <circle cx="54" cy="104" r="4" fill="#D9A441" opacity="0.65"/>
+  <circle cx="202" cy="104" r="4" fill="#D9A441" opacity="0.65"/>
+</svg>

@@ -1,0 +1,70 @@
+[
+  {
+    "name": "查看计划",
+    "turns": [
+      {
+        "text": "查看我的计划",
+        "expect": {
+          "task": "plan",
+          "action": "query"
+        }
+      }
+    ],
+    "category": "plan"
+  },
+  {
+    "name": "创建长期计划",
+    "turns": [
+      {
+        "text": "帮我制定一个期末复习计划",
+        "expect": {
+          "task": "plan",
+          "action": "create"
+        }
+      }
+    ],
+    "category": "plan"
+  },
+  {
+    "name": "完整计划承接",
+    "turns": [
+      {
+        "text": "查看我的计划",
+        "expect": {
+          "task": "plan",
+          "action": "query"
+        }
+      },
+      {
+        "text": "列出完整的",
+        "expect": {
+          "task": "plan",
+          "action": "query"
+        }
+      }
+    ],
+    "category": "plan"
+  },
+  {
+    "name": "删除计划确认",
+    "turns": [
+      {
+        "text": "删掉这个计划",
+        "expect": {
+          "task": "plan",
+          "action": "delete"
+        }
+      },
+      {
+        "text": "取消",
+        "expect": {
+          "task": "plan",
+          "contains": [
+            "保留"
+          ]
+        }
+      }
+    ],
+    "category": "plan"
+  }
+]

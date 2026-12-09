@@ -1,0 +1,189 @@
+[
+  {
+    "name": "明天日程查询",
+    "turns": [
+      {
+        "text": "明天日程",
+        "expect": {
+          "task": "calendar",
+          "action": "query",
+          "contains": [
+            "日程"
+          ]
+        }
+      }
+    ],
+    "category": "routing"
+  },
+  {
+    "name": "告诉我的明天日程",
+    "turns": [
+      {
+        "text": "告诉我明天的日程",
+        "expect": {
+          "task": "calendar",
+          "action": "query",
+          "contains": [
+            "日程"
+          ]
+        }
+      }
+    ],
+    "category": "routing"
+  },
+  {
+    "name": "指定日期日程",
+    "turns": [
+      {
+        "text": "20号日程",
+        "expect": {
+          "task": "calendar",
+          "action": "query"
+        }
+      }
+    ],
+    "category": "routing"
+  },
+  {
+    "name": "待处理邮件",
+    "turns": [
+      {
+        "text": "待处理邮件",
+        "expect": {
+          "task": "email",
+          "action": "query",
+          "contains": [
+            "待处理"
+          ]
+        }
+      }
+    ],
+    "category": "routing"
+  },
+  {
+    "name": "新邮件",
+    "turns": [
+      {
+        "text": "有新邮件吗",
+        "expect": {
+          "task": "email",
+          "action": "query",
+          "contains": [
+            "找到"
+          ]
+        }
+      }
+    ],
+    "category": "routing"
+  },
+  {
+    "name": "推荐活动",
+    "turns": [
+      {
+        "text": "推荐点活动",
+        "expect": {
+          "task": "recommend",
+          "action": "query"
+        }
+      }
+    ],
+    "category": "routing"
+  },
+  {
+    "name": "SSE活动",
+    "turns": [
+      {
+        "text": "SSE的活动呢",
+        "expect": {
+          "task": "recommend",
+          "action": "query"
+        }
+      }
+    ],
+    "category": "routing"
+  },
+  {
+    "name": "音乐内容请求",
+    "turns": [
+      {
+        "text": "可以帮我找几首放松的音乐吗",
+        "expect": {
+          "task": "chat",
+          "contains": [
+            "不能直接上网搜歌"
+          ]
+        }
+      }
+    ],
+    "category": "routing"
+  },
+  {
+    "name": "产品想法",
+    "turns": [
+      {
+        "text": "我有个新想法，我想给你加一个根据日程优先级重排的功能",
+        "expect": {
+          "task": "chat",
+          "contains": [
+            "只读预览"
+          ]
+        }
+      }
+    ],
+    "category": "routing"
+  },
+  {
+    "name": "计划删除",
+    "turns": [
+      {
+        "text": "删掉这个计划",
+        "expect": {
+          "task": "plan",
+          "action": "delete"
+        }
+      }
+    ],
+    "category": "routing"
+  },
+  {
+    "name": "完整计划",
+    "turns": [
+      {
+        "text": "列出完整的",
+        "expect": {
+          "task": "plan",
+          "action": "query"
+        }
+      }
+    ],
+    "category": "routing"
+  },
+  {
+    "name": "画像删除项",
+    "turns": [
+      {
+        "text": "音乐、rap 这几个删掉",
+        "expect": {
+          "task": "profile",
+          "action": "delete"
+        }
+      }
+    ],
+    "category": "routing"
+  },
+  {
+    "name": "无上下文删除",
+    "category": "routing",
+    "turns": [
+      {
+        "text": "删掉它",
+        "expect": {
+          "task": "chat",
+          "contains": [
+            "邮件、日程、计划"
+          ]
+        }
+      }
+    ]
+  }
+]

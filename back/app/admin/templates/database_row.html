@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}行详情 · MailKit Admin{% endblock %}
+{% block content %}
+  <a class="back-link" href="/admin/database/{{ table_name }}">‹ 返回 {{ table_name }}</a>
+
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Row</p>
+      <h1>行详情</h1>
+      <p class="page-sub">{{ table_name }} · 主键 {{ pk_value }}</p>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="db-row-list">
+      {% for cell in cells %}
+        <div class="db-row">
+          <span class="db-row-key">{{ cell.column }}</span>
+          <div class="db-row-value">
+            {% if cell.binary %}
+              {% if cell.size is not none %}
+                <span class="db-binary">{{ cell.text }}</span>
+                <a class="button button-ghost button-sm" href="/admin/database/{{ table_name }}/{{ pk_value|urlencode }}/blob/{{ cell.column }}">下载</a>
+              {% else %}
+                <span class="muted">—</span>
+              {% endif %}
+            {% else %}
+              <pre class="db-pre">{{ cell.text }}</pre>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

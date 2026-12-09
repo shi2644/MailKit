@@ -1,0 +1,25 @@
+services:
+  wechat-demo:
+    build: .
+    container_name: wechat-demo
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      # 只绑本机，由宿主机 Nginx 反代 /wechat；不占公网端口、不改安全组。
+      - "127.0.0.1:8100:8100"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/health')"
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

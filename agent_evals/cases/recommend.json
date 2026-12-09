@@ -1,0 +1,57 @@
+[
+  {
+    "name": "推荐活动",
+    "turns": [
+      {
+        "text": "推荐3个活动",
+        "expect": {
+          "task": "recommend",
+          "action": "query"
+        }
+      }
+    ],
+    "category": "recommend"
+  },
+  {
+    "name": "创业推荐",
+    "turns": [
+      {
+        "text": "推荐一些创业相关的",
+        "expect": {
+          "task": "recommend",
+          "action": "query"
+        }
+      }
+    ],
+    "category": "recommend"
+  },
+  {
+    "name": "SSE推荐",
+    "turns": [
+      {
+        "text": "SSE的活动呢",
+        "expect": {
+          "task": "recommend",
+          "action": "query",
+          "contains": [
+            "SSE"
+          ]
+        }
+      }
+    ],
+    "category": "recommend"
+  },
+  {
+    "name": "泛化活动推荐",
+    "turns": [
+      {
+        "text": "推荐最近可以参加的活动",
+        "expect": {
+          "task": "recommend",
+          "action": "query"
+        }
+      }
+    ],
+    "category": "recommend"
+  }
+]

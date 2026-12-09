@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="600" height="500" role="img" aria-label="小封睡在信箱上">
+  <circle cx="300" cy="255" r="230" fill="#EDF3EE"/>
+  <circle cx="300" cy="255" r="230" fill="none" stroke="#D8E4DA" stroke-width="2"/>
+  <ellipse cx="300" cy="465" rx="196" ry="16" fill="#0F4A3C" opacity="0.08"/>
+
+  <!-- 信箱 -->
+  <rect x="120" y="252" width="360" height="198" rx="46" fill="#1D6B56"/>
+  <rect x="180" y="300" width="240" height="20" rx="10" fill="#0F4A3C"/>
+  <rect x="180" y="438" width="22" height="36" rx="10" fill="#0F4A3C"/>
+  <rect x="398" y="438" width="22" height="36" rx="10" fill="#0F4A3C"/>
+
+  <!-- 露出一半的信 -->
+  <g transform="rotate(-3 300 300)">
+    <rect x="228" y="282" width="144" height="34" rx="6" fill="#F7F2E7"/>
+    <path d="M228 284 L300 316 L372 284" fill="none" stroke="#D9CDB8" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="300" cy="301" r="8" fill="#B5432E"/>
+  </g>
+
+  <!-- 小红旗 -->
+  <path d="M478 272 L478 330" stroke="#0F4A3C" stroke-width="7" stroke-linecap="round"/>
+  <path d="M478 274 L520 286 L478 300 Z" fill="#B5432E"/>
+
+  <!-- 睡在信箱上的猫 -->
+  <ellipse cx="300" cy="276" rx="106" ry="14" fill="#0F4A3C" opacity="0.22"/>
+  <path d="M206 238 C206 200 244 176 300 176 C356 176 394 200 394 238 C394 270 356 288 300 288 C244 288 206 270 206 238 Z" fill="#17594A"/>
+  <path d="M232 268 C 196 286 172 320 180 356 C 184 374 190 384 196 390" fill="none" stroke="#0F4A3C" stroke-width="22" stroke-linecap="round"/>
+  <path d="M196 390 C 200 392 204 393 208 394" fill="none" stroke="#F7F2E7" stroke-width="22" stroke-linecap="round"/>
+
+  <!-- 猫头 -->
+  <ellipse cx="352" cy="266" rx="52" ry="12" fill="#0F4A3C" opacity="0.18"/>
+  <g transform="translate(334,152)">
+    <path d="M26 52 C20 36 14 20 12 10 C10 3 17 0 22 4 C36 16 47 26 53 35 Z" fill="#17594A"/>
+    <path d="M96 35 C108 24 120 14 130 7 C135 3 141 8 138 14 C132 28 124 41 116 51 Z" fill="#17594A"/>
+    <path d="M136 12 L129 20 L139 22 Z" fill="#F7F2E7"/>
+    <path d="M25 40 C21 28 18 19 17 13 C23 17 32 24 38 31 Z" fill="#2A6B5A"/>
+    <path d="M101 37 C109 29 117 22 124 17 C121 26 115 35 109 42 Z" fill="#2A6B5A"/>
+    <path d="M16 72 C16 34 43 16 77 16 C111 16 138 34 138 72 C138 108 113 128 77 128 C41 128 16 108 16 72 Z" fill="#17594A"/>
+
+    <!-- 闭眼 -->
+    <path d="M34 72 Q48 82 62 72" fill="none" stroke="#0F4A3C" stroke-width="4" stroke-linecap="round"/>
+    <path d="M92 72 Q106 82 120 72" fill="none" stroke="#0F4A3C" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- 口鼻 -->
+    <path d="M52 92 Q77 84 102 92 Q107 108 87 116 Q77 120 67 116 Q47 108 52 92 Z" fill="#F7F2E7"/>
+    <path d="M74 95 L81 95 L77.5 99 Z" fill="#0F4A3C"/>
+    <path d="M77.5 99 L77.5 103 M77.5 103 Q72 108 69 105 M77.5 103 Q83 108 86 105" fill="none" stroke="#0F4A3C" stroke-width="2" stroke-linecap="round"/>
+    <path d="M50 98 L36 94 M50 104 L34 104 M105 98 L119 94 M105 104 L121 104" stroke="#F7F2E7" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+
+    <!-- 项圈与火漆牌 -->
+    <path d="M28 122 Q77 148 126 122" fill="none" stroke="#0F4A3C" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="77" cy="144" r="11" fill="#B5432E"/>
+    <rect x="71" y="141" width="12" height="7" rx="1.2" fill="#F7F2E7"/>
+    <path d="M71 141 L77 145 L83 141" fill="none" stroke="#B5432E" stroke-width="1.2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- 呼吸的小火花 -->
+  <path d="M520 200 L524 212 L536 216 L524 220 L520 232 L516 220 L504 216 L516 212 Z" fill="#D9A441" opacity="0.8"/>
+</svg>

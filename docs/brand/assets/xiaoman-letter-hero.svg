@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="600" height="700" role="img" aria-label="小满 MK-01 信件精灵">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8F5EC"/>
+      <stop offset="1" stop-color="#EEE8DA"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1F6F1"/>
+      <stop offset="1" stop-color="#E4EDE6"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="300" cy="350" r="270" fill="url(#bg)"/>
+  <circle cx="300" cy="350" r="270" fill="none" stroke="#D8E4DA" stroke-width="2"/>
+  <ellipse cx="300" cy="606" rx="86" ry="10" fill="#0F4A3C" opacity="0.08"/>
+
+  <!-- 折纸身体 -->
+  <path d="M232 424 C232 408 250 398 300 398 C350 398 368 408 368 424 L368 520 C368 542 344 552 300 552 C256 552 232 542 232 520 Z" fill="url(#paper)" stroke="#E4DAC6" stroke-width="2"/>
+  <path d="M252 424 L300 466 L348 424 L348 444 L300 486 L252 444 Z" fill="#17594A"/>
+  <path d="M262 500 C262 490 272 484 300 484 C328 484 338 490 338 500" fill="none" stroke="#E4DAC6" stroke-width="2"/>
+  <circle cx="300" cy="522" r="20" fill="#17594A"/>
+  <circle cx="300" cy="522" r="20" fill="none" stroke="#D9A441" stroke-width="2" opacity="0.7"/>
+  <text x="300" y="525" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="7" letter-spacing="1" fill="#F7F2E7">MK-01</text>
+
+  <!-- 机械手臂 -->
+  <path d="M236 468 L208 505" stroke="#17594A" stroke-width="14" stroke-linecap="round"/>
+  <path d="M364 468 L392 505" stroke="#17594A" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="236" cy="468" r="8" fill="#0F4A3C"/>
+  <circle cx="364" cy="468" r="8" fill="#0F4A3C"/>
+  <rect x="196" y="498" width="22" height="18" rx="8" fill="#F7F2E7"/>
+  <rect x="382" y="498" width="22" height="18" rx="8" fill="#F7F2E7"/>
+  <path d="M202 503 L202 511 M209 503 L209 511 M388 503 L388 511 M395 503 L395 511" stroke="#17594A" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- 左手的信 -->
+  <g transform="rotate(-8 180 520)">
+    <rect x="140" y="500" width="72" height="46" rx="4" fill="#FBF8F0" stroke="#D9CDB8" stroke-width="2"/>
+    <path d="M140 502 L176 526 L212 502" fill="none" stroke="#D9CDB8" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="176" cy="524" r="5" fill="#B5432E"/>
+  </g>
+
+  <!-- 右手的火漆印章 -->
+  <path d="M400 520 L400 534" stroke="#0F4A3C" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="400" cy="548" r="14" fill="#B5432E"/>
+  <rect x="394" y="545" width="12" height="7" rx="1.2" fill="#F7F2E7"/>
+  <path d="M394 545 L400 549 L406 545" fill="none" stroke="#B5432E" stroke-width="1.2" stroke-linejoin="round"/>
+
+  <!-- 颈部 -->
+  <rect x="284" y="386" width="32" height="26" rx="8" fill="#0F4A3C"/>
+
+  <!-- 信封头 -->
+  <rect x="190" y="148" width="220" height="240" rx="34" fill="url(#paper)" stroke="#E4DAC6" stroke-width="2"/>
+  <path d="M190 184 L300 104 L410 184" fill="#FBF8F0" stroke="#E4DAC6" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M190 184 L300 250 L410 184" fill="none" stroke="#E4DAC6" stroke-width="2" opacity="0.65"/>
+  <path d="M190 184 L190 388 M410 184 L410 388" stroke="#E4DAC6" stroke-width="2" opacity="0.45"/>
+
+  <!-- 邮票脸：穿孔边框 + 深色屏 -->
+  <rect x="234" y="218" width="132" height="104" rx="8" fill="#F7F2E7"/>
+  <rect x="240" y="224" width="120" height="92" rx="6" fill="#0E2B25" stroke="#F7F2E7" stroke-width="6" stroke-dasharray="1 11" stroke-linecap="round"/>
+
+  <!-- 眉毛 -->
+  <path d="M262 246 Q276 241 290 246" fill="none" stroke="#D9A441" stroke-width="2.4" stroke-linecap="round" opacity="0.7"/>
+  <path d="M310 246 Q324 241 338 246" fill="none" stroke="#D9A441" stroke-width="2.4" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- 眼睛 -->
+  <rect x="262" y="258" width="28" height="11" rx="5.5" fill="#D9A441"/>
+  <rect x="310" y="258" width="28" height="11" rx="5.5" fill="#D9A441"/>
+  <circle cx="267" cy="261" r="2" fill="#F7F2E7" opacity="0.8"/>
+  <circle cx="315" cy="261" r="2" fill="#F7F2E7" opacity="0.8"/>
+
+  <!-- 嘴 -->
+  <path d="M288 292 Q300 298 312 292" fill="none" stroke="#D9A441" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- 火漆封蜡：耳侧 -->
+  <circle cx="414" cy="318" r="22" fill="#B5432E"/>
+  <circle cx="414" cy="318" r="22" fill="none" stroke="#8E3323" stroke-width="2"/>
+  <rect x="405" y="313" width="18" height="11" rx="1.5" fill="#F7F2E7"/>
+  <path d="M405 313 L414 319 L423 313" fill="none" stroke="#B5432E" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- 帽侧小旗 / 通知 -->
+  <path d="M402 168 L428 112" stroke="#0F4A3C" stroke-width="6" stroke-linecap="round"/>
+  <path d="M428 112 L462 124 L455 142 L421 130 Z" fill="#B5432E"/>
+  <circle cx="428" cy="112" r="4" fill="#D9A441"/>
+
+  <!-- 火花 -->
+  <path d="M492 150 L497 165 L512 170 L497 175 L492 190 L487 175 L472 170 L487 165 Z" fill="#D9A441" opacity="0.85"/>
+</svg>

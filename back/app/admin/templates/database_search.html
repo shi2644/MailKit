@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}跨表搜索 · MailKit Admin{% endblock %}
+{% block content %}
+  <a class="back-link" href="/admin/database">‹ 返回数据库</a>
+
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Search</p>
+      <h1>跨表搜索</h1>
+      <p class="page-sub">在全部表的全部可搜索字段中查找同一关键词，例如邮箱、用户 ID、主题、金额片段。</p>
+    </div>
+  </header>
+
+  <form class="search-row" method="get" action="/admin/database/search" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input
+      type="search"
+      name="q"
+      value="{{ q }}"
+      placeholder="输入关键词，在所有表中搜索"
+      aria-label="跨表搜索"
+      {% if not q %}autofocus{% endif %}
+    >
+    <button class="button button-primary button-sm" type="submit">搜索</button>
+    {% if q %}<a class="button button-ghost button-sm" href="/admin/database/search">清空</a>{% endif %}
+  </form>
+
+  {% if q %}
+    <p class="db-search-summary">
+      「{{ q }}」在 {{ hits|length }} 张表中命中 {{ total }} 行。
+    </p>
+
+    {% if hits %}
+      {% include "_search_hits.html" %}
+    {% else %}
+      <div class="empty">
+        <span class="empty-glyph" aria-hidden="true">◌</span>
+        <p>没有匹配的数据，换个关键词试试</p>
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="empty">
+      <span class="empty-glyph" aria-hidden="true">⌕</span>
+      <p>输入关键词后回车，会在全部数据表中查找并给出命中表与样例记录</p>
+    </div>
+  {% endif %}
+{% endblock %}

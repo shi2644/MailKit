@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>状态机 × 分层判别器 · 技术学习路径</title>
+<style>
+  :root {
+    --bg: #f5f6fa; --panel: #ffffff; --line: #e4e7ee; --ink: #1b2130;
+    --muted: #6b7280; --soft: #8a91a3;
+    --accent: #2f6fed; --accent-soft: #eef3ff;
+    --violet: #7c5cfc; --violet-soft: #f2efff;
+    --good: #16a34a; --good-soft: #e9f8ef;
+    --warn: #d97706; --warn-soft: #fff6e6;
+    --bad: #dc2626; --bad-soft: #fdecec;
+    --radius: 12px;
+    --shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+  body {
+    margin: 0; color: var(--ink); background: var(--bg);
+    font: 14px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.35; }
+  code { font-family: var(--mono); font-size: .9em; background: #f1f3f8;
+         padding: 1px 5px; border-radius: 5px; color: #34405a; }
+
+  .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); max-width: 1360px; margin: 0 auto; }
+
+  /* ---------- sidebar ---------- */
+  .side { position: sticky; top: 0; height: 100vh; padding: 24px 18px;
+          border-right: 1px solid var(--line); background: var(--panel);
+          display: flex; flex-direction: column; gap: 18px; }
+  .brand { font-weight: 700; font-size: 15px; letter-spacing: .2px; }
+  .brand small { display: block; font-weight: 500; color: var(--soft); font-size: 11.5px;
+                 letter-spacing: .5px; text-transform: uppercase; margin-top: 2px; }
+  .side nav { display: flex; flex-direction: column; gap: 2px; }
+  .side nav a { color: #4b5563; font-size: 13px; padding: 7px 10px; border-radius: 8px;
+                display: flex; align-items: center; gap: 8px; }
+  .side nav a:hover { background: #f5f7fb; color: var(--accent); }
+  .side nav a b { font-weight: 600; color: var(--soft); font-size: 11px; font-family: var(--mono); }
+  .progress-card { margin-top: auto; border: 1px solid var(--line); border-radius: var(--radius);
+                   padding: 14px; background: linear-gradient(180deg,#fbfcff,#fff); }
+  .ring-wrap { display: flex; align-items: center; gap: 12px; }
+  .ring { width: 54px; height: 54px; border-radius: 50%; flex: none;
+          background: conic-gradient(var(--accent) calc(var(--p, 0) * 1%), #e6e9f1 0);
+          display: grid; place-items: center; transition: background .35s ease; }
+  .ring i { width: 40px; height: 40px; border-radius: 50%; background: #fff;
+            display: grid; place-items: center; font-style: normal; font-weight: 700;
+            font-size: 12px; color: var(--accent); }
+  .progress-card p { margin: 0; font-size: 12px; color: var(--muted); }
+  .progress-card strong { display: block; font-size: 13px; color: var(--ink); }
+
+  /* ---------- main ---------- */
+  main { min-width: 0; padding: 30px 36px 80px; }
+  .hero { background: radial-gradient(1200px 260px at 0% 0%, #eef3ff, transparent),
+                     radial-gradient(800px 240px at 100% 0%, #f3f0ff, transparent), #fff;
+          border: 1px solid var(--line); border-radius: 16px; padding: 30px 30px 26px;
+          box-shadow: var(--shadow); }
+  .hero .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+                  color: var(--violet); font-weight: 700; }
+  .hero h1 { font-size: 26px; margin: 8px 0 10px; letter-spacing: -.3px; }
+  .hero p { margin: 0; color: var(--muted); max-width: 860px; }
+  .hero .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .pill { font-size: 12px; padding: 4px 10px; border-radius: 999px;
+          background: #f2f4f9; color: #475069; border: 1px solid #e6e9f1; }
+  .pill.b { background: var(--accent-soft); color: #2348a8; border-color: #dbe6ff; }
+  .pill.v { background: var(--violet-soft); color: #5b3fd6; border-color: #e4ddff; }
+
+  section { margin-top: 34px; }
+  .sec-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .sec-head h2 { font-size: 19px; letter-spacing: -.2px; }
+  .sec-head span { font-size: 12px; color: var(--soft); font-family: var(--mono); }
+  .sec-desc { color: var(--muted); margin: 0 0 16px; max-width: 880px; font-size: 13.5px; }
+
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+  .rule { border: 1px solid #e6e9f1; border-radius: var(--radius); padding: 14px 15px; background: #fff; }
+  .rule h4 { font-size: 13px; margin-bottom: 4px; }
+  .rule p { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .rule .n { font-family: var(--mono); font-size: 11px; color: var(--violet); }
+
+  /* ---------- path ---------- */
+  .phase { position: relative; background: var(--panel); border: 1px solid var(--line);
+           border-radius: var(--radius); padding: 18px 20px 16px; margin-bottom: 12px;
+           box-shadow: 0 1px 1px rgba(16,24,40,.02); }
+  .phase::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px;
+                   border-radius: 3px; background: linear-gradient(180deg, var(--accent), var(--violet)); }
+  .phase-head { display: flex; gap: 14px; align-items: flex-start; }
+  .phase-idx { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--accent);
+               background: var(--accent-soft); border-radius: 8px; padding: 4px 8px; flex: none; }
+  .phase h3 { font-size: 15px; }
+  .phase .days { font-size: 12px; color: var(--soft); }
+  .goal { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .tasks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; margin: 12px 0 8px; }
+  .task { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; padding: 3px 0;
+          cursor: pointer; color: #333b4d; }
+  .task input { margin: 3px 0 0; accent-color: var(--accent); width: 14px; height: 14px; flex: none; }
+  .task input:checked + span { color: var(--soft); text-decoration: line-through; }
+  .pitfall { font-size: 12.5px; color: #8a5a00; background: var(--warn-soft);
+             border: 1px solid #f6e2bd; border-radius: 8px; padding: 7px 10px; margin: 8px 0; }
+  .res { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { font-size: 11.5px; color: #4b5563; background: #f6f7fb; border: 1px solid #e8ebf2;
+          border-radius: 999px; padding: 2px 9px; }
+
+  /* ---------- labs ---------- */
+  .lab { background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+         box-shadow: var(--shadow); overflow: hidden; }
+  .lab-head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: flex;
+              align-items: center; gap: 10px; background: linear-gradient(180deg,#fcfdff,#fff); }
+  .lab-head h3 { font-size: 14.5px; }
+  .lab-head .hint { font-size: 12px; color: var(--soft); margin-left: auto; }
+  .lab-body { padding: 16px 18px 18px; }
+  .grid2 { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+  .grid-3-2 { display: grid; grid-template-columns: minmax(0,3fr) minmax(0,2fr); gap: 16px; }
+  .panel { border: 1px solid #eaedf4; border-radius: 10px; background: #fcfdff; padding: 12px; }
+  .panel h4 { font-size: 12px; color: var(--soft); text-transform: uppercase; letter-spacing: .06em;
+              margin-bottom: 8px; font-weight: 700; }
+  pre { margin: 0; background: #0f172a; color: #dbe4f3; padding: 12px 13px; border-radius: 9px;
+        font: 12px/1.6 var(--mono); overflow: auto; }
+  pre.tall { max-height: 300px; }
+  .log { display: flex; flex-direction: column; gap: 5px; max-height: 168px; overflow: auto;
+         font-size: 12px; }
+  .log .row { display: flex; gap: 8px; align-items: baseline; }
+  .log .tag { font-family: var(--mono); font-size: 10.5px; padding: 1px 6px; border-radius: 4px;
+              background: #eef1f7; color: #5b6478; flex: none; min-width: 50px; text-align: center; }
+  .log .tag.user { background: #eef3ff; color: #2f5fcf; }
+  .log .tag.extract { background: var(--violet-soft); color: #5b3fd6; }
+  .log .tag.check { background: var(--warn-soft); color: #9a6400; }
+  .log .tag.final { background: var(--good-soft); color: #12703f; }
+  .log .tag.ask { background: #eef7ff; color: #1b6aa5; }
+
+  /* state machine flow */
+  .flow { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .node { font-size: 12px; padding: 7px 12px; border-radius: 9px; border: 1px solid #e2e6ef;
+          background: #fff; color: #4b5563; transition: .25s ease; white-space: nowrap; }
+  .node b { display: block; font-size: 12.5px; color: var(--ink); font-weight: 600; }
+  .node span { font-size: 10.5px; color: var(--soft); font-family: var(--mono); }
+  .node.active { background: var(--accent); border-color: var(--accent); color: #dce8ff;
+                 box-shadow: 0 0 0 4px rgba(47,111,237,.12); transform: translateY(-1px); }
+  .node.active b { color: #fff; }
+  .node.active span { color: #c6d9ff; }
+  .node.done { border-color: #bfe6cd; background: var(--good-soft); }
+  .node.done b { color: #14743f; }
+  .arrow { color: #b8c0d0; font-size: 14px; }
+  .loop-note { font-size: 11.5px; color: var(--soft); background: #f7f8fc; border: 1px dashed #dfe4ee;
+               border-radius: 7px; padding: 5px 9px; margin-bottom: 12px; }
+
+  /* chat */
+  .bubble { background: #f4f7ff; border: 1px solid #e2eaff; border-radius: 10px;
+            padding: 10px 12px; font-size: 13px; color: #2b3a5c; margin-bottom: 10px; min-height: 42px; }
+  .bubble b { color: var(--accent); }
+  .answer-row { display: flex; gap: 8px; }
+  .answer-row textarea { flex: 1; resize: vertical; min-height: 56px; border: 1px solid var(--line);
+                         border-radius: 9px; padding: 9px 10px; font: inherit; font-size: 13px; color: var(--ink); }
+  .answer-row textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47,111,237,.1); }
+  button { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 8px;
+           padding: 7px 13px; font: inherit; font-size: 13px; cursor: pointer; transition: .15s; }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button.primary:hover { background: #2560d8; color: #fff; }
+  button.ghost { background: transparent; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .samples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .samples button { font-size: 11.5px; padding: 4px 9px; border-radius: 999px; color: var(--muted); }
+  .samples button:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* scoring */
+  .field { margin-bottom: 12px; }
+  .field > label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
+  select, input[type=number] { width: 100%; padding: 7px 9px; border: 1px solid var(--line);
+        border-radius: 8px; font: inherit; font-size: 13px; color: var(--ink); background: #fff; }
+  .checks { display: flex; flex-direction: column; gap: 5px; }
+  .checks label { display: flex; gap: 7px; align-items: center; font-size: 12.5px; color: #3c4457; }
+  .checks input { accent-color: var(--accent); }
+  .weights { display: flex; flex-direction: column; gap: 6px; max-height: 172px; overflow: auto; }
+  .wrow { display: grid; grid-template-columns: 44px 1fr 30px; gap: 8px; align-items: center; font-size: 12px; }
+  .wrow input[type=range] { accent-color: var(--violet); width: 100%; }
+  .wrow .val { font-family: var(--mono); font-size: 11.5px; text-align: right; color: var(--violet); }
+
+  .score-box { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+  .score-big { font-size: 34px; font-weight: 800; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+  .tier { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .tier.high { background: var(--bad-soft); color: var(--bad); }
+  .tier.mid { background: var(--warn-soft); color: #9a6400; }
+  .tier.low { background: var(--good-soft); color: #12703f; }
+  .trace { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; margin-top: 4px; }
+  .trace .tr { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0;
+               border-bottom: 1px dashed #eef0f5; }
+  .trace .tr:last-child { border-bottom: 0; }
+  .trace .d { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .pos { color: var(--good); } .neg { color: var(--bad); }
+  .flag { font-size: 11.5px; border-radius: 7px; padding: 4px 8px; display: inline-block;
+          background: #f4f6fb; color: #5b6478; border: 1px solid #e8ebf2; margin-top: 8px; }
+  .flag.on { background: var(--good-soft); color: #12703f; border-color: #c8ecd6; }
+
+  /* decoding */
+  .tokens { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tok { font-size: 12px; font-family: var(--mono); padding: 4px 9px; border-radius: 7px;
+         background: #f4f6fb; border: 1px solid #e6eaf2; color: #4b5563; transition: .2s; }
+  .tok.masked { opacity: .3; text-decoration: line-through; background: #f6f7f9; }
+  .tok.chosen { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tok.chosen.bad { background: var(--bad); border-color: var(--bad); }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .kpi { background: #fbfcff; border: 1px solid #eaedf4; border-radius: 9px; padding: 8px 10px; }
+  .kpi b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: 11px; color: var(--soft); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; padding: 6px 12px; font-size: 12px; }
+  .seg button.on { background: var(--accent); color: #fff; }
+  .seg button.on:hover { color: #fff; }
+
+  /* table */
+  table.stack { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; }
+  table.stack th { text-align: left; font-size: 11.5px; color: var(--soft); text-transform: uppercase;
+                   letter-spacing: .05em; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  table.stack td { padding: 10px; border-bottom: 1px solid #f0f2f7; vertical-align: top; }
+  table.stack tr:last-child td { border-bottom: 0; }
+  table.stack td:first-child { font-weight: 600; white-space: nowrap; }
+
+  details.qa { background: #fff; border: 1px solid var(--line); border-radius: 10px;
+              padding: 10px 14px; margin-bottom: 8px; }
+  details.qa summary { cursor: pointer; font-size: 13.5px; font-weight: 600; color: #2b3244; }
+  details.qa p { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+
+  footer { margin-top: 40px; color: var(--soft); font-size: 12px; text-align: center; }
+
+  @media (max-width: 1000px) {
+    .shell { grid-template-columns: 1fr; }
+    .side { position: static; height: auto; flex-direction: row; align-items: center;
+            flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 16px; }
+    .side nav { flex-direction: row; flex-wrap: wrap; }
+    .progress-card { margin: 0 0 0 auto; border: 0; padding: 0; background: none; }
+    .progress-card p { display: none; }
+    main { padding: 18px 16px 60px; }
+    .grid2, .grid-3-2, .rules, .tasks { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">MailKit · 技术学习<small>State Machine × Classifier</small></div>
+    <nav>
+      <a href="#path"><b>00</b>学习路径</a>
+      <a href="#lab-graph"><b>01</b>状态机实验台</a>
+      <a href="#lab-extract"><b>02</b>槽位抽取实验台</a>
+      <a href="#lab-score"><b>03</b>评分判别实验台</a>
+      <a href="#lab-decode"><b>04</b>受限解码实验台</a>
+      <a href="#stack"><b>05</b>技术栈与验收</a>
+      <a href="#quiz"><b>06</b>自测题</a>
+    </nav>
+    <div class="progress-card">
+      <div class="ring-wrap">
+        <div class="ring" id="ring" style="--p:0"><i id="ring-txt">0%</i></div>
+        <div>
+          <strong id="prog-txt">0 / 0</strong>
+          <p>完成勾选后自动保存</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <div class="kicker">Learning Path · 19 天</div>
+      <h1>从零搭出「状态机对话 + 分层判别器」</h1>
+      <p>目标不是背 API，而是能在 19 天内独立跑通这条链路：<b>LangGraph 状态图</b> → <b>interrupt 跨请求暂停恢复</b> →
+        <b>受限解码槽位抽取</b> → <b>JSONB 画像</b> → <b>规则加权评分</b> → <b>append-only 可观测</b>。
+        页面里 4 个实验台都可以直接操作，用来验证你对该模块的理解是否真的成立。</p>
+      <div class="meta-row">
+        <span class="pill b">Python 3.11+</span>
+        <span class="pill b">LangGraph</span>
+        <span class="pill v">Pydantic v2</span>
+        <span class="pill v">PostgreSQL JSONB</span>
+        <span class="pill">OpenAI json_schema / Outlines</span>
+        <span class="pill">FastAPI</span>
+      </div>
+      <div class="rules">
+        <div class="rule"><h4><span class="n">RULE 1</span> 控制流用图，不用循环</h4>
+          <p>State 存数据、Node 做计算、Edge 决定下一步。迭代上限写在 conditional edge 里，不做无限追问。</p></div>
+        <div class="rule"><h4><span class="n">RULE 2</span> 抽取靠约束，不靠解析</h4>
+          <p>用受限解码把输出绑到 JSON Schema，别让模型自由写 JSON 再 json.loads，否则失败率无法收敛。</p></div>
+        <div class="rule"><h4><span class="n">RULE 3</span> 评分是纯代码</h4>
+          <p>LLM 只产出特征，加权决策由可配置函数完成。画像热更新不需要重调模型，决策路径还能逐条解释。</p></div>
+      </div>
+    </div>
+
+    <section id="path">
+      <div class="sec-head"><h2>学习路径</h2><span>6 阶段 / 19 天 / 每阶段有可验收产物</span></div>
+      <p class="sec-desc">按顺序推进，上一阶段的验收不通过就不要进入下一阶段。勾选会保存在本地浏览器，换设备不迁移。</p>
+      <div id="path-list"></div>
+    </section>
+
+    <section id="lab-graph">
+      <div class="sec-head"><h2>实验台 01 · 状态机</h2><span>ask → extract → check → finalize</span></div>
+      <p class="sec-desc">输入一句话回答，观察 pending 如何收缩、turn_count 如何累加、conditional edge 如何在「继续追问」与「收束」之间路由。达到 3 轮上限会强制收束——这就是硬约束。</p>
+      <div class="lab">
+        <div class="lab-head"><h3>对话状态机模拟器</h3><span class="hint">状态保存在 checkpointer 中，跨请求可见</span></div>
+        <div class="lab-body">
+          <div class="flow" id="flow">
+            <div class="node" id="n-ask"><b>ask</b><span>提问</span></div>
+            <div class="arrow">→</div>
+            <div class="node" id="n-extract"><b>extract</b><span>联合抽取</span></div>
+            <div class="arrow">→</div>
+            <div class="node" id="n-check"><b>check</b><span>conditional edge</span></div>
+            <div class="arrow">→</div>
+            <div class="node" id="n-final"><b>finalize</b><span>带画像收束</span></div>
+          </div>
+          <div class="loop-note">↺ check → ask：pending 非空 且 turn_count &lt; 3 ；否则 → finalize（turn_limit / all_filled）</div>
+          <div class="grid-3-2">
+            <div>
+              <div class="bubble" id="question">正在初始化状态…</div>
+              <div class="answer-row">
+                <textarea id="answer" placeholder="用一句话回答，或点下方示例。可以一次回答多个槽位。"></textarea>
+                <button class="primary" id="send">发送</button>
+              </div>
+              <div class="samples" id="samples">
+                <button data-s="我的导师是 wang@cs.edu.cn，也很关注教务处的通知">示例：导师 + 教务处</button>
+                <button data-s="最关注课程和实习，选课截止要紧急提醒，每天 8 点给我日报">示例：一次填满</button>
+                <button data-s="先不告诉你">示例：无效回答</button>
+              </div>
+            </div>
+            <div class="panel">
+              <h4>State（checkpointer 快照）</h4>
+              <pre class="tall" id="state-json">{}</pre>
+            </div>
+          </div>
+          <div class="panel" style="margin-top:14px">
+            <h4>节点执行日志</h4>
+            <div class="log" id="graph-log"></div>
+            <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+              <button class="ghost" id="reset-graph">重置对话（新 thread_id）</button>
+              <span style="font-size:11.5px;color:var(--soft)" id="thread-id"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lab-extract">
+      <div class="sec-head"><h2>实验台 02 · 槽位抽取</h2><span>UNORDERED 联合抽取 + Schema 校验</span></div>
+      <p class="sec-desc">真实的抽取是「pending 列表 + 用户回答」一次调用，输出 <code>dict[slot, value | None]</code>，再用 Pydantic 校验。
+        这里用关键词规则模拟受限解码的结果：只有命中 Schema 的值才会入库，并附带 confidence 与 source。</p>
+      <div class="lab">
+        <div class="lab-head"><h3>一句话 → 结构化画像</h3><span class="hint">模拟 constrained decoding 输出</span></div>
+        <div class="lab-body">
+          <div class="grid2">
+            <div>
+              <div class="field">
+                <label>用户回答（自由文本）</label>
+                <textarea id="ex-text" style="width:100%;min-height:92px;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font:inherit;font-size:13px;resize:vertical">导师 wang@cs.edu.cn 的邮件要优先；课程和实习都要关注，面试通知算紧急，每天 8:30 汇总。</textarea>
+              </div>
+              <div class="samples" style="margin-top:0">
+                <button data-s="导师 wang@cs.edu.cn 的邮件要优先；课程和实习都要关注，面试通知算紧急，每天 8:30 汇总。">填充示例 1</button>
+                <button data-s="教务处和学院的通知都要提醒，考试和选课最重要，晚上 9 点汇总就行。">填充示例 2</button>
+              </div>
+              <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+                <button class="primary" id="ex-run">运行抽取</button>
+                <span style="font-size:11.5px;color:var(--soft)" id="ex-status">等待运行</span>
+              </div>
+              <div style="margin-top:12px;font-size:12px;color:var(--muted)">
+                抽取失败时，真实实现会把 ValidationError 回喂给模型重试 2–3 次；仍失败则保留 pending，下一轮继续问。
+              </div>
+            </div>
+            <div class="panel">
+              <h4>抽取结果（Pydantic 校验后）</h4>
+              <pre class="tall" id="ex-json">// 点击「运行抽取」查看结果</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lab-score">
+      <div class="sec-head"><h2>实验台 03 · 分层判别</h2><span>特征层 → 规则加权层 → 分数 / 理由 / 画像引用</span></div>
+      <p class="sec-desc">改左侧邮件特征和画像权重，右侧实时给出加权路径。注意「规则层直通」：白名单命中或黑名单+营销命中时，根本不需要调用 LLM 抽特征。</p>
+      <div class="lab">
+        <div class="lab-head"><h3>邮件优先级评分模拟器</h3><span class="hint">score = base + Σ 规则增量</span></div>
+        <div class="lab-body">
+          <div class="grid-3-2">
+            <div class="grid2" style="gap:14px">
+              <div>
+                <h4 style="font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">邮件特征</h4>
+                <div class="field">
+                  <label>发件人</label>
+                  <select id="s-sender">
+                    <option value="whitelist">画像白名单内</option>
+                    <option value="unknown">陌生发件人</option>
+                    <option value="blacklist">黑名单 / 群发营销</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>主题（LLM 抽取的 enum）</label>
+                  <select id="s-topic">
+                    <option value="课程">课程</option>
+                    <option value="考试">考试</option>
+                    <option value="实习">实习 / 招聘</option>
+                    <option value="活动">讲座 / 活动</option>
+                    <option value="行政">行政通知</option>
+                    <option value="营销">营销推广</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>紧急信号（可多选）</label>
+                  <div class="checks">
+                    <label><input type="checkbox" id="u-deadline" checked> 含明确截止时间</label>
+                    <label><input type="checkbox" id="u-reply"> 要求本人回复</label>
+                    <label><input type="checkbox" id="u-at"> 正文点名 @你</label>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>附件</label>
+                  <div class="checks"><label><input type="checkbox" id="s-attach"> 邮件带附件</label></div>
+                </div>
+                <div class="field">
+                  <label>回复链深度：<span id="depth-val" style="font-family:var(--mono)">0</span></label>
+                  <input type="range" id="s-depth" min="0" max="5" value="0" style="width:100%;accent-color:var(--accent)">
+                </div>
+              </div>
+              <div>
+                <h4 style="font-size:12px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">画像（热更新，不重训）</h4>
+                <div class="field">
+                  <label>主题权重</label>
+                  <div class="weights" id="weights"></div>
+                </div>
+                <div class="field">
+                  <label>紧急主题（命中 +1.5）</label>
+                  <div class="checks" id="urgent-list"></div>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <h4>决策输出</h4>
+              <div class="score-box">
+                <span class="score-big" id="score-num">0.0</span>
+                <span class="tier mid" id="score-tier">中</span>
+              </div>
+              <div class="trace" id="trace"></div>
+              <div class="flag" id="direct-flag">规则层直通：否</div>
+              <h4 style="margin-top:12px">输出对象</h4>
+              <pre id="score-json" style="max-height:210px"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lab-decode">
+      <div class="sec-head"><h2>实验台 04 · 受限解码</h2><span>Schema 编译成 FSM，采样前掩掉非法 token</span></div>
+      <p class="sec-desc">对比两种采样方式：关闭约束时模型可能吐出 Schema 外的字符串或越界的浮点数；开启受限解码后，非法 token 的 logit 被置为 -∞，输出从数学上 100% 符合 Schema。</p>
+      <div class="lab">
+        <div class="lab-head"><h3>token 掩码可视化</h3><span class="hint">字段：topic (enum) + confidence (number 0–1)</span></div>
+        <div class="lab-body">
+          <div class="grid-3-2">
+            <div>
+              <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
+                <div class="seg" id="mode-seg">
+                  <button data-mode="constrained" class="on">受限解码</button>
+                  <button data-mode="free">无约束</button>
+                </div>
+                <button class="primary" id="decode-run" style="margin-left:auto">采样一次</button>
+              </div>
+              <div class="tokens" id="tokens"></div>
+              <div class="kpis">
+                <div class="kpi"><b id="k-runs">0</b><span>采样次数</span></div>
+                <div class="kpi"><b id="k-ok">0</b><span>Schema 通过</span></div>
+                <div class="kpi"><b id="k-rate">—</b><span>匹配率</span></div>
+              </div>
+              <p style="font-size:12px;color:var(--muted);margin:0" id="decode-note">
+                topic 的 Schema 只允许 7 个 enum 值，其余候选 token 在采样前被掩码。
+              </p>
+            </div>
+            <div class="panel">
+              <h4>输出</h4>
+              <pre id="decode-json" style="max-height:170px">// 点击「采样一次」</pre>
+              <h4 style="margin-top:12px">校验</h4>
+              <pre id="decode-check" style="max-height:120px">// pending</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="sec-head"><h2>技术栈与验收</h2><span>最小可用组合</span></div>
+      <p class="sec-desc">第一版只验证核心链路时，可以把 LangGraph 换成更轻的流程编排，但 interrupt 的持久化与受限解码的 Schema 约束建议从第一天就采用——补这两项的成本远高于前期引入。</p>
+      <div style="border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff">
+        <table class="stack">
+          <thead><tr><th>层</th><th>选型</th><th>关键理由</th><th>最小替代</th></tr></thead>
+          <tbody>
+            <tr><td>对话状态机</td><td>LangGraph</td><td>interrupt() + PostgresSaver 原生支持跨请求暂停/恢复</td><td>自研状态表 + 路由函数</td></tr>
+            <tr><td>槽位抽取</td><td>受限解码</td><td>100% Schema 匹配，零解析失败</td><td>tool use 模式</td></tr>
+            <tr><td>画像存储</td><td>PostgreSQL JSONB</td><td>结构化字段 + 动态扩展，无需向量库</td><td>单表宽列（字段少时）</td></tr>
+            <tr><td>特征抽取</td><td>LLM + 规则引擎</td><td>LLM 做语义映射，规则做确定性信号</td><td>纯关键词（准确率下降）</td></tr>
+            <tr><td>评分</td><td>纯代码加权函数</td><td>画像可热更新，决策路径可解释</td><td>配置表 + 通用打分器</td></tr>
+            <tr><td>可观测</td><td>PG append-only 事件表</td><td>最小成本，按 email_id / thread_id 回溯</td><td>结构化日志文件</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rules" style="grid-template-columns:repeat(2,1fr)">
+        <div class="rule">
+          <h4>每天结束前的三问</h4>
+          <p>1. 这段代码在没有 LLM 的情况下能跑通吗？<br>2. 失败时我能知道是哪一层失败的吗？<br>3. 换个用户画像，结果会变、代码不用改吗？</p>
+        </div>
+        <div class="rule">
+          <h4>最终验收（第 19 天）</h4>
+          <p>新用户 3 轮内建好画像；重启服务后对话能继续；200 条脏输入 0 解析失败；任取一封邮件能在 30 秒内解释打分理由。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz">
+      <div class="sec-head"><h2>自测题</h2><span>能讲清楚才算学会</span></div>
+      <p class="sec-desc">先自己回答，再展开对照。答不上来的题，回到对应阶段的实验台再操作一遍。</p>
+      <details class="qa"><summary>为什么 interrupt() 必须配合 checkpointer？</summary>
+        <p>因为多轮对话跨越多个 HTTP 请求，进程随时可能退出。interrupt 只是把控制权交还调用方，状态要靠 checkpointer 写快照；没有 checkpointer 就没有可恢复的上下文，恢复时也无从重建 State。</p></details>
+      <details class="qa"><summary>interrupt() 之前为什么要求代码幂等？</summary>
+        <p>恢复（Command(resume=...)）时节点会从头重新执行，interrupt 之前的语句会再跑一遍。写库、发消息、扣额度这类副作用必须放到 interrupt 之后，或做成幂等操作，否则会重复执行。</p></details>
+      <details class="qa"><summary>为什么不让 LLM 直接输出「重要性分数」？</summary>
+        <p>分数不可复现、不可解释，改画像就得重调模型。拆成特征层（LLM + 规则）和加权层（纯代码）后，画像只是配置数据，决策路径能按规则逐条列出，成本和延迟也可控。</p></details>
+      <details class="qa"><summary>受限解码解决了什么问题？为什么不能「先自由生成再 json.loads」？</summary>
+        <p>受限解码在采样阶段按编译好的自动机掩掉非法 token，从数学上保证输出符合 Schema；自由生成再解析会把「格式错误」变成运行时异常，重试成本高且失败率无法收敛到 0。</p></details>
+      <details class="qa"><summary>什么时候可以跳过 LLM 特征抽取？</summary>
+        <p>规则层能给出高置信结论时：白名单命中、或黑名单 + 营销主题命中。用 conditional edge 直接路由到输出节点，既降延迟又降成本；只有规则无法裁决时才进 LLM 节点。</p></details>
+    </section>
+
+    <footer>生成于 2026-11-23 · 与项目 <code>docs/</code> 文档同源，单文件可离线打开</footer>
+  </main>
+</div>
+
+<script>
+/* ============================== 学习路径 ============================== */
+const PHASES = [
+  {
+    id: 'p1', title: '地基：状态、类型与图思维', days: '2 天',
+    goal: '把「对话」看成数据结构的迁移，而不是一段脚本。',
+    items: [
+      '用 Pydantic 定义 SlotValue(value, confidence, source)',
+      '定义 Profile / EmailFeatures 两个模型，字段控制在 8–12 个',
+      '手绘状态图：start → ask → extract → check → finalize',
+      '写下结论：为什么控制流不该用 while 循环'
+    ],
+    pit: '一上来就接 LLM。先把纯 Python 状态机跑通，接模型是最后一步。',
+    res: ['LangGraph: Graph API 概念', 'Pydantic v2 文档', 'TypedDict vs Pydantic 取舍']
+  },
+  {
+    id: 'p2', title: '跑通状态机骨架', days: '3 天',
+    goal: 'State 存 filled / pending / current_step / turn_count / done，边控制继续或收束。',
+    items: [
+      'add_node 实现 ask / extract / check / finalize 四个节点',
+      'conditional edge 判断 pending 为空或 turn_count >= 3',
+      '每轮打印 State，确认 pending 单调收缩',
+      '不加 checkpointer，纯内存跑通 3 轮并强制收束'
+    ],
+    pit: '把提问文案和控制流揉进同一节点。提问是渲染，路由是判断，必须拆开。',
+    res: ['conditional_edges 官方示例', 'Reducer / 状态合并语义']
+  },
+  {
+    id: 'p3', title: '跨请求暂停与恢复', days: '3 天',
+    goal: 'HTTP 请求之间能暂停，进程重启后还能接着聊。',
+    items: [
+      '开发用 InMemorySaver，验证 interrupt + Command(resume)',
+      '切到 PostgresSaver，用 thread_id 隔离会话',
+      'FastAPI 暴露 POST /chat 与 POST /chat/resume',
+      'kill 服务重启后，同一 thread_id 继续对话',
+      '检查 interrupt 之前的代码是否幂等'
+    ],
+    pit: 'interrupt 恢复时节点会从头重跑，写库/发消息放到 interrupt 之后。',
+    res: ['interrupt / Command 文档', 'AsyncPostgresSaver 建表机制']
+  },
+  {
+    id: 'p4', title: '受限解码与联合抽取', days: '4 天',
+    goal: '输出 100% 符合 Schema，一次回答可填多个槽位。',
+    items: [
+      'OpenAI 用 response_format json_schema，Anthropic 用 tool use',
+      '本地模型用 Outlines / Guidance 做 logit masking',
+      'Schema 保持扁平：嵌套 ≤ 2 层、分类字段用 enum',
+      '模糊字段 required + 显式 null，数字字段加 min/max',
+      'UNORDERED：pending 列表一次联合抽取',
+      'ValidationError 回喂重试 2–3 次，仍失败则保留 pending'
+    ],
+    pit: 'prompt 里写「请输出 JSON」再解析。解析失败率永远收敛不到 0。',
+    res: ['OpenAI Structured Outputs', 'Outlines 文档', 'Anthropic tool use']
+  },
+  {
+    id: 'p5', title: '画像存储与分层判别', days: '4 天',
+    goal: '画像可热更新，评分是纯函数，决策可解释。',
+    items: [
+      'PostgreSQL JSONB 存 profile，字段直接对应评分维度',
+      '规则信号先算：白名单 / 黑名单 / 回复链深度 / 附件',
+      'LLM 只抽 topic / urgency_signals / sender_relation（enum）',
+      '实现 score(features, profile) 纯函数与权重配置',
+      'conditional edge：高置信直接路由，跳过 LLM 节点',
+      '输出 priority / reason / profile_fields_used / features',
+      '建 30 封标定集，人工核对分数与理由'
+    ],
+    pit: '画像存成自然语言 blob。评分器读不了，只能在 prompt 里硬塞。',
+    res: ['PG JSONB 与 GIN 索引', '评分权重配置化', '置信直通路由']
+  },
+  {
+    id: 'p6', title: '可观测、成本与压测', days: '3 天',
+    goal: '任何一封邮件的判定都能在 30 秒内回溯。',
+    items: [
+      'append-only 表：thread_id / turn / node / input 快照 / output',
+      '记录 llm_tokens 与 latency_ms',
+      '按 email_id 还原完整特征向量与加权路径',
+      '估算单封成本，压测 100 封并检查超时',
+      '回归：改权重后重跑标定集，diff 分数分布'
+    ],
+    pit: '只打日志不落结构化字段。真出问题时翻不到决策路径。',
+    res: ['PG 事件表设计', 'LangSmith（可选）', '成本与延迟预算']
+  }
+];
+
+const pathList = document.getElementById('path-list');
+PHASES.forEach((p, i) => {
+  const el = document.createElement('article');
+  el.className = 'phase';
+  el.innerHTML = `
+    <div class="phase-head">
+      <span class="phase-idx">${String(i + 1).padStart(2, '0')}</span>
+      <div>
+        <h3>${p.title} <span class="days">· ${p.days}</span></h3>
+        <p class="goal">${p.goal}</p>
+      </div>
+    </div>
+    <div class="tasks">
+      ${p.items.map((it, j) => `<label class="task"><input type="checkbox" data-key="${p.id}-${j}"><span>${it}</span></label>`).join('')}
+    </div>
+    ${p.pit ? `<div class="pitfall">常见坑：${p.pit}</div>` : ''}
+    <div class="res">${p.res.map(r => `<span class="chip">${r}</span>`).join('')}</div>
+  `;
+  pathList.appendChild(el);
+});
+
+const STORE_KEY = 'mailcue-learning-v1';
+const boxes = Array.from(document.querySelectorAll('.task input'));
+const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) { return {}; } })();
+boxes.forEach(b => { if (saved[b.dataset.key]) b.checked = true; });
+
+function updateProgress() {
+  const total = boxes.length;
+  const done = boxes.filter(b => b.checked).length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById('ring').style.setProperty('--p', pct);
+  document.getElementById('ring-txt').textContent = pct + '%';
+  document.getElementById('prog-txt').textContent = `${done} / ${total} 项`;
+}
+boxes.forEach(b => b.addEventListener('change', () => {
+  const map = {};
+  boxes.forEach(x => { if (x.checked) map[x.dataset.key] = true; });
+  localStorage.setItem(STORE_KEY, JSON.stringify(map));
+  updateProgress();
+}));
+updateProgress();
+
+/* ============================== 实验台 01：状态机 ============================== */
+const SLOTS = [
+  {
+    key: 'sender_whitelist', name: '常联系发件人',
+    q: '哪些发件人或域名需要优先提醒？',
+    parse(t) {
+      const emails = t.match(/[\w.+-]+@[\w.-]+/g) || [];
+      const roles = ['导师', '辅导员', '教务处', '学院', '班长'].filter(k => t.includes(k));
+      const val = Array.from(new Set(emails.concat(roles)));
+      return val.length ? val : null;
+    }
+  },
+  {
+    key: 'topic_weights', name: '关注主题',
+    q: '你最关注哪几类邮件？',
+    parse(t) {
+      const kws = ['课程', '考试', '实习', '活动', '行政', '科研', '招聘', '营销'];
+      const val = kws.filter(k => t.includes(k));
+      return val.length ? val : null;
+    }
+  },
+  {
+    key: 'urgent_topics', name: '紧急主题',
+    q: '哪些情况需要立刻推送？',
+    parse(t) {
+      const kws = ['截止', 'DDL', '紧急', '面试', '选课', '缴费'];
+      const val = kws.filter(k => t.toLowerCase().includes(k.toLowerCase()));
+      return val.length ? val : null;
+    }
+  },
+  {
+    key: 'digest_time', name: '日报时间',
+    q: '希望每天几点收到汇总？',
+    parse(t) {
+      const m = t.match(/(\d{1,2}\s*[:：]\s*\d{2})|((早上|上午|中午|下午|晚上)\s*\d{1,2}\s*点?)|(每天\s*\d{1,2}\s*点)/);
+      return m ? m[0].replace(/\s+/g, '') : null;
+    }
+  }
+];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const graph = {
+  st: null,
+  busy: false,
+  thread: ''
+};
+
+function freshState() {
+  return {
+    filled: {},
+    pending: SLOTS.map(s => s.key),
+    current_step: 0,
+    turn_count: 0,
+    done: false,
+    route: 'init'
+  };
+}
+
+function setActive(id) {
+  ['n-ask', 'n-extract', 'n-check', 'n-final'].forEach(k => {
+    const el = document.getElementById(k);
+    el.classList.remove('active');
+    if (k === id) el.classList.add('active');
+  });
+  if (id === 'n-final') document.getElementById('n-final').classList.add('done');
+}
+
+function clearActive() {
+  ['n-ask', 'n-extract', 'n-check', 'n-final'].forEach(k => document.getElementById(k).classList.remove('active'));
+}
+
+function renderState() {
+  document.getElementById('state-json').textContent = JSON.stringify(graph.st, null, 2);
+  const pend = graph.st.pending;
+  document.getElementById('question').innerHTML = graph.st.done
+    ? '<b>finalize</b> · 画像已收束，带着当前结果退出（未填完的槽位不再追问）'
+    : (pend.length
+        ? `<b>ask</b> · ${SLOTS.find(s => s.key === pend[0]).q} <span style="color:#8a91a3;font-size:12px">（pending ${pend.length} 项，第 ${graph.st.turn_count + 1} 轮）</span>`
+        : '<b>check</b> · pending 已清空');
+}
+
+function log(tag, text) {
+  const box = document.getElementById('graph-log');
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = `<span class="tag ${tag}">${tag}</span><span>${text}</span>`;
+  box.appendChild(row);
+  box.scrollTop = box.scrollHeight;
+}
+
+function extractFrom(text) {
+  const out = {};
+  graph.st.pending.forEach(key => {
+    const slot = SLOTS.find(s => s.key === key);
+    const val = slot.parse(text);
+    if (val !== null && val !== undefined) out[key] = val;
+  });
+  return out;
+}
+
+function resetGraph() {
+  graph.st = freshState();
+  graph.thread = 'thread-' + Math.random().toString(36).slice(2, 8);
+  graph.busy = false;
+  document.getElementById('graph-log').innerHTML = '';
+  document.getElementById('answer').value = '';
+  document.getElementById('send').disabled = false;
+  document.getElementById('thread-id').textContent = 'thread_id: ' + graph.thread;
+  setActive('n-ask');
+  renderState();
+  log('ask', 'checkpointer 建好快照，开始第一轮提问');
+}
+
+async function runTurn() {
+  if (graph.busy || graph.st.done) return;
+  const input = document.getElementById('answer').value.trim();
+  if (!input) return;
+  graph.busy = true;
+  document.getElementById('send').disabled = true;
+  document.getElementById('answer').value = '';
+
+  setActive('n-ask');
+  log('user', `用户回答：${input}`);
+  await sleep(420);
+
+  setActive('n-extract');
+  const got = extractFrom(input);
+  const gotKeys = Object.keys(got);
+  if (gotKeys.length) {
+    gotKeys.forEach(k => {
+      graph.st.filled[k] = { value: got[k], confidence: 0.92, source: 'explicit' };
+      const name = SLOTS.find(s => s.key === k).name;
+      log('extract', `命中槽位「${name}」→ ${JSON.stringify(got[k])}（confidence 0.92）`);
+    });
+  } else {
+    log('extract', '未命中任何 pending 槽位，返回 null，保留 pending 等待下一轮');
+  }
+  graph.st.pending = graph.st.pending.filter(k => !gotKeys.includes(k));
+  graph.st.turn_count += 1;
+  graph.st.current_step += 1;
+  renderState();
+  await sleep(420);
+
+  setActive('n-check');
+  let route;
+  if (graph.st.pending.length === 0) route = 'all_filled';
+  else if (graph.st.turn_count >= 3) route = 'turn_limit';
+  else route = 'continue';
+  graph.st.route = route;
+  log('check', `conditional edge → ${route}（turn ${graph.st.turn_count}/3，pending ${graph.st.pending.length}）`);
+  renderState();
+  await sleep(420);
+
+  if (route === 'continue') {
+    setActive('n-ask');
+    log('ask', `继续追问：${SLOTS.find(s => s.key === graph.st.pending[0]).q}`);
+    renderState();
+  } else {
+    clearActive();
+    setActive('n-final');
+    graph.st.done = true;
+    log('final', route === 'all_filled' ? '画像已填满，正常收束' : '达到 3 轮上限，带当前画像强制收束');
+    renderState();
+  }
+
+  graph.busy = false;
+  document.getElementById('send').disabled = graph.st.done;
+}
+
+document.getElementById('send').addEventListener('click', runTurn);
+document.getElementById('answer').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runTurn(); }
+});
+document.getElementById('reset-graph').addEventListener('click', resetGraph);
+document.getElementById('samples').addEventListener('click', e => {
+  const b = e.target.closest('button[data-s]');
+  if (!b) return;
+  document.getElementById('answer').value = b.dataset.s;
+  document.getElementById('answer').focus();
+});
+resetGraph();
+
+/* ============================== 实验台 02：抽取 ============================== */
+function extractDemo(text) {
+  const emails = Array.from(new Set(text.match(/[\w.+-]+@[\w.-]+/g) || []));
+  const roles = ['导师', '辅导员', '教务处', '学院', '班长'].filter(k => text.includes(k));
+  const topics = ['课程', '考试', '实习', '活动', '行政', '科研', '招聘', '营销'].filter(k => text.includes(k));
+  const urgents = ['截止', 'DDL', '紧急', '面试', '选课', '缴费'].filter(k => text.toLowerCase().includes(k.toLowerCase()));
+  const timeMatch = text.match(/(\d{1,2}\s*[:：]\s*\d{2})|((早上|上午|中午|下午|晚上)\s*\d{1,2}\s*点?)|(每天\s*\d{1,2}\s*点)/);
+
+  const result = {};
+  if (emails.length || roles.length) {
+    result.sender_whitelist = { value: Array.from(new Set(emails.concat(roles))), confidence: 0.93, source: 'explicit' };
+  }
+  if (topics.length) {
+    const weights = {};
+    topics.forEach(t => { weights[t] = 1.5; });
+    result.topic_weights = { value: weights, confidence: 0.88, source: 'explicit' };
+  }
+  if (urgents.length) {
+    result.urgent_topics = { value: urgents, confidence: 0.9, source: 'explicit' };
+  }
+  if (timeMatch) {
+    result.digest_time = { value: timeMatch[0].replace(/\s+/g, ''), confidence: 0.95, source: 'explicit' };
+  }
+  const slots = SLOTS.map(s => s.key);
+  const nulls = slots.filter(k => !(k in result));
+  return { result, nulls, slots };
+}
+
+function runExtract() {
+  const text = document.getElementById('ex-text').value.trim();
+  const { result, nulls, slots } = extractDemo(text);
+  const payload = {
+    filled: result,
+    null_slots: nulls,
+    schema_valid: true,
+    parsed_by: 'constrained-decoding',
+    note: nulls.length ? '未命中的槽位返回 null，保留 pending' : '全部槽位命中'
+  };
+  document.getElementById('ex-json').textContent = JSON.stringify(payload, null, 2);
+  document.getElementById('ex-status').textContent =
+    `校验通过 · 命中 ${slots.length - nulls.length}/${slots.length} 个槽位`;
+}
+document.getElementById('ex-run').addEventListener('click', runExtract);
+document.querySelectorAll('#lab-extract .samples button').forEach(b => {
+  b.addEventListener('click', () => {
+    document.getElementById('ex-text').value = b.dataset.s;
+    runExtract();
+  });
+});
+runExtract();
+
+/* ============================== 实验台 03：评分 ============================== */
+const TOPICS = ['课程', '考试', '实习', '活动', '行政', '营销'];
+const DEFAULT_WEIGHTS = { '课程': 1.5, '考试': 2, '实习': 2.5, '活动': 0.5, '行政': 1, '营销': -2 };
+const URGENT_DEFAULT = { '课程': false, '考试': true, '实习': true, '活动': false, '行政': true, '营销': false };
+const weightState = { ...DEFAULT_WEIGHTS };
+const urgentState = { ...URGENT_DEFAULT };
+
+const weightsEl = document.getElementById('weights');
+TOPICS.forEach(t => {
+  const row = document.createElement('div');
+  row.className = 'wrow';
+  row.innerHTML = `<span>${t}</span>
+    <input type="range" min="-3" max="3" step="0.5" value="${weightState[t]}" data-topic="${t}">
+    <span class="val" id="w-${t}">${weightState[t].toFixed(1)}</span>`;
+  weightsEl.appendChild(row);
+});
+const urgentEl = document.getElementById('urgent-list');
+TOPICS.forEach(t => {
+  const label = document.createElement('label');
+  label.innerHTML = `<input type="checkbox" data-urgent="${t}" ${urgentState[t] ? 'checked' : ''}> ${t}`;
+  urgentEl.appendChild(label);
+});
+
+function computeScore() {
+  const sender = document.getElementById('s-sender').value;
+  const topic = document.getElementById('s-topic').value;
+  const hasDeadline = document.getElementById('u-deadline').checked;
+  const needsReply = document.getElementById('u-reply').checked;
+  const atMe = document.getElementById('u-at').checked;
+  const hasAttach = document.getElementById('s-attach').checked;
+  const depth = Number(document.getElementById('s-depth').value);
+
+  const urgencySignals = [];
+  if (hasDeadline) urgencySignals.push('deadline');
+  if (needsReply) urgencySignals.push('needs_reply');
+  if (atMe) urgencySignals.push('direct_mention');
+
+  let score = 1;
+  const trace = [];
+
+  if (sender === 'whitelist') { score += 2; trace.push({ label: '发件人在画像白名单', d: 2, pos: true }); }
+  if (sender === 'blacklist') { score -= 3; trace.push({ label: '发件人在黑名单', d: -3, pos: false }); }
+
+  const w = weightState[topic] || 0;
+  if (w !== 0) {
+    score += w;
+    trace.push({ label: `主题「${topic}」画像权重`, d: w, pos: w > 0 });
+  }
+
+  if (urgencySignals.length && urgentState[topic]) {
+    score += 1.5;
+    trace.push({ label: `紧急主题命中（${topic}）`, d: 1.5, pos: true });
+  }
+
+  if (urgencySignals.length) {
+    const inc = Math.min(urgencySignals.length, 2) * 0.5;
+    score += inc;
+    trace.push({ label: `紧急信号 ×${urgencySignals.length}（上限 2）`, d: inc, pos: true });
+  }
+
+  if (hasAttach) { score += 0.4; trace.push({ label: '带附件', d: 0.4, pos: true }); }
+
+  if (depth > 0) {
+    const inc = Math.min(depth, 3) * 0.3;
+    score += inc;
+    trace.push({ label: `回复链深度 ${depth}（封顶 3）`, d: inc, pos: true });
+  }
+
+  if (sender === 'blacklist' && topic === '营销') {
+    score = Math.min(score, -1);
+    trace.push({ label: '黑名单 + 营销：直接压到最低档', d: 0, pos: false });
+  }
+
+  score = Math.round(score * 10) / 10;
+  const tier = score >= 5 ? 'high' : score >= 2.5 ? 'mid' : 'low';
+  const tierText = tier === 'high' ? '高优先级' : tier === 'mid' ? '中优先级' : '低优先级';
+
+  const direct = (sender === 'whitelist') || (sender === 'blacklist' && topic === '营销');
+  const reason = sender === 'whitelist'
+    ? 'sender_in_whitelist'
+    : (sender === 'blacklist' && topic === '营销')
+      ? 'blacklist_marketing'
+      : urgencySignals.length && urgentState[topic]
+        ? 'urgent_topic_hit'
+        : 'weighted_features';
+
+  const profileFieldsUsed = [];
+  if (sender !== 'unknown') profileFieldsUsed.push('sender_whitelist');
+  if (w !== 0) profileFieldsUsed.push('topic_weights');
+  if (urgencySignals.length && urgentState[topic]) profileFieldsUsed.push('urgent_topics');
+
+  document.getElementById('score-num').textContent = score.toFixed(1);
+  const tierEl = document.getElementById('score-tier');
+  tierEl.textContent = tierText;
+  tierEl.className = 'tier ' + tier;
+
+  document.getElementById('trace').innerHTML = trace.map(t =>
+    `<div class="tr"><span>${t.label}</span><span class="d ${t.pos ? 'pos' : 'neg'}">${t.d > 0 ? '+' : ''}${t.d.toFixed(1)}</span></div>`
+  ).join('') || '<div class="tr"><span>基线分</span><span class="d">+1.0</span></div>';
+
+  const flag = document.getElementById('direct-flag');
+  flag.textContent = direct ? '规则层直通：是 · 跳过 LLM 特征抽取' : '规则层直通：否 · 需进入 LLM 特征抽取';
+  flag.className = 'flag' + (direct ? ' on' : '');
+
+  const out = {
+    priority: score,
+    tier,
+    reason,
+    profile_fields_used: profileFieldsUsed,
+    features: {
+      sender_relation: sender === 'whitelist' ? 'known' : sender === 'blacklist' ? 'blocked' : 'unknown',
+      topic,
+      urgency_signals: urgencySignals,
+      has_attachment: hasAttach,
+      reply_chain_depth: depth
+    }
+  };
+  document.getElementById('score-json').textContent = JSON.stringify(out, null, 2);
+}
+
+weightsEl.addEventListener('input', e => {
+  const t = e.target.dataset.topic;
+  if (!t) return;
+  weightState[t] = Number(e.target.value);
+  document.getElementById('w-' + t).textContent = Number(e.target.value).toFixed(1);
+  computeScore();
+});
+urgentEl.addEventListener('change', e => {
+  const t = e.target.dataset.urgent;
+  if (!t) return;
+  urgentState[t] = e.target.checked;
+  computeScore();
+});
+['s-sender', 's-topic', 'u-deadline', 'u-reply', 'u-at', 's-attach', 's-depth'].forEach(id => {
+  document.getElementById(id).addEventListener('input', computeScore);
+  document.getElementById(id).addEventListener('change', computeScore);
+});
+document.getElementById('s-depth').addEventListener('input', e => {
+  document.getElementById('depth-val').textContent = e.target.value;
+});
+computeScore();
+
+/* ============================== 实验台 04：受限解码 ============================== */
+const ALLOWED_TOPICS = ['课程', '考试', '实习', '活动', '行政', '营销', '招聘'];
+const ALL_TOPICS = ALLOWED_TOPICS.concat(['讲座', '社团', '重要通知', 'other']);
+const decodeState = { mode: 'constrained', runs: 0, ok: 0 };
+
+function renderTokens(chosen, maskedMode) {
+  const box = document.getElementById('tokens');
+  box.innerHTML = '';
+  ALL_TOPICS.forEach(t => {
+    const span = document.createElement('span');
+    span.className = 'tok';
+    const allowed = ALLOWED_TOPICS.includes(t);
+    if (maskedMode === 'constrained' && !allowed) span.classList.add('masked');
+    if (chosen === t) {
+      span.classList.add('chosen');
+      if (!allowed) span.classList.add('bad');
+    }
+    span.textContent = t;
+    box.appendChild(span);
+  });
+}
+
+function setMode(mode) {
+  decodeState.mode = mode;
+  document.querySelectorAll('#mode-seg button').forEach(b => {
+    b.classList.toggle('on', b.dataset.mode === mode);
+  });
+  renderTokens(null, mode);
+  document.getElementById('decode-note').textContent = mode === 'constrained'
+    ? 'topic 的 Schema 只允许 7 个 enum 值，其余候选 token 在采样前被掩码。'
+    : '无约束：模型可以吐出任意字符串，Schema 校验会在事后失败。';
+}
+
+function randConfidence(constrained) {
+  if (constrained) {
+    const v = 0.2 + Math.random() * 0.78;
+    return Math.round(v * 100) / 100;
+  }
+  const pool = [-3.5, -1, 0, 0.35, 1.7, 4.2, 8.9];
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function runDecode() {
+  const constrained = decodeState.mode === 'constrained';
+  const pool = constrained ? ALLOWED_TOPICS : ALL_TOPICS;
+  const topic = pool[Math.floor(Math.random() * pool.length)];
+  const conf = randConfidence(constrained);
+  const validTopic = ALLOWED_TOPICS.includes(topic);
+  const validConf = conf >= 0 && conf <= 1;
+  const ok = validTopic && validConf;
+
+  decodeState.runs += 1;
+  if (ok) decodeState.ok += 1;
+
+  renderTokens(topic, decodeState.mode);
+
+  document.getElementById('decode-json').textContent = JSON.stringify({ topic, confidence: conf }, null, 2);
+  document.getElementById('decode-check').textContent = ok
+    ? 'pydantic: OK\nschema_match: true'
+    : 'pydantic: ValidationError\n' +
+      (!validTopic ? `  topic: '${topic}' is not a valid enum value\n` : '') +
+      (!validConf ? `  confidence: ${conf} not in [0, 1]\n` : '');
+
+  document.getElementById('k-runs').textContent = decodeState.runs;
+  document.getElementById('k-ok').textContent = decodeState.ok;
+  document.getElementById('k-rate').textContent =
+    Math.round(decodeState.ok / decodeState.runs * 100) + '%';
+}
+
+document.querySelectorAll('#mode-seg button').forEach(b => {
+  b.addEventListener('click', () => {
+    setMode(b.dataset.mode);
+    decodeState.runs = 0;
+    decodeState.ok = 0;
+    document.getElementById('k-runs').textContent = '0';
+    document.getElementById('k-ok').textContent = '0';
+    document.getElementById('k-rate').textContent = '—';
+    document.getElementById('decode-json').textContent = '// 点击「采样一次」';
+    document.getElementById('decode-check').textContent = '// pending';
+  });
+});
+document.getElementById('decode-run').addEventListener('click', runDecode);
+setMode('constrained');
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+[
+  {
+    "name": "邮件筛选跟进",
+    "turns": [
+      {
+        "text": "找一下作业邮件",
+        "expect": {
+          "task": "email",
+          "action": "query"
+        }
+      },
+      {
+        "text": "本周的",
+        "expect": {
+          "task": "email",
+          "action": "query"
+        }
+      }
+    ],
+    "category": "multi_turn"
+  },
+  {
+    "name": "画像展示后删除",
+    "turns": [
+      {
+        "text": "我的画像",
+        "expect": {
+          "task": "profile",
+          "action": "query"
+        }
+      },
+      {
+        "text": "音乐、rap 这几个删掉",
+        "expect": {
+          "task": "profile",
+          "action": "delete"
+        }
+      }
+    ],
+    "category": "multi_turn"
+  },
+  {
+    "name": "计划查询后看全部",
+    "turns": [
+      {
+        "text": "查看我的计划",
+        "expect": {
+          "task": "plan",
+          "action": "query"
+        }
+      },
+      {
+        "text": "列出完整的",
+        "expect": {
+          "task": "plan",
+          "action": "query"
+        }
+      }
+    ],
+    "category": "multi_turn"
+  },
+  {
+    "name": "计划删除确认",
+    "turns": [
+      {
+        "text": "查看我的计划",
+        "expect": {
+          "task": "plan",
+          "action": "query"
+        }
+      },
+      {
+        "text": "删掉这个计划",
+        "expect": {
+          "task": "plan",
+          "action": "delete"
+        }
+      },
+      {
+        "text": "确认删除",
+        "expect": {
+          "task": "plan",
+          "contains": [
+            "已删除"
+          ]
+        }
+      }
+    ],
+    "category": "multi_turn"
+  },
+  {
+    "name": "邮件列表后删除",
+    "category": "multi_turn",
+    "turns": [
+      {
+        "text": "找一下作业邮件",
+        "expect": {
+          "task": "email",
+          "action": "query"
+        }
+      },
+      {
+        "text": "删掉这封",
+        "expect": {
+          "task": "email",
+          "action": "delete",
+          "needs_confirmation": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "日程列表后删除",
+    "category": "multi_turn",
+    "turns": [
+      {
+        "text": "明天有什么日程",
+        "expect": {
+          "task": "calendar",
+          "action": "query"
+        }
+      },
+      {
+        "text": "删掉这个",
+        "expect": {
+          "task": "calendar",
+          "action": "delete",
+          "needs_confirmation": true
+        }
+      }
+    ]
+  },
+  {
+    "name": "邮件列表后详情",
+    "category": "multi_turn",
+    "turns": [
+      {
+        "text": "找一下作业邮件",
+        "expect": {
+          "task": "email",
+          "action": "query"
+        }
+      },
+      {
+        "text": "详情",
+        "expect": {
+          "task": "email",
+          "action": "query"
+        }
+      }
+    ]
+  }
+]

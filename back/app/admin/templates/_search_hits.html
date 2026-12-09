@@ -1,0 +1,17 @@
+<section class="db-grid">
+  {% for hit in hits %}
+    <div class="db-card">
+      <div class="db-card-head">
+        <strong><a href="/admin/database/{{ hit.name }}?q={{ q|urlencode }}">{{ hit.name }}</a></strong>
+        <span class="count-pill">{{ hit.match_count }} 行</span>
+      </div>
+      <p class="db-card-comment">{{ hit.comment or "暂无说明" }}</p>
+      <div class="chips">
+        {% for pk in hit.sample_pks %}
+          <a class="chip chip-sm" href="/admin/database/{{ hit.name }}/{{ pk|urlencode }}">{{ pk }}</a>
+        {% endfor %}
+      </div>
+      <a class="db-card-foot" href="/admin/database/{{ hit.name }}?q={{ q|urlencode }}">查看全部 ›</a>
+    </div>
+  {% endfor %}
+</section>

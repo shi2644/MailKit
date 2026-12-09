@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}问题汇报 · MailKit Admin{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Issue Reports</p>
+      <h1>助手问题汇报</h1>
+      <p class="page-sub">用户在聊天中发送 <code>/err 问题描述</code> 后自动存档；不进入 Agent，便于集中排查与改进。</p>
+    </div>
+    <a class="button button-ghost" href="/admin/issues/export.json?status={{ status }}{% if q %}&q={{ q|urlencode }}{% endif %}">导出 JSON</a>
+  </header>
+
+  <div class="issue-toolbar">
+    <div class="chips">
+      {% for key in ["open", "resolved", "ignored", "all"] %}
+        <a
+          class="chip chip--filter{% if status == key %} chip--active{% endif %}"
+          href="/admin/issues?status={{ key }}{% if q %}&q={{ q|urlencode }}{% endif %}"
+        >{{ "全部" if key == "all" else ISSUE_STATUS_LABELS.get(key, key) }}</a>
+      {% endfor %}
+    </div>
+    <form class="search-row issue-search" method="get" action="/admin/issues" role="search">
+      <input type="hidden" name="status" value="{{ status }}">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input type="search" name="q" value="{{ q }}" placeholder="搜索问题内容、用户邮箱或昵称" aria-label="搜索问题反馈">
+      <button class="button button-primary button-sm" type="submit">搜索</button>
+      {% if q %}<a class="button button-ghost button-sm" href="/admin/issues?status={{ status }}">重置</a>{% endif %}
+    </form>
+  </div>
+
+  <section class="panel panel-flush">
+    <div class="list">
+      {% for row in rows %}
+        <a class="list-row" href="/admin/issues/{{ row.id }}">
+          <div class="row-main">
+            <div class="row-title">
+              <span class="badge badge-{{ 'warn' if row.status == 'open' else ('ok' if row.status == 'resolved' else 'danger') }}">{{ ISSUE_STATUS_LABELS.get(row.status, row.status) }}</span>
+              <strong>{{ row.user_label }}</strong>
+              {% if row.login_email %}<span class="muted small">{{ row.login_email }}</span>{% endif %}
+              <span class="chip chip-sm">{{ ISSUE_SOURCE_LABELS.get(row.source, row.source) }}</span>
+            </div>
+            <div class="row-sub">
+              <span class="truncate">{{ row.issue_text }}</span>
+            </div>
+          </div>
+          <div class="row-side">
+            <span class="muted small">{{ row.message_count }} 条上下文</span>
+            <span class="row-time">{{ row.created_at|dt }}</span>
+          </div>
+          <span class="chevron" aria-hidden="true">›</span>
+        </a>
+      {% else %}
+        <div class="empty">
+          <span class="empty-glyph" aria-hidden="true">◌</span>
+          <p>当前筛选下没有问题反馈</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

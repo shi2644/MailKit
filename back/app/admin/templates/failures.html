@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}助手异常 · MailKit Admin{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Agent Failures</p>
+      <h1>助手异常</h1>
+      <p class="page-sub">自动记录助手无法返回、返回空内容或服务号接口失败的情况，并保留原因。</p>
+    </div>
+  </header>
+
+  <form class="search-row" method="get" action="/admin/failures" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input type="search" name="q" value="{{ q }}" placeholder="搜索请求内容、原因或用户" aria-label="搜索异常">
+    <select name="source" aria-label="来源">
+      <option value="">全部来源</option>
+      {% for item in sources %}
+        <option value="{{ item }}"{% if source == item %} selected{% endif %}>{{ FAILURE_SOURCE_LABELS.get(item, item) }}</option>
+      {% endfor %}
+    </select>
+    <select name="stage" aria-label="阶段">
+      <option value="">全部阶段</option>
+      {% for item in stages %}
+        <option value="{{ item }}"{% if stage == item %} selected{% endif %}>{{ FAILURE_STAGE_LABELS.get(item, item) }}</option>
+      {% endfor %}
+    </select>
+    <button class="button button-primary button-sm" type="submit">筛选</button>
+    {% if q or source or stage %}<a class="button button-ghost button-sm" href="/admin/failures">重置</a>{% endif %}
+  </form>
+
+  <section class="panel panel-flush">
+    <div class="list">
+      {% for row in rows %}
+        <div class="list-row failure-row">
+          <div class="row-main">
+            <div class="row-title">
+              <span class="badge badge-danger">{{ FAILURE_STAGE_LABELS.get(row.stage, row.stage) }}</span>
+              <span class="chip chip-sm">{{ FAILURE_SOURCE_LABELS.get(row.source, row.source) }}</span>
+              <strong>{{ row.user_label }}</strong>
+              {% if row.login_email %}<span class="muted small">{{ row.login_email }}</span>{% endif %}
+              <span class="row-time">{{ row.created_at|dt }}</span>
+              <span class="muted small mono">{{ row.id }}</span>
+            </div>
+            <div class="row-sub"><span class="failure-request">{{ row.request_text }}</span></div>
+            <div class="failure-reason">原因：{{ row.reason }}</div>
+            {% if row.detail %}
+              <details class="failure-detail">
+                <summary>查看详情</summary>
+                <pre>{{ row.detail }}</pre>
+              </details>
+            {% endif %}
+          </div>
+          <div class="row-side">
+            {% if row.session_id %}
+              <a class="button button-ghost button-sm" href="/admin/chats/{{ row.session_id }}">查看会话</a>
+            {% endif %}
+          </div>
+        </div>
+      {% else %}
+        <div class="empty">
+          <span class="empty-glyph" aria-hidden="true">◌</span>
+          <p>当前筛选下没有异常记录</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

@@ -1,0 +1,21 @@
+# MailKit CalDAV 服务（Radicale）
+# 认证：与 API 共享 /data/htpasswd（bcrypt）
+# 权限：每个用户只能读写自己的 /<username>/ 集合
+
+[server]
+hosts = 0.0.0.0:5232
+max_connections = 50
+
+[auth]
+type = htpasswd
+htpasswd_filename = /data/htpasswd
+htpasswd_encryption = bcrypt
+
+[storage]
+filesystem_folder = /data/collections
+
+[rights]
+type = owner_only
+
+[logging]
+level = warning

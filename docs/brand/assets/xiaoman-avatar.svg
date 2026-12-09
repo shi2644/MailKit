@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="小满 MK-01 头像">
+  <defs>
+    <clipPath id="avatar-bg">
+      <circle cx="128" cy="128" r="124"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="128" cy="128" r="124" fill="#F7F2E7"/>
+  <g clip-path="url(#avatar-bg)">
+    <circle cx="128" cy="304" r="164" fill="#E9E3D5"/>
+  </g>
+
+  <!-- 天线 -->
+  <path d="M128 64 L128 32" stroke="#0F4A3C" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="128" cy="24" r="17" fill="none" stroke="#D9A441" stroke-width="2" opacity="0.3"/>
+  <circle cx="128" cy="24" r="10" fill="#D9A441"/>
+  <circle cx="125" cy="21" r="3" fill="#F7F2E7" opacity="0.8"/>
+
+  <!-- 屏幕头 -->
+  <rect x="42" y="64" width="172" height="116" rx="32" fill="#0F4A3C"/>
+  <rect x="51" y="73" width="154" height="98" rx="24" fill="#0E2B25"/>
+
+  <!-- 侧传感器 -->
+  <circle cx="44" cy="122" r="4.5" fill="#D9A441" opacity="0.7"/>
+  <circle cx="212" cy="122" r="4.5" fill="#D9A441" opacity="0.7"/>
+
+  <!-- 眼睛：两条琥珀光条 -->
+  <rect x="94" y="108" width="26" height="11" rx="5.5" fill="#D9A441"/>
+  <rect x="136" y="108" width="26" height="11" rx="5.5" fill="#D9A441"/>
+  <rect x="64" y="148" width="16" height="3" rx="1.5" fill="#D9A441" opacity="0.55"/>
+  <circle cx="88" cy="149.5" r="1.5" fill="#D9A441" opacity="0.55"/>
+
+  <!-- 颈部 -->
+  <rect x="110" y="172" width="36" height="22" rx="8" fill="#0F4A3C"/>
+
+  <!-- 胸身 -->
+  <rect x="54" y="188" width="148" height="54" rx="24" fill="#17594A"/>
+  <path d="M70 198 L70 232 M186 198 L186 232" stroke="#0F4A3C" stroke-width="2" opacity="0.22"/>
+
+  <!-- 投信口与信封 -->
+  <rect x="104" y="196" width="48" height="10" rx="2" fill="#F7F2E7"/>
+  <path d="M104 197 L128 207 L152 197" fill="none" stroke="#D9CDB8" stroke-width="1.5" stroke-linejoin="round"/>
+  <rect x="94" y="204" width="68" height="10" rx="5" fill="#0F4A3C"/>
+
+  <!-- 火漆按钮 -->
+  <circle cx="128" cy="226" r="7" fill="#B5432E"/>
+  <rect x="123" y="224" width="10" height="4" rx="1" fill="#F7F2E7"/>
+</svg>

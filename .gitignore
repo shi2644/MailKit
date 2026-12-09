@@ -1,0 +1,30 @@
+# 环境与密钥
+.env
+.env.local
+
+# Python
+.venv/
+.deploy-venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# 临时部署产物（可能含密钥，不提交）
+.deploy-tmp/
+*.log
+
+# Node / 小程序
+node_modules/
+miniprogram/dist/
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 私有数据 / 部署记录
+数据/
+docs/ops/
+*.eml
+*.msg

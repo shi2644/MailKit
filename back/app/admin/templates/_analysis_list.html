@@ -1,0 +1,55 @@
+{% set fields = view.fields if view is defined and view else ('feedback', 'attachments', 'sender', 'user', 'mailbox', 'decision', 'score', 'time') %}
+{% for item in items %}
+  <a class="list-row" href="/admin/analyses/{{ item.email_id }}">
+    <span class="importance-dot importance-{{ item.importance }}" aria-hidden="true"></span>
+    <div class="row-main">
+      <div class="row-title">
+        <span class="row-subject">{{ item.subject }}</span>
+        {% if 'feedback' in fields and item.feedback_type %}
+          <span class="badge badge-feedback">{{ FEEDBACK_LABELS.get(item.feedback_type, item.feedback_type) }}</span>
+        {% endif %}
+        {% if 'attachments' in fields and item.has_attachments %}
+          <svg class="row-icon" viewBox="0 0 24 24" aria-label="含附件"><path d="M20 11.5 12.6 19a4.5 4.5 0 0 1-6.4-6.4l7.8-7.8a3 3 0 0 1 4.2 4.2l-7.7 7.7a1.5 1.5 0 0 1-2.1-2.1l7-7"/></svg>
+        {% endif %}
+      </div>
+      {% if 'topics' in fields and item.topics %}
+        <div class="chips row-topic-chips">
+          {% for topic in item.topics[:4] %}<span class="chip chip-sm">{{ topic }}</span>{% endfor %}
+        </div>
+      {% endif %}
+      {% if 'sender' in fields or 'user' in fields or 'mailbox' in fields %}
+        <div class="row-sub">
+          {% if 'sender' in fields %}<span class="truncate">{{ item.sender }}</span>{% endif %}
+          {% if 'user' in fields %}<span class="truncate">{{ item.user_display_name }} &lt;{{ item.user_email }}&gt;</span>{% endif %}
+          {% if 'mailbox' in fields %}<span class="truncate">{{ item.mailbox_provider }} · {{ item.mailbox_address }}</span>{% endif %}
+        </div>
+      {% endif %}
+    </div>
+    <div class="row-side">
+      {% if 'decision' in fields %}
+        <span class="badge badge-{{ item.decision }}">{{ DECISION_LABELS.get(item.decision, item.decision) }}</span>
+      {% endif %}
+      {% if 'urgency' in fields %}
+        <span class="badge">{{ URGENCY_LABELS.get(item.urgency, item.urgency) }}</span>
+      {% endif %}
+      {% if 'status' in fields %}
+        <span class="badge">{{ STATUS_LABELS.get(item.email_status, item.email_status) }}</span>
+      {% endif %}
+      {% if 'score' in fields %}
+        <span class="score-chip" title="重要性评分">{{ item.score }}</span>
+      {% endif %}
+      {% if 'time' in fields %}
+        <span class="row-time">{{ item.received_at|dt("%m-%d %H:%M") }}</span>
+      {% endif %}
+      <span class="chevron" aria-hidden="true">›</span>
+    </div>
+  </a>
+  {% if 'archive_reason' in fields and item.archive_reason_text %}
+    <div class="row-sub row-archive-reason">归档理由：{{ item.archive_reason_text }}</div>
+  {% endif %}
+{% else %}
+  <div class="empty">
+    <span class="empty-glyph" aria-hidden="true">◌</span>
+    <p>暂无邮件分析</p>
+  </div>
+{% endfor %}

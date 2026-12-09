@@ -1,0 +1,15 @@
+# 构建上下文根目录的忽略文件；各镜像按 Dockerfile 选择需要的目录。
+.git
+.trae
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+docs
+miniprogram
+产品展示v1.pdf
+产品展示v2.pdf
+cove-deploy.tar.gz
+.deploy-tmp
+.deploy-venv

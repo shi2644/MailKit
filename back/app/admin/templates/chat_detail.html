@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% block title %}聊天记录 · {{ detail.session.user_label }} · MailKit Admin{% endblock %}
+{% block content %}
+<div class="chat-detail">
+  <a class="back-link" href="/admin/chats">← 聊天记录</a>
+
+  <header class="page-head chat-detail__head">
+    <div>
+      <p class="eyebrow">Conversation</p>
+      <h1>{{ detail.session.user_label }}</h1>
+      <p class="page-sub">
+        {{ detail.session.login_email or "—" }}
+        <span class="dot-sep">·</span>
+        开始于 {{ detail.session.started_at|dt }}
+        <span class="dot-sep">·</span>
+        最近活跃 {{ detail.session.last_active_at|dt }}
+      </p>
+    </div>
+  </header>
+
+  <section class="panel panel-flush chat-thread">
+    <div class="chat-thread__head">
+      <div class="chat-thread__title">
+        <strong>对话记录</strong>
+        <span class="muted small">最近的消息在上方</span>
+      </div>
+      <span class="count-pill">{{ detail.session.message_count }} 条消息</span>
+    </div>
+
+    {% if detail.session.summary %}
+      <details class="chat-summary">
+        <summary>会话摘要</summary>
+        <p>{{ detail.session.summary }}</p>
+      </details>
+    {% endif %}
+
+    <div class="chat-thread__list">
+      {% for message in detail.messages %}
+        <article class="chat-message chat-message--{{ message.role }}">
+          <span class="chat-avatar chat-avatar--{{ message.role }}" aria-hidden="true">
+            {% if message.role == "assistant" %}AI{% else %}{{ detail.session.user_label[0] }}{% endif %}
+          </span>
+          <div class="chat-message__main">
+            <header class="chat-message__head">
+              <span class="chat-role chat-role--{{ message.role }}">{{ CHAT_ROLE_LABELS.get(message.role, message.role) }}</span>
+              <span class="chat-time">{{ message.created_at|dt }}</span>
+              {% if message.task %}
+                <span class="chip chip-sm">{{ message.task }}{% if message.action and message.action != "none" %}/{{ message.action }}{% endif %}</span>
+              {% endif %}
+              <span class="chat-message__spacer"></span>
+              {% if message.trace %}
+                <button
+                  class="trace-trigger"
+                  type="button"
+                  data-trace-open="trace-modal-{{ message.trace.trace_id }}"
+                  aria-haspopup="dialog"
+                >
+                  <span>查看推理</span>
+                  <span class="trace-trigger__meta">{{ message.trace.llm_calls|length }} 轮 · {{ (message.trace.route_ms or 0) + (message.trace.handler_ms or 0) }} ms</span>
+                </button>
+              {% endif %}
+            </header>
+            <div class="chat-message__body">{{ message.content }}</div>
+            {% if message.targets %}
+              <div class="chips">
+                {% for target in message.targets %}
+                  <span class="chip chip-sm">{{ target.type }} · {{ target.title }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        </article>
+      {% else %}
+        <div class="empty"><p>该会话没有消息</p></div>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<div class="trace-modal-stack">
+  {% for message in detail.messages %}
+    {% if message.trace %}
+      {% set trace = message.trace %}
+      <dialog
+        class="trace-modal"
+        id="trace-modal-{{ trace.trace_id }}"
+        aria-labelledby="trace-title-{{ trace.trace_id }}"
+        {% if trace.trace_id == selected_trace_id %}data-auto-open="true"{% endif %}
+      >
+        <div class="trace-modal__frame">
+          <header class="trace-modal__head">
+            <div>
+              <p class="eyebrow">Agent Trace</p>
+              <h2 id="trace-title-{{ trace.trace_id }}">推理流程</h2>
+              <p class="trace-modal__sub">
+                {{ detail.session.user_label }}
+                <span class="dot-sep">·</span>
+                {{ message.created_at|dt }}
+                <span class="dot-sep">·</span>
+                {{ trace.task }}/{{ trace.action }}
+              </p>
+            </div>
+            <button class="trace-modal__close" type="button" data-trace-close aria-label="关闭">×</button>
+          </header>
+
+          <div class="trace-modal__stats">
+            <div>
+              <span>路由来源</span>
+              <strong>{{ ROUTE_SOURCE_LABELS.get(trace.route_source, trace.route_source or "未知") }}</strong>
+            </div>
+            <div>
+              <span>置信度</span>
+              <strong>{{ "%.2f"|format(trace.confidence or 0) }}</strong>
+            </div>
+            <div>
+              <span>路由 / 执行</span>
+              <strong>{{ trace.route_ms or 0 }} / {{ trace.handler_ms or 0 }} ms</strong>
+            </div>
+            <div>
+              <span>模型调用</span>
+              <strong>{{ trace.llm_calls|length }} 轮</strong>
+            </div>
+          </div>
+
+          <div class="trace-modal__body">
+            {% if trace.reason %}
+              <section class="trace-block">
+                <h3 class="trace-block__title">判断依据</h3>
+                <p class="trace-reason">{{ trace.reason }}</p>
+                {% if trace.keyword %}
+                  <p class="muted small trace-keyword">命中关键词：{{ trace.keyword }}</p>
+                {% endif %}
+              </section>
+            {% endif %}
+
+            <section class="trace-block">
+              <div class="trace-block__head">
+                <h3 class="trace-block__title">模型调用</h3>
+                <span class="muted small">{{ trace.llm_calls|length }} 轮，按发生顺序排列</span>
+              </div>
+              {% for call in trace.llm_calls %}
+                {% set call_seq = call.seq or loop.index %}
+                <details class="llm-call" open>
+                  <summary>
+                    <span class="llm-call__idx">#{{ call_seq }}</span>
+                    <span class="llm-call__purpose">{{ call.purpose or "模型调用" }}</span>
+                    <span class="llm-call__meta">{{ call.model or "—" }} · {{ call.latency_ms or 0 }} ms{% if call.error %} · 调用失败{% endif %}</span>
+                  </summary>
+                  {% for prompt in call.messages %}
+                    <div class="prompt-block">
+                      <div class="prompt-head">
+                        <span class="prompt-role prompt-role--{{ prompt.role }}">{{ prompt.role }}</span>
+                        <button
+                          class="copy-chip"
+                          type="button"
+                          data-copy-target="prompt-{{ trace.trace_id }}-{{ call_seq }}-{{ loop.index }}"
+                        >复制</button>
+                      </div>
+                      <pre class="prompt-text" id="prompt-{{ trace.trace_id }}-{{ call_seq }}-{{ loop.index }}">{{ prompt.content }}</pre>
+                    </div>
+                  {% endfor %}
+                  <div class="prompt-block">
+                    <div class="prompt-head">
+                      <span class="prompt-role prompt-role--response">response</span>
+                      <button
+                        class="copy-chip"
+                        type="button"
+                        data-copy-target="resp-{{ trace.trace_id }}-{{ call_seq }}"
+                      >复制</button>
+                    </div>
+                    <pre class="prompt-text" id="resp-{{ trace.trace_id }}-{{ call_seq }}">{{ call.response or call.error or "（空）" }}</pre>
+                  </div>
+                </details>
+              {% else %}
+                <p class="trace-empty">
+                  本轮没有模型调用记录：可能是规则命中、纯本地执行，
+                  或这轮对话早于提示词记录功能上线。
+                </p>
+              {% endfor %}
+            </section>
+
+            <section class="trace-block">
+              <h3 class="trace-block__title">执行步骤</h3>
+              {% if trace.steps %}
+                <ol class="trace-steps">
+                  {% for step in trace.steps %}
+                    <li class="trace-step">
+                      <span class="trace-step__dot" aria-hidden="true"></span>
+                      <div class="trace-step__body">
+                        <div class="trace-step__head">
+                          <strong>{{ step.title or step.step }}</strong>
+                          <span class="muted small mono">{{ step.step }}</span>
+                          {% if step.elapsed_ms is defined and step.elapsed_ms is not none %}
+                            <span class="score-chip">{{ step.elapsed_ms }} ms</span>
+                          {% endif %}
+                        </div>
+                        <p class="trace-step__detail">{{ step.detail or "—" }}</p>
+                      </div>
+                    </li>
+                  {% endfor %}
+                </ol>
+              {% else %}
+                <p class="trace-empty">没有记录步骤</p>
+              {% endif %}
+            </section>
+          </div>
+
+          <footer class="trace-modal__foot">
+            <span class="muted small">按 Esc 或点击空白处关闭</span>
+            <button class="button button-primary button-sm" type="button" data-trace-close>关闭</button>
+          </footer>
+        </div>
+      </dialog>
+    {% endif %}
+  {% endfor %}
+</div>
+{% endblock %}

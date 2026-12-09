@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}聊天记录 · MailKit Admin{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Chats</p>
+      <h1>聊天记录</h1>
+      <p class="page-sub">按会话查看用户与助手的完整对话；点击会话查看消息与每轮 Agent 流程。</p>
+    </div>
+  </header>
+
+  <form class="search-row" method="get" action="/admin/chats" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input type="search" name="q" value="{{ q }}" placeholder="搜索用户邮箱或昵称" aria-label="搜索会话">
+    <button class="button button-primary button-sm" type="submit">搜索</button>
+    {% if q %}<a class="button button-ghost button-sm" href="/admin/chats">重置</a>{% endif %}
+  </form>
+
+  <section class="panel panel-flush">
+    <div class="list">
+      {% for row in rows %}
+        <a class="list-row" href="/admin/chats/{{ row.id }}">
+          <div class="row-main">
+            <div class="row-title">
+              <strong>{{ row.user_label }}</strong>
+              {% if row.login_email %}<span class="muted small">{{ row.login_email }}</span>{% endif %}
+              {% if row.state_kind %}<span class="chip chip-sm">草稿：{{ row.state_kind }}</span>{% endif %}
+            </div>
+            <div class="row-sub">
+              <span class="truncate">{{ row.summary or "尚无会话摘要" }}</span>
+            </div>
+          </div>
+          <div class="row-side">
+            <span class="muted small">查看对话与推理 →</span>
+            <span class="count-pill">{{ row.message_count }} 条</span>
+            <span class="row-time">{{ row.last_active_at|dt }}</span>
+          </div>
+          <span class="chevron" aria-hidden="true">›</span>
+        </a>
+      {% else %}
+        <div class="empty">
+          <span class="empty-glyph" aria-hidden="true">◌</span>
+          <p>没有匹配的聊天会话</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

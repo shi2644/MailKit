@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="小满 MK-01 屏幕表情库">
+  <rect width="1200" height="320" fill="#F7F2E7"/>
+
+  <defs>
+    <g id="xm-screen-base">
+      <rect x="20" y="55" width="216" height="142" rx="40" fill="#0F4A3C"/>
+      <rect x="30" y="65" width="196" height="122" rx="30" fill="#0E2B25"/>
+      <rect x="8" y="105" width="12" height="42" rx="6" fill="#0F4A3C"/>
+      <rect x="236" y="105" width="12" height="42" rx="6" fill="#0F4A3C"/>
+      <circle cx="14" cy="126" r="4" fill="#D9A441" opacity="0.7"/>
+      <circle cx="242" cy="126" r="4" fill="#D9A441" opacity="0.7"/>
+      <path d="M128 55 L128 34" stroke="#0F4A3C" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="128" cy="22" r="18" fill="none" stroke="#D9A441" stroke-width="2" opacity="0.25"/>
+    </g>
+  </defs>
+
+  <text x="40" y="38" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="600" fill="#17594A">小满 · 屏幕表情库</text>
+  <text x="40" y="60" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="13" fill="#8A8F98">MK-01 / 情绪靠光、眼睛和状态线，不靠嘴</text>
+
+  <!-- 平静 -->
+  <g transform="translate(8,80) scale(0.72)">
+    <use xlink:href="#xm-screen-base" href="#xm-screen-base"/>
+    <circle cx="128" cy="22" r="12" fill="#D9A441"/>
+    <circle cx="124" cy="18" r="3.5" fill="#F7F2E7" opacity="0.8"/>
+    <rect x="80" y="112" width="36" height="13" rx="6.5" fill="#D9A441"/>
+    <rect x="140" y="112" width="36" height="13" rx="6.5" fill="#D9A441"/>
+    <rect x="48" y="166" width="18" height="4" rx="2" fill="#D9A441" opacity="0.55"/>
+    <circle cx="74" cy="168" r="2" fill="#D9A441" opacity="0.55"/>
+  </g>
+  <text x="100" y="292" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#17594A">平静</text>
+
+  <!-- 思考 -->
+  <g transform="translate(208,80) scale(0.72)">
+    <use xlink:href="#xm-screen-base" href="#xm-screen-base"/>
+    <circle cx="128" cy="22" r="12" fill="#D9A441"/>
+    <circle cx="124" cy="18" r="3.5" fill="#F7F2E7" opacity="0.8"/>
+    <path d="M142 6 A20 20 0 0 1 150 30" fill="none" stroke="#D9A441" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+    <rect x="84" y="114" width="28" height="10" rx="5" fill="#D9A441"/>
+    <rect x="144" y="114" width="28" height="10" rx="5" fill="#D9A441"/>
+    <circle cx="50" cy="168" r="3.5" fill="#D9A441" opacity="0.3"/>
+    <circle cx="62" cy="168" r="3.5" fill="#D9A441" opacity="0.65"/>
+    <circle cx="74" cy="168" r="3.5" fill="#D9A441"/>
+  </g>
+  <text x="300" y="292" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#17594A">思考</text>
+
+  <!-- 警觉 -->
+  <g transform="translate(408,80) scale(0.72)">
+    <use xlink:href="#xm-screen-base" href="#xm-screen-base"/>
+    <circle cx="128" cy="22" r="12" fill="#D9A441"/>
+    <circle cx="124" cy="18" r="3.5" fill="#F7F2E7" opacity="0.8"/>
+    <rect x="80" y="108" width="36" height="22" rx="8" fill="#D9A441"/>
+    <rect x="140" y="108" width="36" height="22" rx="8" fill="#D9A441"/>
+    <rect x="192" y="156" width="5" height="12" rx="2.5" fill="#D9A441"/>
+    <circle cx="194.5" cy="176" r="2.6" fill="#D9A441"/>
+    <rect x="48" y="166" width="24" height="4" rx="2" fill="#D9A441" opacity="0.55"/>
+  </g>
+  <text x="500" y="292" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#17594A">警觉</text>
+
+  <!-- 专注 -->
+  <g transform="translate(608,80) scale(0.72)">
+    <use xlink:href="#xm-screen-base" href="#xm-screen-base"/>
+    <circle cx="128" cy="22" r="12" fill="#D9A441"/>
+    <circle cx="124" cy="18" r="3.5" fill="#F7F2E7" opacity="0.8"/>
+    <rect x="80" y="116" width="36" height="8" rx="4" fill="#D9A441"/>
+    <rect x="140" y="116" width="36" height="8" rx="4" fill="#D9A441"/>
+    <rect x="48" y="162" width="86" height="8" rx="4" fill="#0F4A3C"/>
+    <rect x="48" y="162" width="60" height="8" rx="4" fill="#D9A441"/>
+  </g>
+  <text x="700" y="292" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#17594A">专注</text>
+
+  <!-- 柔和 -->
+  <g transform="translate(808,80) scale(0.72)">
+    <use xlink:href="#xm-screen-base" href="#xm-screen-base"/>
+    <circle cx="128" cy="22" r="12" fill="#D9A441"/>
+    <circle cx="124" cy="18" r="3.5" fill="#F7F2E7" opacity="0.8"/>
+    <path d="M80 120 Q98 132 116 120" fill="none" stroke="#D9A441" stroke-width="6" stroke-linecap="round"/>
+    <path d="M140 120 Q158 132 176 120" fill="none" stroke="#D9A441" stroke-width="6" stroke-linecap="round"/>
+    <path d="M48 166 Q54 160 60 166 T72 166 T84 166 T96 166" fill="none" stroke="#D9A441" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+  </g>
+  <text x="900" y="292" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#17594A">柔和</text>
+
+  <!-- 认错 -->
+  <g transform="translate(1008,80) scale(0.72)">
+    <use xlink:href="#xm-screen-base" href="#xm-screen-base"/>
+    <circle cx="128" cy="22" r="12" fill="#D9A441" opacity="0.4"/>
+    <path d="M82 118 L114 126" stroke="#D9A441" stroke-width="6" stroke-linecap="round"/>
+    <path d="M142 126 L174 118" stroke="#D9A441" stroke-width="6" stroke-linecap="round"/>
+    <path d="M48 166 Q60 172 72 166" fill="none" stroke="#D9A441" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  </g>
+  <text x="1100" y="292" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#17594A">认错</text>
+</svg>

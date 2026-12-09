@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}告警 · MailKit Admin{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Alerts</p>
+      <h1>系统告警</h1>
+      <p class="page-sub">自检机制周期巡检关键链路：发现异常在这里产生告警，恢复正常后自动关闭。</p>
+    </div>
+    <div class="page-head-actions">
+      <a class="text-link" href="/admin/alerts">刷新数据</a>
+      <span class="live-pill"><span class="live-dot"></span>{{ active_alerts|length }} 条活动告警</span>
+    </div>
+  </header>
+
+  <section class="panel">
+    <header class="panel-head">
+      <h2>服务器状态</h2>
+      <span class="muted small">
+        {% if server.sampled_at %}采样于 {{ server.sampled_at|dt("%H:%M:%S") }} · {% endif %}CPU 与网速为自上次刷新以来的瞬时值
+      </span>
+    </header>
+    {% if server.available %}
+      <div class="stat-grid">
+        <div class="stat-card">
+          <span class="stat-label">CPU 使用率</span>
+          <strong class="stat-value{% if server.cpu_percent is not none and server.cpu_percent >= 85 %} is-danger{% elif server.cpu_percent is not none and server.cpu_percent >= 70 %} is-warn{% endif %}">
+            {% if server.cpu_percent is not none %}{{ "%.1f"|format(server.cpu_percent) }}%{% else %}采样中{% endif %}
+          </strong>
+          {% if server.cpu_percent is not none %}
+            <div class="meter"><span class="meter-fill{% if server.cpu_percent >= 85 %} is-danger{% elif server.cpu_percent >= 70 %} is-warn{% endif %}" style="width: {{ [server.cpu_percent, 100]|min }}%"></span></div>
+          {% endif %}
+          <span class="stat-foot">
+            {{ server.cpu_count or "?" }} 核 ·
+            负载 {{ "%.2f"|format(server.load_1) if server.load_1 is not none else "—" }} /
+            {{ "%.2f"|format(server.load_5) if server.load_5 is not none else "—" }} /
+            {{ "%.2f"|format(server.load_15) if server.load_15 is not none else "—" }}
+          </span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">内存</span>
+          <strong class="stat-value{% if server.mem_percent is not none and server.mem_percent >= 85 %} is-danger{% elif server.mem_percent is not none and server.mem_percent >= 70 %} is-warn{% endif %}">
+            {% if server.mem_percent is not none %}{{ "%.1f"|format(server.mem_percent) }}%{% else %}—{% endif %}
+          </strong>
+          {% if server.mem_percent is not none %}
+            <div class="meter"><span class="meter-fill{% if server.mem_percent >= 85 %} is-danger{% elif server.mem_percent >= 70 %} is-warn{% endif %}" style="width: {{ [server.mem_percent, 100]|min }}%"></span></div>
+          {% endif %}
+          <span class="stat-foot">
+            已用 {{ server.mem_used|filesize }} / {{ server.mem_total|filesize }}
+            {% if server.swap_used %} · Swap {{ server.swap_used|filesize }}{% endif %}
+          </span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">存储（根分区）</span>
+          <strong class="stat-value{% if server.disk_percent is not none and server.disk_percent >= 85 %} is-danger{% elif server.disk_percent is not none and server.disk_percent >= 70 %} is-warn{% endif %}">
+            {% if server.disk_percent is not none %}{{ "%.1f"|format(server.disk_percent) }}%{% else %}—{% endif %}
+          </strong>
+          {% if server.disk_percent is not none %}
+            <div class="meter"><span class="meter-fill{% if server.disk_percent >= 85 %} is-danger{% elif server.disk_percent >= 70 %} is-warn{% endif %}" style="width: {{ [server.disk_percent, 100]|min }}%"></span></div>
+          {% endif %}
+          <span class="stat-foot">
+            {% if server.disk_total %}已用 {{ server.disk_used|filesize }} / {{ server.disk_total|filesize }} · 剩余 {{ server.disk_free|filesize }}{% else %}未挂载宿主机根目录{% endif %}
+          </span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">网络（自上次刷新）</span>
+          <strong class="stat-value">
+            {% if server.net_rx_rate is not none %}↓ {{ (server.net_rx_rate|round|int)|filesize }}/s{% else %}采样中{% endif %}
+          </strong>
+          <span class="stat-foot">
+            {% if server.net_tx_rate is not none %}↑ {{ (server.net_tx_rate|round|int)|filesize }}/s{% else %}再刷新一次显示网速{% endif %}
+          </span>
+        </div>
+      </div>
+    {% else %}
+      <div class="empty empty-card">
+        <span class="empty-glyph" aria-hidden="true">!</span>
+        <p>{{ server.error }}</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="panel panel-flush">
+    <header class="panel-head">
+      <h2>活动告警</h2>
+      <span class="muted small">异常解除后由自检自动标记已恢复</span>
+    </header>
+    {% if active_alerts %}
+      <div class="list">
+        {% for alert in active_alerts %}
+          <a class="list-row" href="/admin/alerts/{{ alert.id }}">
+            <span class="badge badge-{{ 'danger' if alert.severity == 'critical' else 'warn' }}">{{ SEVERITY_LABELS.get(alert.severity, alert.severity) }}</span>
+            <div class="row-main">
+              <div class="row-title"><span class="row-subject">{{ alert.title }}</span></div>
+              <div class="row-sub"><span class="truncate">{{ alert.detail }}</span></div>
+            </div>
+            <div class="row-side">
+              <span class="row-time">首次 {{ alert.first_seen_at|dt }}</span>
+              <span class="row-time">最近 {{ alert.last_seen_at|dt }}</span>
+              <span class="chevron" aria-hidden="true">›</span>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">
+        <span class="empty-glyph" aria-hidden="true">✓</span>
+        <p>当前没有活动告警，所有自检正常。</p>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="panel panel-flush">
+    <header class="panel-head">
+      <h2>自检机制</h2>
+      <span class="muted small">新增自检会在这里自动出现</span>
+    </header>
+    <div class="list">
+      {% for item in checks %}
+        <div class="list-row">
+          <span class="badge badge-{{ 'ok' if item.run and item.run.status == 'ok' else ('archive' if not item.run else 'danger') }}">
+            {% if item.run %}{{ CHECK_STATUS_LABELS.get(item.run.status, item.run.status) }}{% else %}尚未运行{% endif %}
+          </span>
+          <div class="row-main">
+            <div class="row-title">
+              <span class="row-subject">{{ item.meta.name }}</span>
+              <span class="chip chip-sm">每 {{ item.meta.interval_seconds // 60 }} 分钟</span>
+              {% if item.alert %}<span class="badge badge-danger">告警中</span>{% endif %}
+            </div>
+            <div class="row-sub"><span class="truncate">{{ item.meta.description }}</span></div>
+            {% if item.run %}
+              <div class="row-sub"><span class="truncate">{{ item.run.checked_at|dt("%m-%d %H:%M") }} · {{ item.run.summary }}</span></div>
+            {% endif %}
+          </div>
+          <div class="row-side">
+            <span class="row-time">{{ item.meta.code }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% if unknown_alerts %}
+    <section class="panel panel-flush">
+      <header class="panel-head">
+        <h2>未登记说明的告警</h2>
+        <span class="muted small">对应自检不在当前管理后台的说明清单中</span>
+      </header>
+      <div class="list">
+        {% for alert in unknown_alerts %}
+          <a class="list-row" href="/admin/alerts/{{ alert.id }}">
+            <span class="badge badge-{{ 'danger' if alert.severity == 'critical' else 'warn' }}">{{ SEVERITY_LABELS.get(alert.severity, alert.severity) }}</span>
+            <div class="row-main">
+              <div class="row-title"><span class="row-subject">{{ alert.check_code }}</span></div>
+              <div class="row-sub"><span class="truncate">{{ alert.detail }}</span></div>
+            </div>
+            <div class="row-side">
+              <span class="row-time">首次 {{ alert.first_seen_at|dt }}</span>
+              <span class="row-time">最近 {{ alert.last_seen_at|dt }}</span>
+              <span class="chevron" aria-hidden="true">›</span>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

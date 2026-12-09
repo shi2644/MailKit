@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="600" height="700" role="img" aria-label="小满 MK-01 全身像">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1F6F1"/>
+      <stop offset="1" stop-color="#E4EDE6"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="300" cy="350" r="270" fill="url(#paper)"/>
+  <circle cx="300" cy="350" r="270" fill="none" stroke="#D8E4DA" stroke-width="2"/>
+  <ellipse cx="300" cy="592" rx="175" ry="18" fill="#0F4A3C" opacity="0.08"/>
+
+  <!-- 轮子与底座 -->
+  <rect x="240" y="565" width="44" height="24" rx="12" fill="#0F4A3C"/>
+  <rect x="316" y="565" width="44" height="24" rx="12" fill="#0F4A3C"/>
+  <circle cx="262" cy="577" r="5" fill="#F7F2E7" opacity="0.65"/>
+  <circle cx="338" cy="577" r="5" fill="#F7F2E7" opacity="0.65"/>
+  <rect x="205" y="515" width="190" height="58" rx="26" fill="#0F4A3C"/>
+  <rect x="235" y="536" width="130" height="8" rx="4" fill="#D9A441" opacity="0.8"/>
+
+  <!-- 身体 -->
+  <path d="M300 240 C 385 240 415 290 415 360 L415 465 C415 512 385 532 300 532 C215 532 185 512 185 465 L185 360 C185 290 215 240 300 240 Z" fill="#17594A"/>
+  <path d="M185 360 L185 465 C185 512 215 532 300 532 L300 515 C245 515 215 498 215 465 L215 360 Z" fill="#0F4A3C" opacity="0.12"/>
+  <path d="M210 325 L390 325" stroke="#0F4A3C" stroke-width="2" opacity="0.2"/>
+
+  <!-- 左臂：拿着信 -->
+  <circle cx="192" cy="335" r="18" fill="#0F4A3C"/>
+  <path d="M192 335 L158 405" stroke="#17594A" stroke-width="28" stroke-linecap="round"/>
+  <circle cx="158" cy="405" r="14" fill="#0F4A3C"/>
+  <path d="M158 405 L142 448" stroke="#17594A" stroke-width="26" stroke-linecap="round"/>
+  <g transform="rotate(-10 120 438)">
+    <rect x="78" y="410" width="84" height="56" rx="5" fill="#FBF8F0" stroke="#D9CDB8" stroke-width="2"/>
+    <path d="M78 412 L120 440 L162 412" fill="none" stroke="#D9CDB8" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="120" cy="438" r="7" fill="#B5432E"/>
+  </g>
+  <path d="M142 448 L132 442 M142 448 L136 458" stroke="#F7F2E7" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- 右臂：拿着火漆印章 -->
+  <circle cx="408" cy="335" r="18" fill="#0F4A3C"/>
+  <path d="M408 335 L440 405" stroke="#17594A" stroke-width="28" stroke-linecap="round"/>
+  <circle cx="440" cy="405" r="14" fill="#0F4A3C"/>
+  <path d="M440 405 L454 438" stroke="#17594A" stroke-width="26" stroke-linecap="round"/>
+  <path d="M454 438 L454 460" stroke="#0F4A3C" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="454" cy="474" r="18" fill="#B5432E"/>
+  <rect x="446" y="470" width="16" height="10" rx="1.5" fill="#F7F2E7"/>
+  <path d="M446 470 L454 476 L462 470" fill="none" stroke="#B5432E" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- 胸前奶油面板 -->
+  <rect x="228" y="338" width="144" height="122" rx="22" fill="#F7F2E7"/>
+  <rect x="258" y="346" width="84" height="32" rx="3" fill="#FBF8F0" stroke="#D9CDB8" stroke-width="2"/>
+  <path d="M258 348 L300 370 L342 348" fill="none" stroke="#D9CDB8" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="300" cy="360" r="5" fill="#B5432E"/>
+  <rect x="250" y="366" width="100" height="14" rx="7" fill="#0F4A3C"/>
+
+  <circle cx="300" cy="414" r="15" fill="#B5432E"/>
+  <circle cx="300" cy="414" r="8" fill="none" stroke="#F7F2E7" stroke-width="3"/>
+  <circle cx="300" cy="414" r="3" fill="#F7F2E7"/>
+
+  <text x="300" y="450" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="9" letter-spacing="2" fill="#8A8F98">MK-01</text>
+
+  <!-- 颈部与屏幕头 -->
+  <rect x="282" y="222" width="36" height="28" rx="10" fill="#0F4A3C"/>
+  <rect x="198" y="95" width="204" height="142" rx="40" fill="#0F4A3C"/>
+  <rect x="208" y="105" width="184" height="122" rx="30" fill="#0E2B25"/>
+
+  <rect x="184" y="145" width="14" height="42" rx="7" fill="#0F4A3C"/>
+  <rect x="402" y="145" width="14" height="42" rx="7" fill="#0F4A3C"/>
+  <circle cx="191" cy="166" r="4" fill="#D9A441" opacity="0.7"/>
+  <circle cx="409" cy="166" r="4" fill="#D9A441" opacity="0.7"/>
+
+  <rect x="258" y="158" width="32" height="12" rx="6" fill="#D9A441"/>
+  <rect x="310" y="158" width="32" height="12" rx="6" fill="#D9A441"/>
+  <rect x="224" y="204" width="20" height="4" rx="2" fill="#D9A441" opacity="0.55"/>
+  <circle cx="254" cy="206" r="2" fill="#D9A441" opacity="0.55"/>
+
+  <path d="M300 95 L300 55" stroke="#0F4A3C" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="300" cy="45" r="22" fill="none" stroke="#D9A441" stroke-width="2" opacity="0.28"/>
+  <circle cx="300" cy="45" r="13" fill="#D9A441"/>
+  <circle cx="296" cy="41" r="4" fill="#F7F2E7" opacity="0.8"/>
+
+  <!-- 思维火花 -->
+  <path d="M470 150 L476 168 L494 174 L476 180 L470 198 L464 180 L446 174 L464 168 Z" fill="#D9A441" opacity="0.9"/>
+</svg>

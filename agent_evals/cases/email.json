@@ -1,0 +1,110 @@
+[
+  {
+    "name": "失物招领",
+    "turns": [
+      {
+        "text": "有失物招领的邮件吗",
+        "expect": {
+          "task": "email",
+          "action": "query",
+          "contains": [
+            "失物"
+          ]
+        }
+      }
+    ],
+    "category": "email"
+  },
+  {
+    "name": "作业邮件",
+    "turns": [
+      {
+        "text": "找一下作业邮件",
+        "expect": {
+          "task": "email",
+          "action": "query",
+          "contains": [
+            "作业"
+          ]
+        }
+      }
+    ],
+    "category": "email"
+  },
+  {
+    "name": "教学评估邮件",
+    "turns": [
+      {
+        "text": "教学评估邮件",
+        "expect": {
+          "task": "email",
+          "action": "query",
+          "contains": [
+            "教学评估"
+          ]
+        }
+      }
+    ],
+    "category": "email"
+  },
+  {
+    "name": "昨天全天邮件",
+    "turns": [
+      {
+        "text": "昨天全天的邮件",
+        "expect": {
+          "task": "email",
+          "action": "query"
+        }
+      }
+    ],
+    "category": "email"
+  },
+  {
+    "name": "新邮件窗口",
+    "turns": [
+      {
+        "text": "有新邮件吗",
+        "expect": {
+          "task": "email",
+          "action": "query",
+          "contains": [
+            "找到"
+          ],
+          "not_contains": [
+            "关键词「新」"
+          ]
+        }
+      }
+    ],
+    "category": "email"
+  },
+  {
+    "name": "待处理列表",
+    "turns": [
+      {
+        "text": "待处理邮件",
+        "expect": {
+          "task": "email",
+          "action": "query",
+          "contains": [
+            "待处理"
+          ]
+        }
+      }
+    ],
+    "category": "email"
+  },
+  {
+    "name": "模糊匹配",
+    "turns": [
+      {
+        "text": "充电线 你能帮我想想办法吗",
+        "expect": {
+          "task": "chat"
+        }
+      }
+    ],
+    "category": "email"
+  }
+]

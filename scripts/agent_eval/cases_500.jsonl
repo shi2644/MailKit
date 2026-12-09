@@ -1,0 +1,500 @@
+{"id": "C001", "group": "chat", "turns": ["你好"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C002", "group": "chat", "turns": ["谢谢"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C003", "group": "chat", "turns": ["在吗"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C004", "group": "chat", "turns": ["我今天有点累"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C005", "group": "chat", "turns": ["压力有点大"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C006", "group": "chat", "turns": ["我有点焦虑"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C007", "group": "chat", "turns": ["今天心情不错"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C008", "group": "chat", "turns": ["我睡不着"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C009", "group": "chat", "turns": ["最近有点迷茫"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C010", "group": "chat", "turns": ["讲个笑话"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C011", "group": "chat", "turns": ["陪我聊会儿"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C012", "group": "chat", "turns": ["我失恋了"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C013", "group": "chat", "turns": ["我有点孤独"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C014", "group": "chat", "turns": ["今天被老师批评了"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C015", "group": "chat", "turns": ["明天要考试了有点紧张"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C016", "group": "chat", "turns": ["我觉得自己不够好"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C017", "group": "chat", "turns": ["最近总提不起劲"], "tasks": [["chat", "profile", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C018", "group": "chat", "turns": ["今天天气真好"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C019", "group": "chat", "turns": ["周末想休息一下"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C020", "group": "chat", "turns": ["你觉得我该怎么办"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C021", "group": "chat", "turns": ["我就是想找人说说话"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C022", "group": "chat", "turns": ["别管邮件了，陪我说说话"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C023", "group": "chat", "turns": ["不想聊邮件，就想说说今天"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C024", "group": "chat", "turns": ["我今天不想安排任何事"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C025", "group": "chat", "turns": ["先不处理那些事"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C026", "group": "chat", "turns": ["我想放空一会儿"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C027", "group": "chat", "turns": ["最近睡得不好"], "tasks": [["chat", "profile", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C028", "group": "chat", "turns": ["有点想家"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C029", "group": "chat", "turns": ["今天吃了好吃的"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C030", "group": "chat", "turns": ["刚运动完有点累"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C031", "group": "chat", "turns": ["我有点开心"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C032", "group": "chat", "turns": ["今天效率不高"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C033", "group": "chat", "turns": ["有点烦躁"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C034", "group": "chat", "turns": ["想听听你的建议"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C035", "group": "chat", "turns": ["我最近在学游泳"], "tasks": [["chat", "profile", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C036", "group": "chat", "turns": ["我是计算机专业大三"], "tasks": [["chat", "profile", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C037", "group": "chat", "turns": ["你还记得我最近在忙什么吗"], "tasks": [["chat", "profile"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C038", "group": "chat", "turns": ["帮我总结一下我们刚才聊的"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C039", "group": "chat", "turns": ["你觉得我适合学游泳吗"], "tasks": [["chat", "profile", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C040", "group": "chat", "turns": ["我昨天去了健身房"], "tasks": [["chat", "profile", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C041", "group": "chat", "turns": ["最近在准备考研"], "tasks": [["chat", "profile", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C042", "group": "chat", "turns": ["我想去旅行"], "tasks": [["chat", "profile", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C043", "group": "chat", "turns": ["我想学摄影"], "tasks": [["chat", "profile", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C044", "group": "chat", "turns": ["我平时喜欢早起"], "tasks": [["chat", "profile", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C045", "group": "chat", "turns": ["我不太喜欢熬夜"], "tasks": [["chat", "profile", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C046", "group": "chat", "turns": ["我性格比较慢热"], "tasks": [["chat", "profile", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C047", "group": "chat", "turns": ["我最近在忙毕业设计"], "tasks": [["chat", "profile", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C048", "group": "chat", "turns": ["我想尝试潜水"], "tasks": [["chat", "profile", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C049", "group": "chat", "turns": ["谢谢你的建议"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "C050", "group": "chat", "turns": ["晚安"], "tasks": [["chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "闲聊与情绪承接"}
+{"id": "P001", "group": "profile", "turns": ["我叫小林，是计算机专业大三学生"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P002", "group": "profile", "turns": ["我的专业是信息管理"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P003", "group": "profile", "turns": ["我喜欢咖啡和摄影"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P004", "group": "profile", "turns": ["我喜欢周末骑行"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P005", "group": "profile", "turns": ["我不喜欢早起"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P006", "group": "profile", "turns": ["我讨厌熬夜"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P007", "group": "profile", "turns": ["我最近在准备考研"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P008", "group": "profile", "turns": ["我最近在忙实习"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P009", "group": "profile", "turns": ["我想去冰岛看极光"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P010", "group": "profile", "turns": ["我想学潜水"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P011", "group": "profile", "turns": ["我的性格比较理性、好奇、慢热"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P012", "group": "profile", "turns": ["我的 MBTI 是 INTJ"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P013", "group": "profile", "turns": ["我关注职业发展和学术讲座"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P014", "group": "profile", "turns": ["我最近压力有点大"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P015", "group": "profile", "turns": ["我希望养成每天阅读的习惯"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P016", "group": "profile", "turns": ["我目前是求职状态"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P017", "group": "profile", "turns": ["我想找产品经理的工作"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P018", "group": "profile", "turns": ["我每周能投入5小时学习"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P019", "group": "profile", "turns": ["我不太擅长社交"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "P020", "group": "profile", "turns": ["考完了，终于轻松了"], "tasks": [["profile", "chat", "plan"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "画像抽取"}
+{"id": "E001", "group": "email", "turns": ["找一下教务处发的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E002", "group": "email", "turns": ["帮我找教务处发的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E003", "group": "email", "turns": ["查一下教务处发的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E004", "group": "email", "turns": ["查找教务处发的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E005", "group": "email", "turns": ["找一下张老师发的组会邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E006", "group": "email", "turns": ["帮我找张老师发的组会邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E007", "group": "email", "turns": ["查一下张老师发的组会邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E008", "group": "email", "turns": ["查找张老师发的组会邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E009", "group": "email", "turns": ["找一下HR的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E010", "group": "email", "turns": ["帮我找HR的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E011", "group": "email", "turns": ["查一下HR的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E012", "group": "email", "turns": ["查找HR的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E013", "group": "email", "turns": ["找一下来自HR的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E014", "group": "email", "turns": ["帮我找来自HR的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E015", "group": "email", "turns": ["查一下来自HR的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E016", "group": "email", "turns": ["查找来自HR的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E017", "group": "email", "turns": ["找一下社团发的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E018", "group": "email", "turns": ["帮我找社团发的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E019", "group": "email", "turns": ["查一下社团发的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E020", "group": "email", "turns": ["查找社团发的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E021", "group": "email", "turns": ["找一下财务处的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E022", "group": "email", "turns": ["帮我找财务处的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E023", "group": "email", "turns": ["查一下财务处的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E024", "group": "email", "turns": ["查找财务处的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E025", "group": "email", "turns": ["找一下关于缴费的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E026", "group": "email", "turns": ["帮我找关于缴费的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E027", "group": "email", "turns": ["查一下关于缴费的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E028", "group": "email", "turns": ["查找关于缴费的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E029", "group": "email", "turns": ["找一下奖学金相关邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E030", "group": "email", "turns": ["帮我找奖学金相关邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E031", "group": "email", "turns": ["查一下奖学金相关邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E032", "group": "email", "turns": ["查找奖学金相关邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E033", "group": "email", "turns": ["找一下关于讲座的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E034", "group": "email", "turns": ["帮我找关于讲座的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E035", "group": "email", "turns": ["查一下关于讲座的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E036", "group": "email", "turns": ["查找关于讲座的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E037", "group": "email", "turns": ["找一下摄影比赛的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E038", "group": "email", "turns": ["帮我找摄影比赛的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E039", "group": "email", "turns": ["查一下摄影比赛的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E040", "group": "email", "turns": ["查找摄影比赛的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E041", "group": "email", "turns": ["找一下羽毛球活动的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E042", "group": "email", "turns": ["帮我找羽毛球活动的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E043", "group": "email", "turns": ["查一下羽毛球活动的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E044", "group": "email", "turns": ["查找羽毛球活动的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E045", "group": "email", "turns": ["找一下实习面试的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E046", "group": "email", "turns": ["帮我找实习面试的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E047", "group": "email", "turns": ["查一下实习面试的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E048", "group": "email", "turns": ["查找实习面试的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E049", "group": "email", "turns": ["找一下暑期交流项目的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E050", "group": "email", "turns": ["帮我找暑期交流项目的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E051", "group": "email", "turns": ["查一下暑期交流项目的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E052", "group": "email", "turns": ["查找暑期交流项目的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E053", "group": "email", "turns": ["找一下图书馆逾期的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E054", "group": "email", "turns": ["帮我找图书馆逾期的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E055", "group": "email", "turns": ["查一下图书馆逾期的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E056", "group": "email", "turns": ["查找图书馆逾期的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E057", "group": "email", "turns": ["找一下未读邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E058", "group": "email", "turns": ["帮我找未读邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E059", "group": "email", "turns": ["查一下未读邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E060", "group": "email", "turns": ["查找未读邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E061", "group": "email", "turns": ["找一下有附件的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E062", "group": "email", "turns": ["帮我找有附件的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E063", "group": "email", "turns": ["查一下有附件的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E064", "group": "email", "turns": ["查找有附件的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E065", "group": "email", "turns": ["找一下重要邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E066", "group": "email", "turns": ["帮我找重要邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E067", "group": "email", "turns": ["查一下重要邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E068", "group": "email", "turns": ["查找重要邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E069", "group": "email", "turns": ["找一下紧急邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E070", "group": "email", "turns": ["帮我找紧急邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E071", "group": "email", "turns": ["查一下紧急邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E072", "group": "email", "turns": ["查找紧急邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E073", "group": "email", "turns": ["找一下本周的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E074", "group": "email", "turns": ["帮我找本周的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E075", "group": "email", "turns": ["查一下本周的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E076", "group": "email", "turns": ["查找本周的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E077", "group": "email", "turns": ["找一下最近3天的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E078", "group": "email", "turns": ["帮我找最近3天的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E079", "group": "email", "turns": ["查一下最近3天的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E080", "group": "email", "turns": ["查找最近3天的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E081", "group": "email", "turns": ["找一下没有附件的未读邮件"], "tasks": [["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E082", "group": "email", "turns": ["帮我找没有附件的未读邮件"], "tasks": [["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E083", "group": "email", "turns": ["查一下没有附件的未读邮件"], "tasks": [["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E084", "group": "email", "turns": ["查找没有附件的未读邮件"], "tasks": [["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E085", "group": "email", "turns": ["找一下45天前的旧邮件"], "tasks": [["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E086", "group": "email", "turns": ["帮我找45天前的旧邮件"], "tasks": [["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E087", "group": "email", "turns": ["查一下45天前的旧邮件"], "tasks": [["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E088", "group": "email", "turns": ["查找45天前的旧邮件"], "tasks": [["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E089", "group": "email", "turns": ["找一下最新的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E090", "group": "email", "turns": ["帮我找最新的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E091", "group": "email", "turns": ["查一下最新的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E092", "group": "email", "turns": ["查找最新的邮件"], "tasks": [["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E093", "group": "email", "turns": ["找一下昨天收到的邮件"], "tasks": [["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E094", "group": "email", "turns": ["帮我找昨天收到的邮件"], "tasks": [["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E095", "group": "email", "turns": ["查一下昨天收到的邮件"], "tasks": [["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E096", "group": "email", "turns": ["查找昨天收到的邮件"], "tasks": [["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E097", "group": "email", "turns": ["找一下上周未读的邮件"], "tasks": [["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E098", "group": "email", "turns": ["帮我找上周未读的邮件"], "tasks": [["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E099", "group": "email", "turns": ["查一下上周未读的邮件"], "tasks": [["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "E100", "group": "email", "turns": ["查找上周未读的邮件"], "tasks": [["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件检索/筛选"}
+{"id": "R001", "group": "recommend", "turns": ["推荐点活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R002", "group": "recommend", "turns": ["帮我推荐点活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R003", "group": "recommend", "turns": ["请推荐点活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R004", "group": "recommend", "turns": ["看看推荐点活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R005", "group": "recommend", "turns": ["我想让你推荐点活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R006", "group": "recommend", "turns": ["推荐适合我的活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R007", "group": "recommend", "turns": ["帮我推荐适合我的活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R008", "group": "recommend", "turns": ["请推荐适合我的活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R009", "group": "recommend", "turns": ["看看推荐适合我的活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R010", "group": "recommend", "turns": ["我想让你推荐适合我的活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R011", "group": "recommend", "turns": ["最近有什么值得参加的活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R012", "group": "recommend", "turns": ["帮我最近有什么值得参加的活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R013", "group": "recommend", "turns": ["请最近有什么值得参加的活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R014", "group": "recommend", "turns": ["看看最近有什么值得参加的活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R015", "group": "recommend", "turns": ["我想让你最近有什么值得参加的活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R016", "group": "recommend", "turns": ["推荐点实习/职业相关"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R017", "group": "recommend", "turns": ["帮我推荐点实习/职业相关"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R018", "group": "recommend", "turns": ["请推荐点实习/职业相关"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R019", "group": "recommend", "turns": ["看看推荐点实习/职业相关"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R020", "group": "recommend", "turns": ["我想让你推荐点实习/职业相关"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R021", "group": "recommend", "turns": ["推荐点学术讲座"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R022", "group": "recommend", "turns": ["帮我推荐点学术讲座"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R023", "group": "recommend", "turns": ["请推荐点学术讲座"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R024", "group": "recommend", "turns": ["看看推荐点学术讲座"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R025", "group": "recommend", "turns": ["我想让你推荐点学术讲座"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R026", "group": "recommend", "turns": ["推荐点运动活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R027", "group": "recommend", "turns": ["帮我推荐点运动活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R028", "group": "recommend", "turns": ["请推荐点运动活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R029", "group": "recommend", "turns": ["看看推荐点运动活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R030", "group": "recommend", "turns": ["我想让你推荐点运动活动"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R031", "group": "recommend", "turns": ["推荐点奖学金信息"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R032", "group": "recommend", "turns": ["帮我推荐点奖学金信息"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R033", "group": "recommend", "turns": ["请推荐点奖学金信息"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R034", "group": "recommend", "turns": ["看看推荐点奖学金信息"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R035", "group": "recommend", "turns": ["我想让你推荐点奖学金信息"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R036", "group": "recommend", "turns": ["推荐最近一周的邮件"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R037", "group": "recommend", "turns": ["帮我推荐最近一周的邮件"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R038", "group": "recommend", "turns": ["请推荐最近一周的邮件"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R039", "group": "recommend", "turns": ["看看推荐最近一周的邮件"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R040", "group": "recommend", "turns": ["我想让你推荐最近一周的邮件"], "tasks": [["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R041", "group": "recommend", "turns": ["帮我筛选值得看的邮件"], "tasks": [["recommend", "email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R042", "group": "recommend", "turns": ["帮我帮我筛选值得看的邮件"], "tasks": [["recommend", "email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R043", "group": "recommend", "turns": ["请帮我筛选值得看的邮件"], "tasks": [["recommend", "email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R044", "group": "recommend", "turns": ["看看帮我筛选值得看的邮件"], "tasks": [["recommend", "email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R045", "group": "recommend", "turns": ["我想让你帮我筛选值得看的邮件"], "tasks": [["recommend", "email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R046", "group": "recommend", "turns": ["推荐点我不喜欢的"], "tasks": [["recommend", "chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R047", "group": "recommend", "turns": ["帮我推荐点我不喜欢的"], "tasks": [["recommend", "chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R048", "group": "recommend", "turns": ["请推荐点我不喜欢的"], "tasks": [["recommend", "chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R049", "group": "recommend", "turns": ["看看推荐点我不喜欢的"], "tasks": [["recommend", "chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "R050", "group": "recommend", "turns": ["我想让你推荐点我不喜欢的"], "tasks": [["recommend", "chat"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "query 感知推荐"}
+{"id": "K001", "group": "calendar", "turns": ["今天有什么日程"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K002", "group": "calendar", "turns": ["帮我今天有什么日程"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K003", "group": "calendar", "turns": ["请今天有什么日程"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K004", "group": "calendar", "turns": ["明天有什么日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K005", "group": "calendar", "turns": ["帮我明天有什么日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K006", "group": "calendar", "turns": ["请明天有什么日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K007", "group": "calendar", "turns": ["本周有什么安排"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K008", "group": "calendar", "turns": ["帮我本周有什么安排"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K009", "group": "calendar", "turns": ["请本周有什么安排"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K010", "group": "calendar", "turns": ["下周有什么日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K011", "group": "calendar", "turns": ["帮我下周有什么日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K012", "group": "calendar", "turns": ["请下周有什么日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K013", "group": "calendar", "turns": ["本月有哪些日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K014", "group": "calendar", "turns": ["帮我本月有哪些日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K015", "group": "calendar", "turns": ["请本月有哪些日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K016", "group": "calendar", "turns": ["帮我看看最近7天的日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K017", "group": "calendar", "turns": ["帮我帮我看看最近7天的日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K018", "group": "calendar", "turns": ["请帮我看看最近7天的日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K019", "group": "calendar", "turns": ["这周五有什么安排"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K020", "group": "calendar", "turns": ["帮我这周五有什么安排"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K021", "group": "calendar", "turns": ["请这周五有什么安排"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K022", "group": "calendar", "turns": ["最近三天的日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K023", "group": "calendar", "turns": ["帮我最近三天的日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K024", "group": "calendar", "turns": ["请最近三天的日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K025", "group": "calendar", "turns": ["查看组会日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K026", "group": "calendar", "turns": ["帮我查看组会日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K027", "group": "calendar", "turns": ["请查看组会日程"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K028", "group": "calendar", "turns": ["查一下实习面试"], "tasks": [["calendar", "email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K029", "group": "calendar", "turns": ["帮我查一下实习面试"], "tasks": [["calendar", "email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K030", "group": "calendar", "turns": ["请查一下实习面试"], "tasks": [["calendar", "email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询"}
+{"id": "K031", "group": "calendar", "turns": ["提醒我明天下午3点开会"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K032", "group": "calendar", "turns": ["提醒我后天上午10点交材料"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K033", "group": "calendar", "turns": ["新建日程：周五晚上7点聚餐"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K034", "group": "calendar", "turns": ["提醒我下个月1号交房租"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K035", "group": "calendar", "turns": ["提醒我三天后下午两点开会"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K036", "group": "calendar", "turns": ["提醒我明天9点面试"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K037", "group": "calendar", "turns": ["提醒我周六下午2点打球"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K038", "group": "calendar", "turns": ["提醒我明天早上8点跑步"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K039", "group": "calendar", "turns": ["提醒我下周三下午4点组会"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K040", "group": "calendar", "turns": ["提醒我今晚8点打电话"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K041", "group": "calendar", "turns": ["提醒我明天中午12点和同学吃饭"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K042", "group": "calendar", "turns": ["提醒我后天下午4点交作业"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K043", "group": "calendar", "turns": ["提醒我周五上午9点体检"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K044", "group": "calendar", "turns": ["提醒我下周一晚上7点开会"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K045", "group": "calendar", "turns": ["提醒我12月20日下午3点看牙"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K046", "group": "calendar", "turns": ["提醒我明天下午2点面试"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K047", "group": "calendar", "turns": ["提醒我后天晚上8点看电影"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K048", "group": "calendar", "turns": ["提醒我周六上午10点买菜"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K049", "group": "calendar", "turns": ["提醒我下周日下午3点见朋友"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K050", "group": "calendar", "turns": ["提醒我明天早上7点起床"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K051", "group": "calendar", "turns": ["提醒我下个月5号上午10点缴费"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K052", "group": "calendar", "turns": ["提醒我周五下午5点汇报"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K053", "group": "calendar", "turns": ["提醒我明天晚上9点打电话给家里"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K054", "group": "calendar", "turns": ["提醒我后天上午11点取快递"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K055", "group": "calendar", "turns": ["提醒我下周二下午1点开会"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K056", "group": "calendar", "turns": ["提醒我明天下午4点开会"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K057", "group": "calendar", "turns": ["提醒我后天上午9点体检"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K058", "group": "calendar", "turns": ["提醒我周五晚上6点聚餐"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K059", "group": "calendar", "turns": ["提醒我下周一下午2点汇报"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K060", "group": "calendar", "turns": ["提醒我明天上午10点面试"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K061", "group": "calendar", "turns": ["提醒我周六下午4点打球"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K062", "group": "calendar", "turns": ["提醒我后天晚上7点看电影"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K063", "group": "calendar", "turns": ["提醒我下周三上午11点开会"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K064", "group": "calendar", "turns": ["提醒我今晚7点打电话"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K065", "group": "calendar", "turns": ["提醒我明天中午1点吃饭"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K066", "group": "calendar", "turns": ["提醒我下周五下午3点开会"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K067", "group": "calendar", "turns": ["提醒我后天早上8点跑步"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K068", "group": "calendar", "turns": ["提醒我下周日晚上6点吃饭"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K069", "group": "calendar", "turns": ["提醒我明天下午5点开会"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K070", "group": "calendar", "turns": ["提醒我下周四上午9点体检"], "tasks": [["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程创建含具体时间"}
+{"id": "K071", "group": "calendar", "turns": ["提醒我下周三开会"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "全天会议类需澄清具体时间"}
+{"id": "K072", "group": "calendar", "turns": ["提醒我明天开会"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "全天会议类需澄清具体时间"}
+{"id": "K073", "group": "calendar", "turns": ["提醒我周五面试"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "全天会议类需澄清具体时间"}
+{"id": "K074", "group": "calendar", "turns": ["提醒我下周聚餐"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "全天会议类需澄清具体时间"}
+{"id": "K075", "group": "calendar", "turns": ["提醒我下个月去讲座"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "全天会议类需澄清具体时间"}
+{"id": "K076", "group": "calendar", "turns": ["提醒我周三见导师"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "全天会议类需澄清具体时间"}
+{"id": "K077", "group": "calendar", "turns": ["提醒我下周一开会"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "全天会议类需澄清具体时间"}
+{"id": "K078", "group": "calendar", "turns": ["提醒我周末参加活动"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "全天会议类需澄清具体时间"}
+{"id": "K079", "group": "calendar", "turns": ["提醒我后天面试"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "全天会议类需澄清具体时间"}
+{"id": "K080", "group": "calendar", "turns": ["提醒我下周开会"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "全天会议类需澄清具体时间"}
+{"id": "K081", "group": "calendar", "turns": ["把组会改到明天下午4点"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "相对/绝对改期"}
+{"id": "K082", "group": "calendar", "turns": ["把考试改到后天"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "相对/绝对改期"}
+{"id": "K083", "group": "calendar", "turns": ["把项目周会推迟一小时"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "相对/绝对改期"}
+{"id": "K084", "group": "calendar", "turns": ["把实习面试提前30分钟"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "相对/绝对改期"}
+{"id": "K085", "group": "calendar", "turns": ["把学术讲座改到周五晚上7点"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "相对/绝对改期"}
+{"id": "K086", "group": "calendar", "turns": ["把社团活动延后2小时"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "相对/绝对改期"}
+{"id": "K087", "group": "calendar", "turns": ["把缴费截止改到后天上午9点"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "相对/绝对改期"}
+{"id": "K088", "group": "calendar", "turns": ["把羽毛球改到周六下午3点"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "相对/绝对改期"}
+{"id": "K089", "group": "calendar", "turns": ["把组会改到下午5点"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "相对/绝对改期"}
+{"id": "K090", "group": "calendar", "turns": ["把考试推迟一天"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "相对/绝对改期"}
+{"id": "K091", "group": "calendar", "turns": ["删除日程组会"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "删除前确认"}
+{"id": "K092", "group": "calendar", "turns": ["取消明天的考试"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "删除前确认"}
+{"id": "K093", "group": "calendar", "turns": ["删除所有旧日程"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "删除前确认"}
+{"id": "K094", "group": "calendar", "turns": ["删除日程缴费截止"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "删除前确认"}
+{"id": "K095", "group": "calendar", "turns": ["取消日程社团活动"], "tasks": [["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "删除前确认"}
+{"id": "K096", "group": "calendar", "turns": ["提醒我明天下午3点开会", "删除刚才创建的日程"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "跨轮删除刚创建日程"}
+{"id": "K097", "group": "calendar", "turns": ["提醒我明天下午3点开会", "删除刚才创建的日程"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "跨轮删除刚创建日程"}
+{"id": "K098", "group": "calendar", "turns": ["提醒我明天下午3点开会", "删除刚才创建的日程"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "跨轮删除刚创建日程"}
+{"id": "K099", "group": "calendar", "turns": ["提醒我明天下午3点开会", "删除刚才创建的日程"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "跨轮删除刚创建日程"}
+{"id": "K100", "group": "calendar", "turns": ["提醒我明天下午3点开会", "删除刚才创建的日程"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "跨轮删除刚创建日程"}
+{"id": "S001", "group": "subscription", "turns": ["开启日程提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S002", "group": "subscription", "turns": ["帮我开启日程提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S003", "group": "subscription", "turns": ["请开启日程提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S004", "group": "subscription", "turns": ["关闭提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S005", "group": "subscription", "turns": ["帮我关闭提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S006", "group": "subscription", "turns": ["请关闭提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S007", "group": "subscription", "turns": ["取消所有提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S008", "group": "subscription", "turns": ["帮我取消所有提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S009", "group": "subscription", "turns": ["请取消所有提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S010", "group": "subscription", "turns": ["每天早上8点给我发今日日程"], "tasks": [["subscription"]], "targets": 0, "include": ["早报"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S011", "group": "subscription", "turns": ["帮我每天早上8点给我发今日日程"], "tasks": [["subscription"]], "targets": 0, "include": ["早报"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S012", "group": "subscription", "turns": ["请每天早上8点给我发今日日程"], "tasks": [["subscription"]], "targets": 0, "include": ["早报"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S013", "group": "subscription", "turns": ["晚上9点提醒我明天日程"], "tasks": [["subscription"]], "targets": 0, "include": ["晚报"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S014", "group": "subscription", "turns": ["帮我晚上9点提醒我明天日程"], "tasks": [["subscription"]], "targets": 0, "include": ["晚报"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S015", "group": "subscription", "turns": ["请晚上9点提醒我明天日程"], "tasks": [["subscription"]], "targets": 0, "include": ["晚报"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S016", "group": "subscription", "turns": ["重要日程提前3天提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S017", "group": "subscription", "turns": ["帮我重要日程提前3天提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S018", "group": "subscription", "turns": ["请重要日程提前3天提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S019", "group": "subscription", "turns": ["每天9点提醒我吃药"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S020", "group": "subscription", "turns": ["帮我每天9点提醒我吃药"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S021", "group": "subscription", "turns": ["请每天9点提醒我吃药"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S022", "group": "subscription", "turns": ["每周一9点提醒我开会"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S023", "group": "subscription", "turns": ["帮我每周一9点提醒我开会"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S024", "group": "subscription", "turns": ["请每周一9点提醒我开会"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S025", "group": "subscription", "turns": ["每周五下午6点提醒我写周报"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S026", "group": "subscription", "turns": ["帮我每周五下午6点提醒我写周报"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S027", "group": "subscription", "turns": ["请每周五下午6点提醒我写周报"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S028", "group": "subscription", "turns": ["查看我的订阅"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S029", "group": "subscription", "turns": ["帮我查看我的订阅"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S030", "group": "subscription", "turns": ["请查看我的订阅"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S031", "group": "subscription", "turns": ["我的提醒设置"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S032", "group": "subscription", "turns": ["帮我我的提醒设置"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S033", "group": "subscription", "turns": ["请我的提醒设置"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S034", "group": "subscription", "turns": ["订阅社团活动提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S035", "group": "subscription", "turns": ["帮我订阅社团活动提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S036", "group": "subscription", "turns": ["请订阅社团活动提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S037", "group": "subscription", "turns": ["订阅考试提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S038", "group": "subscription", "turns": ["帮我订阅考试提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S039", "group": "subscription", "turns": ["请订阅考试提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S040", "group": "subscription", "turns": ["订阅组会提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S041", "group": "subscription", "turns": ["帮我订阅组会提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S042", "group": "subscription", "turns": ["请订阅组会提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S043", "group": "subscription", "turns": ["订阅实习面试提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S044", "group": "subscription", "turns": ["帮我订阅实习面试提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S045", "group": "subscription", "turns": ["请订阅实习面试提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S046", "group": "subscription", "turns": ["订阅学术讲座提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S047", "group": "subscription", "turns": ["帮我订阅学术讲座提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S048", "group": "subscription", "turns": ["请订阅学术讲座提醒"], "tasks": [["subscription"]], "targets": 0, "include": ["订阅"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S049", "group": "subscription", "turns": ["每天中午12点提醒我吃饭"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S050", "group": "subscription", "turns": ["帮我每天中午12点提醒我吃饭"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S051", "group": "subscription", "turns": ["请每天中午12点提醒我吃饭"], "tasks": [["subscription"]], "targets": 0, "include": ["提醒"], "clarify": false, "confirm": false, "manual": false, "note": "提醒设置/订阅"}
+{"id": "S052", "group": "subscription", "turns": ["提醒我喝水"], "tasks": [["subscription"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "周期提醒缺时间，追问"}
+{"id": "S053", "group": "subscription", "turns": ["每天提醒我背单词"], "tasks": [["subscription"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "周期提醒缺时间，追问"}
+{"id": "S054", "group": "subscription", "turns": ["每周提醒我复盘"], "tasks": [["subscription"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "周期提醒缺时间，追问"}
+{"id": "S055", "group": "subscription", "turns": ["提醒我吃药"], "tasks": [["subscription"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "周期提醒缺时间，追问"}
+{"id": "S056", "group": "subscription", "turns": ["每天提醒我运动"], "tasks": [["subscription"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "周期提醒缺时间，追问"}
+{"id": "S057", "group": "subscription", "turns": ["每周提醒我整理房间"], "tasks": [["subscription"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "周期提醒缺时间，追问"}
+{"id": "S058", "group": "subscription", "turns": ["提醒我喂猫"], "tasks": [["subscription"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "周期提醒缺时间，追问"}
+{"id": "S059", "group": "subscription", "turns": ["每天提醒我早睡"], "tasks": [["subscription"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "周期提醒缺时间，追问"}
+{"id": "S060", "group": "subscription", "turns": ["每周提醒我记账"], "tasks": [["subscription"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "周期提醒缺时间，追问"}
+{"id": "L001", "group": "plan", "turns": ["这学期要学会游泳"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L002", "group": "plan", "turns": ["帮我这学期要学会游泳"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L003", "group": "plan", "turns": ["请这学期要学会游泳"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L004", "group": "plan", "turns": ["我想这学期要学会游泳"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L005", "group": "plan", "turns": ["能不能这学期要学会游泳"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L006", "group": "plan", "turns": ["三个月内学会摄影"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L007", "group": "plan", "turns": ["帮我三个月内学会摄影"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L008", "group": "plan", "turns": ["请三个月内学会摄影"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L009", "group": "plan", "turns": ["我想三个月内学会摄影"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L010", "group": "plan", "turns": ["能不能三个月内学会摄影"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L011", "group": "plan", "turns": ["帮我制定一个考研复习计划"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L012", "group": "plan", "turns": ["帮我帮我制定一个考研复习计划"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L013", "group": "plan", "turns": ["请帮我制定一个考研复习计划"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L014", "group": "plan", "turns": ["我想帮我制定一个考研复习计划"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L015", "group": "plan", "turns": ["能不能帮我制定一个考研复习计划"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L016", "group": "plan", "turns": ["我想学会做菜"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L017", "group": "plan", "turns": ["帮我我想学会做菜"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L018", "group": "plan", "turns": ["请我想学会做菜"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L019", "group": "plan", "turns": ["我想我想学会做菜"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L020", "group": "plan", "turns": ["能不能我想学会做菜"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L021", "group": "plan", "turns": ["目标：12月前读完5本书"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L022", "group": "plan", "turns": ["帮我目标：12月前读完5本书"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L023", "group": "plan", "turns": ["请目标：12月前读完5本书"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L024", "group": "plan", "turns": ["我想目标：12月前读完5本书"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L025", "group": "plan", "turns": ["能不能目标：12月前读完5本书"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L026", "group": "plan", "turns": ["坚持每天跑步30分钟"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L027", "group": "plan", "turns": ["帮我坚持每天跑步30分钟"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L028", "group": "plan", "turns": ["请坚持每天跑步30分钟"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L029", "group": "plan", "turns": ["我想坚持每天跑步30分钟"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L030", "group": "plan", "turns": ["能不能坚持每天跑步30分钟"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L031", "group": "plan", "turns": ["我想三个月内学会英语口语"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L032", "group": "plan", "turns": ["帮我我想三个月内学会英语口语"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L033", "group": "plan", "turns": ["请我想三个月内学会英语口语"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L034", "group": "plan", "turns": ["我想我想三个月内学会英语口语"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L035", "group": "plan", "turns": ["能不能我想三个月内学会英语口语"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L036", "group": "plan", "turns": ["帮我制定健身计划"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L037", "group": "plan", "turns": ["帮我帮我制定健身计划"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L038", "group": "plan", "turns": ["请帮我制定健身计划"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L039", "group": "plan", "turns": ["我想帮我制定健身计划"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L040", "group": "plan", "turns": ["能不能帮我制定健身计划"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L041", "group": "plan", "turns": ["我想学会弹吉他"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L042", "group": "plan", "turns": ["帮我我想学会弹吉他"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L043", "group": "plan", "turns": ["请我想学会弹吉他"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L044", "group": "plan", "turns": ["我想我想学会弹吉他"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L045", "group": "plan", "turns": ["能不能我想学会弹吉他"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L046", "group": "plan", "turns": ["这学期要养成早睡的习惯"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L047", "group": "plan", "turns": ["帮我这学期要养成早睡的习惯"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L048", "group": "plan", "turns": ["请这学期要养成早睡的习惯"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L049", "group": "plan", "turns": ["我想这学期要养成早睡的习惯"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "L050", "group": "plan", "turns": ["能不能这学期要养成早睡的习惯"], "tasks": [["plan"]], "targets": 0, "include": [], "clarify": true, "confirm": false, "manual": false, "note": "长计划先收集截止日期"}
+{"id": "X001", "group": "cross", "turns": ["找一下奖学金邮件", "刚才那封邮件说了什么"], "tasks": [["email"], ["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "上一封邮件追问"}
+{"id": "X002", "group": "cross", "turns": ["找一下实习面试邮件", "那封邮件的截止时间是什么"], "tasks": [["email"], ["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "上一封邮件追问"}
+{"id": "X003", "group": "cross", "turns": ["找一下财务处邮件", "刚才那封邮件说了什么"], "tasks": [["email"], ["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "上一封邮件追问"}
+{"id": "X004", "group": "cross", "turns": ["找一下张老师邮件", "那封邮件是什么时候发的"], "tasks": [["email"], ["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "上一封邮件追问"}
+{"id": "X005", "group": "cross", "turns": ["找一下摄影比赛邮件", "刚才那封邮件说了什么"], "tasks": [["email"], ["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "上一封邮件追问"}
+{"id": "X006", "group": "cross", "turns": ["找一下教务处邮件", "那封邮件的截止时间是什么"], "tasks": [["email"], ["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "上一封邮件追问"}
+{"id": "X007", "group": "cross", "turns": ["找一下图书馆邮件", "刚才那封邮件说了什么"], "tasks": [["email"], ["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "上一封邮件追问"}
+{"id": "X008", "group": "cross", "turns": ["找一下国际处邮件", "那封邮件说了什么"], "tasks": [["email"], ["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "上一封邮件追问"}
+{"id": "X009", "group": "cross", "turns": ["找一下HR邮件", "那封邮件的截止时间是什么"], "tasks": [["email"], ["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "上一封邮件追问"}
+{"id": "X010", "group": "cross", "turns": ["找一下社团邮件", "刚才那封邮件说了什么"], "tasks": [["email"], ["email"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "上一封邮件追问"}
+{"id": "X011", "group": "cross", "turns": ["找一下奖学金邮件", "把它加到日程"], "tasks": [["email"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件转日程"}
+{"id": "X012", "group": "cross", "turns": ["找一下实习面试邮件", "把它加到日程"], "tasks": [["email"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件转日程"}
+{"id": "X013", "group": "cross", "turns": ["找一下缴费邮件", "把它加到日程"], "tasks": [["email"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件转日程"}
+{"id": "X014", "group": "cross", "turns": ["找一下摄影比赛邮件", "把它加到日程"], "tasks": [["email"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件转日程"}
+{"id": "X015", "group": "cross", "turns": ["找一下讲座邮件", "把它加到日程"], "tasks": [["email"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件转日程"}
+{"id": "X016", "group": "cross", "turns": ["找一下组会邮件", "把它加到日程"], "tasks": [["email"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件转日程"}
+{"id": "X017", "group": "cross", "turns": ["找一下社团邮件", "把它加到日程"], "tasks": [["email"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件转日程"}
+{"id": "X018", "group": "cross", "turns": ["找一下羽球邮件", "把它加到日程"], "tasks": [["email"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件转日程"}
+{"id": "X019", "group": "cross", "turns": ["找一下交流项目邮件", "把它加到日程"], "tasks": [["email"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件转日程"}
+{"id": "X020", "group": "cross", "turns": ["找一下逾期邮件", "把它加到日程"], "tasks": [["email"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "邮件转日程"}
+{"id": "X021", "group": "cross", "turns": ["提醒我明天下午3点开会", "把刚才的日程改到下午4点"], "tasks": [["calendar"], ["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "改刚创建的日程"}
+{"id": "X022", "group": "cross", "turns": ["提醒我明天下午3点开会", "把刚才的日程改到下午4点"], "tasks": [["calendar"], ["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "改刚创建的日程"}
+{"id": "X023", "group": "cross", "turns": ["提醒我明天下午3点开会", "把刚才的日程改到下午4点"], "tasks": [["calendar"], ["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "改刚创建的日程"}
+{"id": "X024", "group": "cross", "turns": ["提醒我明天下午3点开会", "把刚才的日程改到下午4点"], "tasks": [["calendar"], ["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "改刚创建的日程"}
+{"id": "X025", "group": "cross", "turns": ["提醒我明天下午3点开会", "把刚才的日程改到下午4点"], "tasks": [["calendar"], ["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "改刚创建的日程"}
+{"id": "X026", "group": "cross", "turns": ["提醒我明天下午3点开会", "把刚才的日程改到下午4点"], "tasks": [["calendar"], ["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "改刚创建的日程"}
+{"id": "X027", "group": "cross", "turns": ["提醒我明天下午3点开会", "把刚才的日程改到下午4点"], "tasks": [["calendar"], ["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "改刚创建的日程"}
+{"id": "X028", "group": "cross", "turns": ["提醒我明天下午3点开会", "把刚才的日程改到下午4点"], "tasks": [["calendar"], ["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "改刚创建的日程"}
+{"id": "X029", "group": "cross", "turns": ["提醒我明天下午3点开会", "把刚才的日程改到下午4点"], "tasks": [["calendar"], ["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "改刚创建的日程"}
+{"id": "X030", "group": "cross", "turns": ["提醒我明天下午3点开会", "把刚才的日程改到下午4点"], "tasks": [["calendar"], ["calendar"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "改刚创建的日程"}
+{"id": "X031", "group": "cross", "turns": ["提醒我明天下午3点开会", "删除刚才创建的日程"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "删刚创建的日程"}
+{"id": "X032", "group": "cross", "turns": ["提醒我明天下午3点开会", "删除刚才创建的日程"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "删刚创建的日程"}
+{"id": "X033", "group": "cross", "turns": ["提醒我明天下午3点开会", "删除刚才创建的日程"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "删刚创建的日程"}
+{"id": "X034", "group": "cross", "turns": ["提醒我明天下午3点开会", "删除刚才创建的日程"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "删刚创建的日程"}
+{"id": "X035", "group": "cross", "turns": ["提醒我明天下午3点开会", "删除刚才创建的日程"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "删刚创建的日程"}
+{"id": "X036", "group": "cross", "turns": ["提醒我明天下午3点开会", "删除刚才创建的日程"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "删刚创建的日程"}
+{"id": "X037", "group": "cross", "turns": ["提醒我明天下午3点开会", "删除刚才创建的日程"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "删刚创建的日程"}
+{"id": "X038", "group": "cross", "turns": ["提醒我明天下午3点开会", "删除刚才创建的日程"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "删刚创建的日程"}
+{"id": "X039", "group": "cross", "turns": ["提醒我明天下午3点开会", "删除刚才创建的日程"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "删刚创建的日程"}
+{"id": "X040", "group": "cross", "turns": ["提醒我明天下午3点开会", "删除刚才创建的日程"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": true, "manual": false, "note": "删刚创建的日程"}
+{"id": "X041", "group": "cross", "turns": ["推荐点活动", "推荐一个跟刚才类似的"], "tasks": [["recommend"], ["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "类似推荐"}
+{"id": "X042", "group": "cross", "turns": ["推荐点活动", "推荐一个跟刚才类似的"], "tasks": [["recommend"], ["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "类似推荐"}
+{"id": "X043", "group": "cross", "turns": ["推荐点活动", "推荐一个跟刚才类似的"], "tasks": [["recommend"], ["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "类似推荐"}
+{"id": "X044", "group": "cross", "turns": ["推荐点活动", "推荐一个跟刚才类似的"], "tasks": [["recommend"], ["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "类似推荐"}
+{"id": "X045", "group": "cross", "turns": ["推荐点活动", "推荐一个跟刚才类似的"], "tasks": [["recommend"], ["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "类似推荐"}
+{"id": "X046", "group": "cross", "turns": ["推荐点活动", "推荐一个跟刚才类似的"], "tasks": [["recommend"], ["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "类似推荐"}
+{"id": "X047", "group": "cross", "turns": ["推荐点活动", "推荐一个跟刚才类似的"], "tasks": [["recommend"], ["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "类似推荐"}
+{"id": "X048", "group": "cross", "turns": ["推荐点活动", "推荐一个跟刚才类似的"], "tasks": [["recommend"], ["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "类似推荐"}
+{"id": "X049", "group": "cross", "turns": ["推荐点活动", "推荐一个跟刚才类似的"], "tasks": [["recommend"], ["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "类似推荐"}
+{"id": "X050", "group": "cross", "turns": ["推荐点活动", "推荐一个跟刚才类似的"], "tasks": [["recommend"], ["recommend"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "类似推荐"}
+{"id": "X051", "group": "cross", "turns": ["找一下张老师的邮件", "再帮我找一下教务处发的邮件"], "tasks": [["email"], ["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "同一会话换发件人"}
+{"id": "X052", "group": "cross", "turns": ["找一下张老师的邮件", "再帮我找一下HR发的邮件"], "tasks": [["email"], ["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "同一会话换发件人"}
+{"id": "X053", "group": "cross", "turns": ["找一下张老师的邮件", "再帮我找一下社团发的邮件"], "tasks": [["email"], ["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "同一会话换发件人"}
+{"id": "X054", "group": "cross", "turns": ["找一下张老师的邮件", "再帮我找一下财务处发的邮件"], "tasks": [["email"], ["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "同一会话换发件人"}
+{"id": "X055", "group": "cross", "turns": ["找一下张老师的邮件", "再帮我找一下体育部发的邮件"], "tasks": [["email"], ["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "同一会话换发件人"}
+{"id": "X056", "group": "cross", "turns": ["找一下张老师的邮件", "再帮我找一下图书馆发的邮件"], "tasks": [["email"], ["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "同一会话换发件人"}
+{"id": "X057", "group": "cross", "turns": ["找一下张老师的邮件", "再帮我找一下国际处发的邮件"], "tasks": [["email"], ["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "同一会话换发件人"}
+{"id": "X058", "group": "cross", "turns": ["找一下张老师的邮件", "再帮我找一下学院发的邮件"], "tasks": [["email"], ["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "同一会话换发件人"}
+{"id": "X059", "group": "cross", "turns": ["找一下张老师的邮件", "再帮我找一下张老师发的邮件"], "tasks": [["email"], ["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "同一会话换发件人"}
+{"id": "X060", "group": "cross", "turns": ["找一下张老师的邮件", "再帮我找一下老师发的邮件"], "tasks": [["email"], ["email"]], "targets": 1, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "同一会话换发件人"}
+{"id": "X061", "group": "cross", "turns": ["明天有什么日程", "那明天的考试呢"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询追问"}
+{"id": "X062", "group": "cross", "turns": ["明天有什么日程", "那明天的考试呢"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询追问"}
+{"id": "X063", "group": "cross", "turns": ["明天有什么日程", "那明天的考试呢"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询追问"}
+{"id": "X064", "group": "cross", "turns": ["明天有什么日程", "那明天的考试呢"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询追问"}
+{"id": "X065", "group": "cross", "turns": ["明天有什么日程", "那明天的考试呢"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询追问"}
+{"id": "X066", "group": "cross", "turns": ["明天有什么日程", "那明天的考试呢"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询追问"}
+{"id": "X067", "group": "cross", "turns": ["明天有什么日程", "那明天的考试呢"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询追问"}
+{"id": "X068", "group": "cross", "turns": ["明天有什么日程", "那明天的考试呢"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询追问"}
+{"id": "X069", "group": "cross", "turns": ["明天有什么日程", "那明天的考试呢"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询追问"}
+{"id": "X070", "group": "cross", "turns": ["明天有什么日程", "那明天的考试呢"], "tasks": [["calendar"], ["calendar"]], "targets": 0, "include": [], "clarify": false, "confirm": false, "manual": false, "note": "日程查询追问"}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>登录 · MailKit Admin</title>
+  <link rel="stylesheet" href="/admin/static/admin.css">
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <div class="login-brand">
+      <span class="brand-mark brand-mark-lg" aria-hidden="true">M</span>
+      <h1>MailKit Admin</h1>
+      <p>内部管理后台 · 邮件处理质量监控</p>
+    </div>
+
+    {% if error %}
+      <div class="alert" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/admin/login" class="login-form">
+      <label class="field">
+        <span>邮箱</span>
+        <input type="email" name="email" required autofocus autocomplete="username" placeholder="admin@example.com">
+      </label>
+      <label class="field">
+        <span>密码</span>
+        <input type="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+      </label>
+      <button class="button button-primary button-block" type="submit">登录</button>
+    </form>
+
+    <p class="login-note">仅限授权人员访问。后台展示完整邮件内容，请勿截屏或外传。</p>
+  </main>
+</body>
+</html>

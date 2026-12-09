@@ -1,0 +1,83 @@
+[
+  {
+    "name": "明天日程",
+    "turns": [
+      {
+        "text": "明天有什么日程",
+        "expect": {
+          "task": "calendar",
+          "action": "query",
+          "contains": [
+            "日程"
+          ]
+        }
+      }
+    ],
+    "category": "calendar"
+  },
+  {
+    "name": "20号日程",
+    "turns": [
+      {
+        "text": "20号日程",
+        "expect": {
+          "task": "calendar",
+          "action": "query"
+        }
+      }
+    ],
+    "category": "calendar"
+  },
+  {
+    "name": "明天提醒",
+    "turns": [
+      {
+        "text": "提醒我明天早上11点去上计算机网络",
+        "expect": {
+          "task": "calendar",
+          "action": "create"
+        }
+      }
+    ],
+    "category": "calendar"
+  },
+  {
+    "name": "删除指定日程",
+    "turns": [
+      {
+        "text": "删掉明天10点的日程",
+        "expect": {
+          "task": "calendar",
+          "action": "delete"
+        }
+      }
+    ],
+    "category": "calendar"
+  },
+  {
+    "name": "修改日程",
+    "turns": [
+      {
+        "text": "把组会改到明天下午4点",
+        "expect": {
+          "task": "calendar",
+          "action": "update"
+        }
+      }
+    ],
+    "category": "calendar"
+  },
+  {
+    "name": "粘贴活动说明",
+    "turns": [
+      {
+        "text": "时间：12月12日—13日。地点：深圳会展中心1、2号馆。现场有超2000家企业，欢迎报名。",
+        "expect": {
+          "task": "calendar",
+          "action": "create"
+        }
+      }
+    ],
+    "category": "calendar"
+  }
+]

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}数据库 · MailKit Admin{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Database</p>
+      <h1>数据库</h1>
+      <p class="page-sub">全部 {{ table_count }} 张表、共 {{ total_rows }} 行数据；只读浏览，不做修改。</p>
+    </div>
+  </header>
+
+  <form class="search-row" method="get" action="/admin/database" role="search">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input
+      type="search"
+      name="q"
+      value="{{ q }}"
+      placeholder="直接搜索任意字段内容：邮箱、用户 ID、主题、金额…"
+      aria-label="跨表搜索"
+    >
+    <button class="button button-primary button-sm" type="submit">搜索</button>
+    {% if q %}<a class="button button-ghost button-sm" href="/admin/database">重置</a>{% endif %}
+  </form>
+
+  {% if q %}
+    <p class="db-search-summary">
+      「{{ q }}」在 {{ hits|length }} 张表中命中 {{ hit_total }} 行；点击表名或主键查看详情。
+    </p>
+    {% if hits %}
+      {% include "_search_hits.html" %}
+    {% else %}
+      <div class="empty">
+        <span class="empty-glyph" aria-hidden="true">◌</span>
+        <p>没有匹配的数据，换个关键词试试</p>
+      </div>
+    {% endif %}
+    <h2 class="section-title">数据表</h2>
+  {% endif %}
+
+  <section class="db-grid">
+    {% for item in summaries %}
+      <a class="db-card" href="/admin/database/{{ item.name }}">
+        <div class="db-card-head">
+          <strong>{{ item.name }}</strong>
+          <span class="count-pill">{{ item.row_count }} 行</span>
+        </div>
+        <p class="db-card-comment">{{ item.comment or "暂无说明" }}</p>
+        <span class="db-card-foot">{{ item.column_count }} 列 · 查看数据 ›</span>
+      </a>
+    {% else %}
+      <div class="empty">
+        <span class="empty-glyph" aria-hidden="true">◌</span>
+        <p>还没有数据表</p>
+      </div>
+    {% endfor %}
+  </section>
+{% endblock %}

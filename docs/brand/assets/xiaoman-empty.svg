@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="600" height="500" role="img" aria-label="小满在空信箱前值守">
+  <circle cx="300" cy="250" r="230" fill="#EDF3EE"/>
+  <circle cx="300" cy="250" r="230" fill="none" stroke="#D8E4DA" stroke-width="2"/>
+  <ellipse cx="300" cy="462" rx="170" ry="14" fill="#0F4A3C" opacity="0.08"/>
+
+  <!-- 机器人身体（在托盘后） -->
+  <rect x="215" y="220" width="170" height="190" rx="48" fill="#17594A"/>
+  <rect x="245" y="258" width="110" height="96" rx="18" fill="#F7F2E7"/>
+  <rect x="264" y="276" width="72" height="12" rx="6" fill="#0F4A3C"/>
+  <rect x="272" y="268" width="56" height="10" rx="2" fill="#FBF8F0"/>
+  <path d="M272 269 L300 281 L328 269" fill="none" stroke="#D9CDB8" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="300" cy="326" r="12" fill="#B5432E"/>
+  <circle cx="300" cy="326" r="6" fill="none" stroke="#F7F2E7" stroke-width="2.5"/>
+
+  <!-- 颈部与屏幕头 -->
+  <rect x="282" y="205" width="36" height="24" rx="9" fill="#0F4A3C"/>
+  <rect x="192" y="80" width="216" height="145" rx="40" fill="#0F4A3C"/>
+  <rect x="202" y="90" width="196" height="125" rx="30" fill="#0E2B25"/>
+
+  <rect x="178" y="130" width="12" height="38" rx="6" fill="#0F4A3C"/>
+  <rect x="410" y="130" width="12" height="38" rx="6" fill="#0F4A3C"/>
+  <circle cx="184" cy="149" r="4" fill="#D9A441" opacity="0.7"/>
+  <circle cx="416" cy="149" r="4" fill="#D9A441" opacity="0.7"/>
+
+  <!-- 平静的眼睛 + 完成勾 -->
+  <rect x="258" y="138" width="32" height="12" rx="6" fill="#D9A441"/>
+  <rect x="310" y="138" width="32" height="12" rx="6" fill="#D9A441"/>
+  <rect x="218" y="194" width="16" height="3" rx="1.5" fill="#D9A441" opacity="0.55"/>
+  <circle cx="242" cy="195.5" r="1.5" fill="#D9A441" opacity="0.55"/>
+  <path d="M326 194 L338 206 L360 180" fill="none" stroke="#D9A441" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 天线 -->
+  <path d="M300 80 L300 48" stroke="#0F4A3C" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="300" cy="38" r="18" fill="none" stroke="#D9A441" stroke-width="2" opacity="0.25"/>
+  <circle cx="300" cy="38" r="11" fill="#D9A441"/>
+  <circle cx="297" cy="35" r="3" fill="#F7F2E7" opacity="0.8"/>
+
+  <!-- 空托盘 -->
+  <rect x="150" y="370" width="300" height="90" rx="20" fill="#0F4A3C"/>
+  <rect x="162" y="382" width="276" height="66" rx="12" fill="#F7F2E7"/>
+  <rect x="182" y="398" width="72" height="34" rx="8" fill="#E9E3D5"/>
+  <rect x="264" y="398" width="72" height="34" rx="8" fill="#E9E3D5"/>
+  <rect x="346" y="398" width="72" height="34" rx="8" fill="#E9E3D5"/>
+  <circle cx="300" cy="440" r="11" fill="#B5432E"/>
+  <rect x="294" y="437" width="12" height="7" rx="1.2" fill="#F7F2E7"/>
+  <path d="M294 437 L300 441 L306 437" fill="none" stroke="#B5432E" stroke-width="1.2" stroke-linejoin="round"/>
+
+  <!-- 值守火花 -->
+  <path d="M500 150 L505 165 L520 170 L505 175 L500 190 L495 175 L480 170 L495 165 Z" fill="#D9A441" opacity="0.85"/>
+</svg>

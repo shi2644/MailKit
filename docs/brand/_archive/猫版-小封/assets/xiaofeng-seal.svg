@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="小封火漆印章">
+  <circle cx="64" cy="64" r="60" fill="#B5432E"/>
+  <circle cx="64" cy="64" r="53" fill="none" stroke="#8E3323" stroke-width="4"/>
+  <rect x="38" y="48" width="52" height="36" rx="5" fill="#F7F2E7"/>
+  <path d="M38 50 L64 69 L90 50" fill="none" stroke="#B5432E" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="64" cy="76" r="7" fill="#B5432E"/>
+  <path d="M61 76 Q64 73 67 76" fill="none" stroke="#F7F2E7" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

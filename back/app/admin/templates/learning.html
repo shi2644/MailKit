@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+{% block title %}数据学习 · MailKit Admin{% endblock %}
+
+{% macro pct(value) -%}
+  {%- if value is none -%}—{%- else -%}{{ (value * 100)|round(0)|int }}%{%- endif -%}
+{%- endmacro %}
+
+{% block content %}
+  {% set messages = {
+    "enabled": "数据学习服务已开启，复核队列已同步。",
+    "disabled": "数据学习服务已关闭。",
+    "synced": "复核队列已同步。",
+    "gold_saved": "金标准已保存。",
+    "review_confirmed": "复核已确认，并写入金标准。",
+    "review_rejected": "复核已驳回。",
+    "evaluation_queued": "回归评测已排队，worker-ai 会自动执行。"
+  } %}
+  {% set errors = {
+    "disabled": "数据学习服务当前处于关闭状态，请先开启。",
+    "label_invalid": "金标准 JSON 不符合当前 schema，请检查后重新提交。",
+    "not_found": "邮件或记录不存在。",
+    "no_gold": "没有已确认的金标准，无法发起评测。"
+  } %}
+  {% set reasons = {"failed": "研判失败", "high_impact": "高影响", "low_confidence": "低置信度"} %}
+  {% set gold_status = {"draft": "草稿", "approved": "已确认", "archived": "已归档"} %}
+  {% set run_status = {"queued": "排队中", "running": "运行中", "succeeded": "成功", "failed": "失败"} %}
+
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Data Learning</p>
+      <h1>数据学习</h1>
+      <p class="page-sub">金标准评测、人工复核、few-shot 示例库与回归对比。</p>
+    </div>
+    <form method="post" action="/admin/learning/toggle">
+      <button class="button {{ 'button-ghost' if learning.enabled else 'button-primary' }}" type="submit">
+        {{ '关闭服务' if learning.enabled else '开启服务' }}
+      </button>
+    </form>
+  </header>
+
+  {% if message %}
+    <p class="form-note form-note--ok">{{ messages.get(message, message) }}</p>
+  {% endif %}
+  {% if error %}
+    <p class="form-note form-note--error">{{ errors.get(error, error) }}</p>
+  {% endif %}
+
+  <section class="learning-banner {{ 'is-on' if learning.enabled else 'is-off' }}">
+    <div>
+      <strong>{{ '服务运行中' if learning.enabled else '服务已关闭' }}</strong>
+      <span>
+        {% if learning.enabled %}
+          复核队列会自动收集高影响、低置信与研判失败邮件；回归评测与 few-shot 注入生效。
+        {% else %}
+          开启后才会自动同步复核队列、执行回归评测并注入 few-shot 示例。
+        {% endif %}
+      </span>
+    </div>
+    <span class="muted small">
+      {% if learning.updated_at %}最近更新 {{ learning.updated_at|dt }}{% endif %}
+      {% if learning.updated_by %} · {{ learning.updated_by }}{% endif %}
+    </span>
+  </section>
+
+  <section class="stat-grid">
+    <div class="stat-card">
+      <span class="stat-label">待复核</span>
+      <strong class="stat-value">{{ stats.pending_reviews }}</strong>
+      <span class="stat-foot">高影响 / 低置信 / 失败</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">金标准</span>
+      <strong class="stat-value">{{ stats.gold_approved }}</strong>
+      <span class="stat-foot">已确认 {{ stats.gold_approved }} / 全部 {{ stats.gold_total }}</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Few-shot</span>
+      <strong class="stat-value">{{ stats.few_shot_count }}</strong>
+      <span class="stat-foot">已启用的示例</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">最近评测</span>
+      <strong class="stat-value learning-run-status">{{ run_status.get(stats.latest_run.status, stats.latest_run.status) if stats.latest_run else '—' }}</strong>
+      <span class="stat-foot">
+        {% if stats.latest_run %}{{ stats.latest_run.created_at|dt }}{% else %}尚未发起评测{% endif %}
+      </span>
+    </div>
+  </section>
+
+  <div class="learning-grid">
+    <section class="panel" id="reviews">
+      <header class="panel-head">
+        <h2>人工复核队列</h2>
+        <div class="learning-actions">
+          <span class="count-pill">{{ stats.pending_reviews }}</span>
+          <form method="post" action="/admin/learning/sync">
+            <button class="button button-sm button-ghost" type="submit" {% if not learning.enabled %}disabled{% endif %}>立即同步</button>
+          </form>
+        </div>
+      </header>
+      <p class="muted small learning-hint">
+        系统自动收集影响力 ≥ 75 分、置信度 &lt; 0.6 或研判失败的邮件。确认后的结果会写入金标准，并可用于评测与 few-shot。
+      </p>
+
+      {% if reviews %}
+        <div class="learning-list">
+          {% for item in reviews %}
+            <article class="learning-item">
+              <div class="learning-item-head">
+                <div>
+                  <a class="learning-title" href="/admin/analyses/{{ item.email_id }}">{{ item.subject }}</a>
+                  <p class="muted small">{{ item.sender }} · {{ item.received_at|dt }}</p>
+                </div>
+                <span class="badge badge-warn">{{ reasons.get(item.reason, item.reason) }}</span>
+              </div>
+
+              <details class="learning-edit">
+                <summary>复核并加入金标准</summary>
+                {% if item.current_json and item.current_json.get('schema_version') != '0.5' %}
+                  <p class="form-note form-note--error">当前分析是旧版结构，提交前请按 0.5 schema 调整 JSON，或先重新研判这封邮件。</p>
+                {% endif %}
+                <form method="post" action="/admin/learning/reviews/{{ item.id }}/confirm" class="learning-form">
+                  <div class="learning-form-row">
+                    <label>类别<input name="category" value="{{ item.category }}" placeholder="如：讲座 / 考试 / 缴费" {% if not learning.enabled %}disabled{% endif %}></label>
+                    <label>匹配关键词<input name="keywords" value="{{ item.keywords }}" placeholder="逗号分隔，如：讲座,学术报告" {% if not learning.enabled %}disabled{% endif %}></label>
+                  </div>
+                  <label>金标准 JSON
+                    <textarea name="label_json" rows="12" spellcheck="false" {% if not learning.enabled %}disabled{% endif %}>{{ (item.current_json or {})|tojson(indent=2)|e }}</textarea>
+                  </label>
+                  <div class="learning-form-actions">
+                    <button class="button button-primary" type="submit" {% if not learning.enabled %}disabled{% endif %}>确认并加入金标准</button>
+                  </div>
+                </form>
+                <form method="post" action="/admin/learning/reviews/{{ item.id }}/reject" class="learning-reject">
+                  <button class="button button-sm button-ghost" type="submit" {% if not learning.enabled %}disabled{% endif %}>驳回该复核</button>
+                </form>
+              </details>
+            </article>
+          {% endfor %}
+        </div>
+        {% if stats.pending_reviews > reviews|length %}
+          <p class="muted small learning-hint">仅展示最近 {{ reviews|length }} 条，共 {{ stats.pending_reviews }} 条待复核。</p>
+        {% endif %}
+      {% else %}
+        <p class="muted small">当前没有待复核邮件。</p>
+      {% endif %}
+    </section>
+
+    <section class="panel" id="gold">
+      <header class="panel-head">
+        <h2>金标准与 few-shot 示例库</h2>
+        <span class="count-pill">{{ gold_examples|length }}</span>
+      </header>
+      <p class="muted small learning-hint">
+        金标准用于回归评测；已确认且启用 few-shot 的样本，会在邮件主题/正文命中关键词时注入给模型参考。
+      </p>
+
+      <details class="learning-create" {% if prefill %}open{% endif %}>
+        <summary>新增金标准{% if prefill %}（来自当前邮件）{% endif %}</summary>
+        <form method="post" action="/admin/learning/gold" class="learning-form">
+          <div class="learning-form-row">
+            <label>邮件 ID<input name="email_id" value="{{ gold_form.email_id }}" placeholder="从邮件分析详情进入可自动带出" required {% if not learning.enabled %}disabled{% endif %}></label>
+            <label>类别<input name="category" value="{{ gold_form.category }}" placeholder="如：讲座 / 考试 / 缴费" {% if not learning.enabled %}disabled{% endif %}></label>
+            <label>匹配关键词<input name="keywords" value="{{ gold_form.keywords }}" placeholder="逗号分隔" {% if not learning.enabled %}disabled{% endif %}></label>
+          </div>
+          {% if prefill %}<p class="muted small">当前邮件：{{ prefill.subject }}</p>{% endif %}
+          {% if prefill and prefill.current_json and prefill.current_json.get('schema_version') != '0.5' %}
+            <p class="form-note form-note--error">当前分析是旧版结构，保存前请先按 0.5 schema 调整 JSON。</p>
+          {% endif %}
+          <label>金标准 JSON
+            <textarea name="label_json" rows="14" spellcheck="false" {% if not learning.enabled %}disabled{% endif %}>{{ gold_form.label_json|e }}</textarea>
+          </label>
+          <div class="learning-form-row">
+            <label>状态
+              <select name="status" {% if not learning.enabled %}disabled{% endif %}>
+                {% for value, label in gold_status.items() %}
+                  <option value="{{ value }}" {% if value == gold_form.status %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            <label class="learning-check">
+              <input type="checkbox" name="is_few_shot" value="1" {% if not learning.enabled %}disabled{% endif %}>
+              作为 few-shot 示例
+            </label>
+          </div>
+          <div class="learning-form-actions">
+            <button class="button button-primary" type="submit" {% if not learning.enabled %}disabled{% endif %}>保存金标准</button>
+          </div>
+        </form>
+      </details>
+
+      {% if gold_examples %}
+        <div class="learning-list">
+          {% for gold in gold_examples %}
+            <article class="learning-item">
+              <div class="learning-item-head">
+                <div>
+                  <a class="learning-title" href="/admin/analyses/{{ gold.email_id }}">{{ gold.subject }}</a>
+                  <p class="muted small">
+                    {{ gold.category or '未分类' }} · {{ gold.updated_at|dt }}
+                  </p>
+                </div>
+                <div class="learning-badges">
+                  <span class="badge {{ 'badge-ok' if gold.status == 'approved' else ('badge-warn' if gold.status == 'draft' else 'badge') }}">{{ gold_status.get(gold.status, gold.status) }}</span>
+                  {% if gold.is_few_shot %}<span class="badge badge-ok">few-shot</span>{% endif %}
+                </div>
+              </div>
+              <details class="learning-edit">
+                <summary>编辑金标准</summary>
+                {% if gold.label_json.get('schema_version') != '0.5' %}
+                  <p class="form-note form-note--error">该金标准不是当前 0.5 schema，保存前请调整。</p>
+                {% endif %}
+                <form method="post" action="/admin/learning/gold" class="learning-form">
+                  <input type="hidden" name="email_id" value="{{ gold.email_id }}">
+                  <div class="learning-form-row">
+                    <label>类别<input name="category" value="{{ gold.category }}" {% if not learning.enabled %}disabled{% endif %}></label>
+                    <label>匹配关键词<input name="keywords" value="{{ gold.keywords }}" {% if not learning.enabled %}disabled{% endif %}></label>
+                  </div>
+                  <label>金标准 JSON
+                    <textarea name="label_json" rows="14" spellcheck="false" {% if not learning.enabled %}disabled{% endif %}>{{ gold.label_json|tojson(indent=2)|e }}</textarea>
+                  </label>
+                  <div class="learning-form-row">
+                    <label>状态
+                      <select name="status" {% if not learning.enabled %}disabled{% endif %}>
+                        {% for value, label in gold_status.items() %}
+                          <option value="{{ value }}" {% if value == gold.status %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                      </select>
+                    </label>
+                    <label class="learning-check">
+                      <input type="checkbox" name="is_few_shot" value="1" {% if gold.is_few_shot %}checked{% endif %} {% if not learning.enabled %}disabled{% endif %}>
+                      作为 few-shot 示例
+                    </label>
+                  </div>
+                  <div class="learning-form-actions">
+                    <button class="button button-primary" type="submit" {% if not learning.enabled %}disabled{% endif %}>保存修改</button>
+                  </div>
+                </form>
+              </details>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="muted small learning-hint">
+          还没有金标准。可以在上方新增，或从邮件分析详情点击「加入数据学习」。
+        </p>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="panel" id="evaluations">
+    <header class="panel-head">
+      <h2>回归评测</h2>
+      <form method="post" action="/admin/learning/evaluations">
+        <button class="button button-primary button-sm" type="submit" {% if not learning.enabled or stats.gold_approved == 0 %}disabled{% endif %}>
+          发起评测
+        </button>
+      </form>
+    </header>
+    <p class="muted small learning-hint">
+      评测由 worker-ai 使用当前 skill 重跑已确认金标准，逐字段对比并保留历史结果；新版本指标不降才建议全量重跑。
+    </p>
+
+    {% if runs %}
+      <div class="db-table-wrap">
+        <table class="db-table">
+          <thead>
+            <tr>
+              <th>时间</th>
+              <th>状态</th>
+              <th>提示词版本</th>
+              <th>样本</th>
+              <th>Schema 合法率</th>
+              <th>Intent 准确率</th>
+              <th>Times F1</th>
+              <th>Links F1</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for run in runs %}
+              {% set metrics = run.metrics or {} %}
+              <tr>
+                <td>{{ run.created_at|dt }}</td>
+                <td><span class="badge {{ 'badge-ok' if run.status == 'succeeded' else ('badge-warn' if run.status in ['queued','running'] else 'badge-danger') }}">{{ run_status.get(run.status, run.status) }}</span></td>
+                <td class="mono">{{ run.prompt_version or '—' }}</td>
+                <td>{{ run.completed }} / {{ run.total }}</td>
+                <td>{{ pct(metrics.get('schema_valid_rate')) }}</td>
+                <td>{{ pct(metrics.get('intent_accuracy')) }}</td>
+                <td>{{ pct(metrics.get('times_f1')) }}</td>
+                <td>{{ pct(metrics.get('links_f1')) }}</td>
+                <td><a class="text-link" href="/admin/learning/evaluations/{{ run.id }}">详情</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="muted small">还没有评测记录。</p>
+    {% endif %}
+  </section>
+{% endblock %}

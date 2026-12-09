@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="小满 MK-01 邮差学徒头像">
+  <defs>
+    <clipPath id="avatar-bg">
+      <circle cx="128" cy="128" r="124"/>
+    </clipPath>
+  </defs>
+
+  <circle cx="128" cy="128" r="124" fill="#F7F2E7"/>
+  <g clip-path="url(#avatar-bg)">
+    <circle cx="128" cy="304" r="164" fill="#E9E3D5"/>
+  </g>
+
+  <!-- 肩膀与制服 -->
+  <path d="M52 232 C52 205 76 192 128 192 C180 192 204 205 204 232 L204 248 L52 248 Z" fill="#17594A"/>
+  <path d="M92 196 L128 222 L164 196 L164 208 L128 234 L92 208 Z" fill="#F7F2E7"/>
+  <path d="M90 200 L166 246" stroke="#0F4A3C" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="105" cy="226" r="7" fill="#B5432E"/>
+  <rect x="102" y="223" width="6" height="5" rx="1" fill="#F7F2E7"/>
+
+  <!-- 颈部与头 -->
+  <rect x="112" y="176" width="32" height="22" rx="8" fill="#0F4A3C"/>
+  <rect x="48" y="40" width="160" height="142" rx="50" fill="#0F4A3C"/>
+  <rect x="55" y="47" width="146" height="128" rx="46" fill="#F7F2E7"/>
+
+  <!-- 耳侧模块 -->
+  <rect x="42" y="102" width="10" height="30" rx="5" fill="#17594A"/>
+  <rect x="204" y="102" width="10" height="30" rx="5" fill="#17594A"/>
+  <circle cx="47" cy="117" r="3" fill="#D9A441" opacity="0.75"/>
+  <circle cx="209" cy="117" r="3" fill="#D9A441" opacity="0.75"/>
+
+  <!-- 屏幕脸 -->
+  <rect x="65" y="74" width="126" height="84" rx="28" fill="#0E2B25"/>
+  <path d="M86 94 Q97 90 108 94" fill="none" stroke="#D9A441" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+  <path d="M148 94 Q159 90 170 94" fill="none" stroke="#D9A441" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+  <rect x="86" y="106" width="20" height="9" rx="4.5" fill="#D9A441"/>
+  <rect x="150" y="106" width="20" height="9" rx="4.5" fill="#D9A441"/>
+  <circle cx="90" cy="109" r="1.7" fill="#F7F2E7" opacity="0.8"/>
+  <circle cx="154" cy="109" r="1.7" fill="#F7F2E7" opacity="0.8"/>
+  <path d="M118 136 Q128 141 138 136" fill="none" stroke="#D9A441" stroke-width="2.8" stroke-linecap="round"/>
+
+  <!-- 邮差帽 -->
+  <path d="M62 56 C62 28 194 28 194 56 L194 68 L62 68 Z" fill="#17594A"/>
+  <rect x="55" y="62" width="146" height="16" rx="8" fill="#0F4A3C"/>
+  <rect x="62" y="65" width="120" height="4" rx="2" fill="#F7F2E7" opacity="0.18"/>
+  <circle cx="128" cy="48" r="11" fill="#B5432E"/>
+  <circle cx="128" cy="48" r="11" fill="none" stroke="#8E3323" stroke-width="1.2"/>
+  <rect x="122" y="45" width="12" height="7" rx="1.2" fill="#F7F2E7"/>
+  <path d="M122 45 L128 49 L134 45" fill="none" stroke="#B5432E" stroke-width="1.1" stroke-linejoin="round"/>
+
+  <!-- 帽侧小旗 -->
+  <path d="M190 50 L204 20" stroke="#0F4A3C" stroke-width="5" stroke-linecap="round"/>
+  <path d="M204 20 L226 28 L221 41 L199 33 Z" fill="#B5432E"/>
+  <circle cx="204" cy="20" r="3.5" fill="#D9A441"/>
+</svg>

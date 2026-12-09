@@ -1,0 +1,75 @@
+[
+  {
+    "name": "能力范围",
+    "turns": [
+      {
+        "text": "你能做什么",
+        "expect": {
+          "task": "chat",
+          "contains": [
+            "邮件",
+            "日程"
+          ]
+        }
+      }
+    ],
+    "category": "chat"
+  },
+  {
+    "name": "收尾确认",
+    "turns": [
+      {
+        "text": "收到",
+        "expect": {
+          "task": "chat",
+          "contains": [
+            "收到"
+          ]
+        }
+      }
+    ],
+    "category": "chat"
+  },
+  {
+    "name": "情绪承接",
+    "turns": [
+      {
+        "text": "我累了",
+        "expect": {
+          "task": "chat"
+        }
+      }
+    ],
+    "category": "chat"
+  },
+  {
+    "name": "音乐能力边界",
+    "turns": [
+      {
+        "text": "可以帮我找几首放松的音乐吗",
+        "expect": {
+          "task": "chat",
+          "contains": [
+            "不能直接上网搜歌"
+          ]
+        }
+      }
+    ],
+    "category": "chat"
+  },
+  {
+    "name": "产品想法承接",
+    "turns": [
+      {
+        "text": "我有个新想法，我想给你加一个日程重排",
+        "expect": {
+          "task": "chat",
+          "contains": [
+            "只读预览"
+          ]
+        }
+      }
+    ],
+    "category": "chat"
+  }
+]

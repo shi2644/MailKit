@@ -260,10 +260,10 @@ def test_save_email_is_idempotent() -> None:
 
 def test_student_ids_from_display_name() -> None:
     """显示名中的 8–10 位数字应被识别为学号。"""
-    assert student_ids_from_display_name("Haoyu Shi (SSE,202600000)") == (
+    assert student_ids_from_display_name("Test User (SSE,202600000)") == (
         "202600000",
     )
-    assert student_ids_from_display_name("Haoyu Shi") == ()
+    assert student_ids_from_display_name("Test User") == ()
 
 
 def test_find_bound_user_by_display_ids_matches_unique_mailbox() -> None:
@@ -272,7 +272,7 @@ def test_find_bound_user_by_display_ids_matches_unique_mailbox() -> None:
     async def run() -> None:
         engine, factory = await _prepare()
         async with factory() as session:
-            user = User(login_email="login@example.com", display_name="Haoyu Shi")
+            user = User(login_email="login@example.com", display_name="Test User")
             session.add(user)
             await session.flush()
             session.add(
@@ -288,7 +288,7 @@ def test_find_bound_user_by_display_ids_matches_unique_mailbox() -> None:
             bound = await find_bound_user_by_display_ids(
                 session,
                 "link.cuhk.edu.cn",
-                student_ids_from_display_name("Haoyu Shi (SSE,202600000)"),
+                student_ids_from_display_name("Test User (SSE,202600000)"),
             )
 
             assert bound is not None

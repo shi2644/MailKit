@@ -137,7 +137,7 @@ Content-Type: text/plain; charset=utf-8
 
 发件人: Alice <alice@example.com>
 发送时间: 2026年11月12日 09:12
-收件人: Yuhan Liu (HSS,226030139) <yuhanliu9@example.com>
+收件人: Test User (HSS,202600000) <test.user@example.com>
 主题: notice
 
 正文。
@@ -157,7 +157,7 @@ Content-Type: text/plain; charset=utf-8
 正文内容。
 """.encode()
 
-QQ_FORWARD_WITH_DISPLAY_ID = """From: "Haoyu Shi (SSE,202600000)" <alias@example.com>
+QQ_FORWARD_WITH_DISPLAY_ID = """From: "Test User (SSE,202600000)" <alias@example.com>
 To: test@example.com
 Subject: Fwd: 课程通知
 MIME-Version: 1.0
@@ -228,7 +228,7 @@ def test_parse_forwarded_mail_restores_english_block() -> None:
     assert parsed.original.body_text == "English original body."
 
 
-OUTLOOK_FORWARD = """From: Haoyu Shi <alias@example.com>
+OUTLOOK_FORWARD = """From: Test User <alias@example.com>
 To: cove@qq.com
 Subject: Long Feng Science Forum Seminar
 Message-ID: <outer-950@qq.com>
@@ -240,7 +240,7 @@ ________________________________
 
 发件人: Longfeng Forum <longfengforum@cuhk.edu.cn>
 已发送: 2026年11月23日星期一 17:05:05 (UTC+08:00) Beijing
-收件人: All Students <OALLStudents@link.cuhk.edu.cn>
+收件人: All Students <allstudents@example.edu>
 主题: Long Feng Science Forum Seminar Series | Seminar #350
 
 Dear All,
@@ -307,7 +307,7 @@ def test_parse_forwarded_mail_handles_comma_in_display_name() -> None:
     """显示名里的逗号不应影响收件人地址提取。"""
     parsed = parse_forwarded_mail("207", INLINE_FORWARD_DISPLAY_COMMA)
 
-    assert parsed.original.recipient_addresses == ("yuhanliu9@example.com",)
+    assert parsed.original.recipient_addresses == ("test.user@example.com",)
 
 
 def test_parse_forwarded_mail_drops_recipient_equal_to_sender() -> None:
@@ -322,5 +322,5 @@ def test_parse_forwarded_mail_keeps_outer_display_name() -> None:
     """外层发件人显示名（含学号）应保留，用于姓名地址匹配。"""
     parsed = parse_forwarded_mail("209", QQ_FORWARD_WITH_DISPLAY_ID)
 
-    assert parsed.forwarder_name == "Haoyu Shi (SSE,202600000)"
+    assert parsed.forwarder_name == "Test User (SSE,202600000)"
     assert parsed.forwarder_address == "alias@example.com"

@@ -18,7 +18,7 @@ SNIPPET_CN = (
     "\n________________________________\n\n"
     "发件人: Longfeng Forum <longfengforum@cuhk.edu.cn>\n"
     "已发送: 2026年11月23日星期一 17:05:05 (UTC+08:00) Beijing\n"
-    "收件人: All Students <OALLStudents@link.cuhk.edu.cn>\n"
+    "收件人: All Students <allstudents@example.edu>\n"
     "主题: 研讨会通知\n\nDear All,\n"
 )
 
@@ -81,7 +81,7 @@ def test_repair_emails_updates_sender_and_recipients() -> None:
                 mailbox_id="mailbox-1",
                 provider_message_id="<a@qq>",
                 subject="研讨会通知",
-                sender_name="Haoyu Shi",
+                sender_name="Test User",
                 sender_address="alias@example.com",
                 recipients=None,
                 received_at=RECEIVED_AT,

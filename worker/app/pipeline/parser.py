@@ -194,7 +194,7 @@ class ForwardedMail:
         forwarder_address: 外层发件人地址（QQ 抬头显示的发件人，即用户绑定的邮箱），
             用于匹配用户。
         original: 从正文中还原的原始邮件。
-        forwarder_name: 外层发件人的显示名，例如 `Haoyu Shi (SSE,202600000)`；
+        forwarder_name: 外层发件人的显示名，例如 `Test User (SSE,202600000)`；
             用于从姓名型地址匹配到学号型绑定邮箱。
         user_id: 用户标识；第一层处理时为 None，由后续归属步骤填充。
         raw_mime: 外层原始邮件字节，用于未绑定邮件留档；`repr=False`
@@ -368,7 +368,7 @@ def extract_addresses(values: list[str]) -> tuple[str, ...]:
     公共函数：历史数据修复（repair_senders）也使用同一套提取规则。
 
     不使用 `email.utils.getaddresses`：部分客户端会在显示名里放未加引号的
-    逗号（如 `Yuhan Liu (HSS,226030139)`），标准解析会直接返回空。
+    逗号（如 `Test User (HSS,202600000)`），标准解析会直接返回空。
     """
     addresses: list[str] = []
     for value in values:

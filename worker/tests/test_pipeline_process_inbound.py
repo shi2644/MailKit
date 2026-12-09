@@ -168,7 +168,7 @@ def test_process_inbound_marks_duplicate_delivery() -> None:
     asyncio.run(run())
 
 
-ALIAS_FORWARDED_RAW = """From: "Haoyu Shi (SSE,202600000)" <alias@example.com>
+ALIAS_FORWARDED_RAW = """From: "Test User (SSE,202600000)" <alias@example.com>
 To: cove@qq.com
 Subject: Fwd: alias mailbox
 Message-ID: <outer-901@qq.com>
@@ -185,7 +185,7 @@ Content-Type: text/plain; charset=utf-8
 请查收。
 """.encode()
 
-CANONICAL_ALIAS_RAW = """From: "Haoyu Shi" <alias@example.com>
+CANONICAL_ALIAS_RAW = """From: "Test User" <alias@example.com>
 To: cove@qq.com
 Subject: Fwd: alias mailbox again
 Message-ID: <outer-902@qq.com>
@@ -209,7 +209,7 @@ def test_process_inbound_matches_name_address_by_display_id() -> None:
     async def run() -> None:
         engine, factory = await _prepare()
         async with factory() as session:
-            user = User(login_email="login@example.com", display_name="Haoyu Shi")
+            user = User(login_email="login@example.com", display_name="Test User")
             session.add(user)
             await session.flush()
             mailbox = Mailbox(

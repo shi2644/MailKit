@@ -30,7 +30,7 @@ def _forwarded(forwarder: str, token: str | None) -> ForwardedMail:
     return ForwardedMail(
         uid="900",
         forwarder_address=forwarder,
-        forwarder_name="Haoyu Shi (SSE,202600000)",
+        forwarder_name="Test User (SSE,202600000)",
         original=RestoredMail(
             sender_name="MailKit",
             sender_address="noreply@example.com",
@@ -59,7 +59,7 @@ async def _prepare():
 
 async def _create_test(session, token: str = TOKEN, minutes: int = 15) -> User:
     """创建用户与待处理测试记录。"""
-    user = User(login_email="owner@example.com", display_name="石昊昱")
+    user = User(login_email="owner@example.com", display_name="Test User")
     session.add(user)
     await session.flush()
     session.add(

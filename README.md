@@ -93,3 +93,7 @@ cd worker && ruff check . && python -m pytest -q
 3. 在服务器应用迁移 0004（`email_blacklist`、`unbound_emails`）；后续迁移再补 `ingestion_accounts`、`email_recipients`；
 4. 接入 AI 研判与通知；
 5. 域名就绪后切换 HTTPS 与官方推送。
+
+## License
+
+MIT

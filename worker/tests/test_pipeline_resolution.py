@@ -133,7 +133,7 @@ def test_resolve_inbound_does_not_learn_alias() -> None:
                 _forwarded(
                     "150",
                     "alias@example.com",
-                    forwarder_name="Haoyu Shi (SSE,202600000)",
+                    forwarder_name="Test User (SSE,202600000)",
                 ),
                 session=session,
                 guard=FakeGuard(),

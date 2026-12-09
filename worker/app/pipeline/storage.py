@@ -122,7 +122,7 @@ def _bound_user(row) -> BoundUser:
 def student_ids_from_display_name(display_name: str | None) -> tuple[str, ...]:
     """从显示名中提取 8–10 位数字（CUHK 显示名里的学号）。
 
-    例如 `Haoyu Shi (SSE,202600000)` → `("202600000",)`。
+    例如 `Test User (SSE,202600000)` → `("202600000",)`。
     """
     if not display_name:
         return ()

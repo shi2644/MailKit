@@ -261,7 +261,7 @@ def test_parse_forwarded_mail_restores_outlook_style_block() -> None:
         == "Long Feng Science Forum Seminar Series | Seminar #350"
     )
     assert parsed.original.recipient_addresses == (
-        "oallstudents@link.cuhk.edu.cn",
+        "allstudents@example.edu",
     )
     assert "You are cordially invited" in parsed.original.body_text
     assert "发件人" not in parsed.original.body_text

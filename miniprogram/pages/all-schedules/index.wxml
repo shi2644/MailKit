@@ -1,0 +1,88 @@
+<view class="page all-schedules-page" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="schedules-nav">
+    <view class="schedules-nav__back" hover-class="schedules-nav__back--pressed" bindtap="onBack">
+      <view class="schedules-nav__chevron"></view>
+    </view>
+    <view class="schedules-nav__title">全部日程</view>
+  </view>
+
+  <view class="search-hero">
+    <view class="search-hero__icon"></view>
+    <input
+      class="search-hero__input"
+      value="{{keyword}}"
+      placeholder="搜索日程标题"
+      placeholder-class="placeholder"
+      confirm-type="search"
+      bindinput="onKeywordInput"
+    />
+  </view>
+
+  <view class="filter-block">
+    <view class="filter-row">
+      <text class="filter-row__label">状态</text>
+      <view class="filter-chips">
+        <view
+          class="filter-chip {{statusFilter === item.key ? 'filter-chip--active' : ''}}"
+          wx:for="{{statusOptions}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          hover-class="filter-chip--pressed"
+          bindtap="onStatusTap"
+        >{{item.label}}</view>
+      </view>
+    </view>
+    <view class="filter-row">
+      <text class="filter-row__label">排序</text>
+      <view class="filter-chips">
+        <view
+          class="filter-chip {{sort === 'soon' ? 'filter-chip--active' : ''}}"
+          data-key="soon"
+          hover-class="filter-chip--pressed"
+          bindtap="onSortTap"
+        >最近优先</view>
+        <view
+          class="filter-chip {{sort === 'late' ? 'filter-chip--active' : ''}}"
+          data-key="late"
+          hover-class="filter-chip--pressed"
+          bindtap="onSortTap"
+        >最晚优先</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="result-head">
+    <text class="result-head__count">找到 {{resultCount}} 条</text>
+    <text class="result-head__total">共 {{total}} 条</text>
+  </view>
+
+  <view class="card schedules-card" wx:if="{{!loading && !error && schedules.length > 0}}">
+    <view class="schedule-item" wx:for="{{schedules}}" wx:key="id">
+      <view
+        class="check-circle {{item.done ? 'check-circle--done' : ''}}"
+        data-id="{{item.id}}"
+        catchtap="onToggleDone"
+      ></view>
+      <view class="schedule-item__body">
+        <view class="schedule-item__title {{item.done ? 'schedule-item__title--done' : ''}}">{{item.title}}</view>
+        <view class="schedule-item__meta">
+          <text class="kind-tag kind-tag--{{item.kind}}" wx:if="{{item.kind && item.kind !== 'notice'}}">{{kindLabels[item.kind]}}</text>{{item.date}} · {{item.timeLabel}} · {{item.source}}
+        </view>
+      </view>
+      <text class="schedule-item__tag" wx:if="{{item.done}}">已完成</text>
+      <text class="schedule-item__tag schedule-item__tag--expired" wx:elif="{{item.expired}}">已过期</text>
+    </view>
+  </view>
+
+  <view class="state" wx:if="{{loading}}">
+    <view class="state__title">正在加载日程</view>
+  </view>
+  <view class="state" wx:elif="{{error}}">
+    <view class="state__title">加载失败</view>
+    <view class="state__text">{{error}}</view>
+  </view>
+  <view class="state" wx:elif="{{schedules.length === 0}}">
+    <view class="state__title">没有匹配的日程</view>
+    <view class="state__text">换个关键词或状态试试。</view>
+  </view>
+</view>

@@ -1,0 +1,44 @@
+<view class="page page--tab bind-page">
+  <view class="screen-head">
+    <view class="screen-title">绑定服务号</view>
+  </view>
+
+  <view class="bind-card">
+    <view class="bind-title">把服务号和小程序连起来</view>
+    <view class="bind-desc">
+      未绑定也可以直接在服务号使用助手。想绑定当前账号时，
+      在服务号发送「绑定」获取 6 位码，再在下面输入。
+      当前账号已有聊天记录或画像时不能绑定；新账号绑定后会把访客聊天迁入。
+    </view>
+
+    <view class="field" style="margin-top: 40rpx">
+      <text class="field__label">6 位绑定码</text>
+      <view class="field__box">
+        <input
+          class="field__input bind-input"
+          type="number"
+          maxlength="6"
+          value="{{code}}"
+          placeholder="例如 123456"
+          placeholder-class="placeholder"
+          bindinput="onCodeInput"
+          confirm-type="done"
+          bindconfirm="onSubmit"
+        />
+      </view>
+      <view class="bind-hint">绑定码 10 分钟内有效，只能使用一次。</view>
+    </view>
+
+    <view class="bind-error" wx:if="{{error}}">{{error}}</view>
+
+    <button
+      class="btn btn--primary bind-submit"
+      hover-class="btn--pressed"
+      disabled="{{submitting}}"
+      loading="{{submitting}}"
+      bindtap="onSubmit"
+    >
+      绑定
+    </button>
+  </view>
+</view>

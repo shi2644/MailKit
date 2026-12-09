@@ -1,0 +1,38 @@
+<view class="welcome" style="padding-top: {{statusBarHeight}}px">
+  <view class="welcome__hero">
+    <view class="logo pop">
+      <view class="logo__envelope"></view>
+    </view>
+    <view class="welcome__brand rise" style="animation-delay: 80ms">MailKit <text class="welcome__brand-ai">AI</text></view>
+    <view class="welcome__headline rise" style="animation-delay: 160ms">
+      让重要的事，先到你面前。
+    </view>
+    <view class="welcome__desc rise" style="animation-delay: 240ms">
+      MailKit 会读完每一封邮件，判断哪些值得此刻提醒你，其余的安静收好。
+    </view>
+  </view>
+
+  <view class="feature-card rise" style="animation-delay: 320ms">
+    <view class="feature">
+      <view class="feature__check"></view>
+      <text>读完邮件，只挑出真正需要你的</text>
+    </view>
+    <view class="feature">
+      <view class="feature__check"></view>
+      <text>重要的事自动写进日程与提醒</text>
+    </view>
+    <view class="feature">
+      <view class="feature__check"></view>
+      <text>按你的学业、兴趣与账单优先级排序</text>
+    </view>
+  </view>
+
+  <view class="welcome__footer rise" style="animation-delay: 400ms">
+    <button class="btn btn--primary" hover-class="btn--pressed" bindtap="onStart">
+      开始使用
+    </button>
+    <view class="btn-link welcome__login" hover-class="btn-link--pressed" bindtap="onLogin">
+      已有账号，直接登录
+    </view>
+  </view>
+</view>

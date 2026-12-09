@@ -1,0 +1,98 @@
+<view
+  class="chat-page"
+  style="padding-top: {{statusBarHeight + 44}}px"
+>
+  <view class="chat-nav">
+    <view class="chat-nav__back" hover-class="chat-nav__back--pressed" bindtap="onBackToInbox">
+      <view class="chat-nav__chevron"></view>
+    </view>
+    <view class="chat-nav__title {{typing ? 'chat-nav__title--typing' : ''}}">
+      <text>{{typing ? '对方正在输入' : '邮件助手'}}</text>
+      <view class="typing-dots" wx:if="{{typing}}">
+        <view class="typing-dot typing-dot--1"></view>
+        <view class="typing-dot typing-dot--2"></view>
+        <view class="typing-dot typing-dot--3"></view>
+      </view>
+    </view>
+    <view class="chat-nav__spark">✦</view>
+  </view>
+
+  <scroll-view
+    class="chat-body"
+    scroll-y
+    scroll-into-view="{{scrollIntoView}}"
+    scroll-with-animation
+  >
+    <view class="quick-row" wx:if="{{messages.length <= 1}}">
+      <view
+        class="quick-chip"
+        wx:for="{{quickPrompts}}"
+        wx:key="*this"
+        data-text="{{item}}"
+        hover-class="quick-chip--pressed"
+        bindtap="onQuickPrompt"
+      >{{item}}</view>
+    </view>
+
+    <view
+      class="chat-msg chat-msg--{{item.role}} rise"
+      wx:for="{{messages}}"
+      wx:key="index"
+      id="msg-{{index}}"
+    >
+      <view class="chat-avatar" wx:if="{{item.role === 'assistant'}}">✦</view>
+      <view class="chat-msg__content">
+        <view class="chat-bubble">{{item.text}}</view>
+        <view class="chat-confirm" wx:if="{{item.targets && item.targets.length}}">
+          <view class="chat-confirm__head">将影响以下 {{item.targets.length}} 项：</view>
+          <view class="chat-confirm__item" wx:for="{{item.targets}}" wx:for-item="target" wx:key="id">
+            {{target.title}}
+          </view>
+          <view class="chat-confirm__actions">
+            <view class="chat-btn chat-btn--ghost" hover-class="chat-btn--ghost--pressed" bindtap="onCancel">取消</view>
+            <view class="chat-btn chat-btn--primary" hover-class="chat-btn--primary--pressed" data-text="{{item.pendingText}}" bindtap="onConfirm">确认执行</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="chat-msg chat-msg--assistant" wx:if="{{typing}}" id="msg-typing">
+      <view class="chat-avatar">✦</view>
+      <view class="chat-msg__content">
+        <view class="chat-bubble chat-bubble--typing">
+          <view class="typing-wave">
+            <view class="typing-wave__dot"></view>
+            <view class="typing-wave__dot typing-wave__dot--2"></view>
+            <view class="typing-wave__dot typing-wave__dot--3"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view id="chat-bottom" style="height: 2rpx"></view>
+  </scroll-view>
+
+  <view class="chat-inputbar">
+    <view
+      class="chat-voice {{recording ? 'chat-voice--recording' : ''}} {{transcribing ? 'chat-voice--busy' : ''}}"
+      bindtap="onVoiceTap"
+    >{{transcribing ? '转' : recording ? '停' : '声'}}</view>
+    <view class="chat-input__box {{inputFocus ? 'chat-input__box--focus' : ''}}">
+      <input
+        class="chat-input"
+        value="{{input}}"
+        placeholder="试试：找一下奖学金邮件、提醒我明天开会"
+        placeholder-class="placeholder"
+        confirm-type="send"
+        bindinput="onInput"
+        bindfocus="onInputFocus"
+        bindblur="onInputBlur"
+        bindconfirm="onSend"
+      />
+    </view>
+    <view
+      class="chat-send {{sending || !input ? 'chat-send--disabled' : ''}}"
+      hover-class="{{sending || !input ? '' : 'chat-send--pressed'}}"
+      bindtap="onSend"
+    >↑</view>
+  </view>
+</view>

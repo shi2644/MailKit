@@ -1,0 +1,452 @@
+@import "styles/variables.wxss";
+
+page {
+  /* 环境光直接铺在 page 上，状态栏与内容共享同一渐变 */
+  min-height: 100%;
+  background:
+    radial-gradient(120% 60% at -10% -10%, rgba(126, 200, 168, 0.22), transparent 60%),
+    radial-gradient(90% 50% at 110% 0%, rgba(150, 180, 220, 0.16), transparent 55%),
+    var(--cove-bg);
+  color: var(--cove-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+    "Helvetica Neue", sans-serif;
+  font-size: 30rpx;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+.page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  /* 底部留出 Home Indicator 安全区，避免内容贴边露白 */
+  padding: 32rpx var(--cove-page-padding)
+    calc(80rpx + env(safe-area-inset-bottom));
+  background: transparent;
+  overflow-x: hidden;
+}
+
+/* 自定义导航行：圆形返回 + 右侧说明 */
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10rpx;
+}
+
+.nav-row__label {
+  color: var(--cove-text-secondary);
+  font-size: 25rpx;
+}
+
+/* Tab 页需要给悬浮 Tab 栏留出空间 */
+.page--tab {
+  padding-top: 0;
+  padding-bottom: calc(220rpx + env(safe-area-inset-bottom));
+}
+
+/* ===== 顶部标题区 ===== */
+.screen-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 12rpx 0 28rpx;
+}
+
+.screen-title {
+  font-size: 64rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  line-height: 1.15;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+@media (max-width: 350px) {
+  .screen-title {
+    font-size: 56rpx;
+  }
+
+  .hero-card {
+    padding: 30rpx 32rpx;
+  }
+
+  .hero-card__title {
+    font-size: 38rpx;
+  }
+
+  .btn {
+    font-size: 30rpx;
+    padding: 24rpx 0;
+  }
+}
+
+.head-sub {
+  color: var(--cove-text-secondary);
+  font-size: 26rpx;
+  margin-top: 10rpx;
+}
+
+.round-icon-btn {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: var(--cove-shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.round-icon-btn--pressed {
+  transform: scale(0.92);
+  background: #ffffff;
+}
+
+/* 圆形返回按钮（自定义导航页使用） */
+.nav-back {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: var(--cove-shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease;
+}
+
+.nav-back--pressed {
+  transform: scale(0.92);
+}
+
+.nav-back__chevron {
+  width: 20rpx;
+  height: 20rpx;
+  border-left: 4rpx solid var(--cove-text);
+  border-bottom: 4rpx solid var(--cove-text);
+  transform: rotate(45deg) translate(2rpx, -2rpx);
+}
+
+/* ===== 卡片 ===== */
+.card {
+  background: var(--cove-card);
+  border-radius: var(--cove-radius-card);
+  box-shadow: var(--cove-shadow-card);
+}
+
+/* 深绿渐变摘要卡 */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--cove-radius-card);
+  padding: 36rpx 40rpx;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2a7a63 0%, #17594a 55%, #0f4a3c 100%);
+  box-shadow: 0 24rpx 48rpx -20rpx rgba(15, 74, 60, 0.55);
+  animation: scaleIn 0.5s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+.hero-card::after {
+  /* 右下角柔光，贴近展示稿的渐变质感 */
+  content: "";
+  position: absolute;
+  right: -40rpx;
+  bottom: -80rpx;
+  width: 280rpx;
+  height: 280rpx;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 70%);
+  pointer-events: none;
+}
+
+.hero-card__eyebrow {
+  font-size: 24rpx;
+  opacity: 0.78;
+  letter-spacing: 1rpx;
+}
+
+.hero-card__content {
+  position: relative;
+  z-index: 1;
+  /* 给右侧的 + 按钮留出位置，长文案不压到按钮 */
+  padding-right: 130rpx;
+}
+
+.hero-card__summary {
+  font-size: 24rpx;
+  line-height: 1.5;
+  opacity: 0.82;
+  letter-spacing: 0.5rpx;
+}
+
+.hero-card__title {
+  font-size: 44rpx;
+  font-weight: 700;
+  margin-top: 10rpx;
+  line-height: 1.3;
+}
+
+.hero-card__sub {
+  font-size: 24rpx;
+  opacity: 0.78;
+  margin-top: 12rpx;
+}
+
+/* ===== 按钮 ===== */
+button::after {
+  border: none;
+}
+
+.btn {
+  border-radius: var(--cove-radius-btn);
+  font-size: 32rpx;
+  font-weight: 600;
+  padding: 26rpx 0;
+  text-align: center;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.btn--primary {
+  color: #ffffff;
+  background: linear-gradient(135deg, #1d6b56 0%, #14523f 100%);
+  box-shadow: 0 18rpx 36rpx -16rpx rgba(15, 74, 60, 0.55);
+}
+
+.btn--secondary {
+  color: var(--cove-text);
+  background: #ffffff;
+  box-shadow: var(--cove-shadow-soft);
+}
+
+.btn--ghost {
+  color: var(--cove-primary);
+  background: rgba(23, 89, 74, 0.08);
+}
+
+.btn--text {
+  background: transparent;
+  color: var(--cove-text-secondary);
+  font-size: 26rpx;
+  font-weight: 400;
+  padding: 16rpx 0;
+}
+
+.btn--pressed {
+  transform: scale(0.97);
+  opacity: 0.92;
+}
+
+.btn[disabled] {
+  opacity: 0.45;
+}
+
+.btn-link {
+  color: var(--cove-primary);
+  font-size: 28rpx;
+  font-weight: 600;
+  transition: opacity 0.18s ease;
+}
+
+.btn-link--pressed {
+  opacity: 0.6;
+}
+
+/* ===== 表单 ===== */
+.field {
+  margin-bottom: 32rpx;
+}
+
+.field__label {
+  display: block;
+  font-size: 26rpx;
+  color: var(--cove-text-secondary);
+  margin-bottom: 14rpx;
+}
+
+.field__box {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: var(--cove-radius-input);
+  padding: 28rpx 32rpx;
+  box-shadow: var(--cove-shadow-soft);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.field__box--focus {
+  box-shadow: 0 0 0 3rpx rgba(23, 89, 74, 0.35), var(--cove-shadow-soft);
+}
+
+.field__input {
+  flex: 1;
+  font-size: 30rpx;
+  color: var(--cove-text);
+}
+
+.placeholder {
+  color: #b6bac0;
+}
+
+/* 深色分段胶囊（待处理/全部/已归档） */
+.segment {
+  display: inline-flex;
+  align-items: center;
+  padding: 16rpx 30rpx;
+  border-radius: 999rpx;
+  background: #ffffff;
+  color: var(--cove-text);
+  font-size: 27rpx;
+  box-shadow: var(--cove-shadow-soft);
+  transition: background 0.24s ease, color 0.24s ease, transform 0.18s ease;
+}
+
+.segment--active {
+  background: var(--cove-ink);
+  color: #ffffff;
+}
+
+.segment--pressed {
+  transform: scale(0.95);
+}
+
+/* ===== 重要性圆点 ===== */
+.dot {
+  display: inline-block;
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot--urgent { background: var(--cove-red); }
+.dot--soon { background: var(--cove-orange); }
+.dot--week { background: var(--cove-green); }
+.dot--muted { background: #c7ccd3; }
+
+/* ===== 页面状态 ===== */
+.state {
+  padding: 120rpx 40rpx;
+  text-align: center;
+}
+
+.state__emoji {
+  font-size: 56rpx;
+  margin-bottom: 20rpx;
+}
+
+.state__title {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.state__text {
+  color: var(--cove-text-secondary);
+  font-size: 27rpx;
+}
+
+/* 骨架屏 */
+.skeleton {
+  background: linear-gradient(90deg, #eceef0 25%, #f6f7f8 37%, #eceef0 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.3s ease infinite;
+  border-radius: 16rpx;
+}
+
+/* ===== 底部弹层（页面内模拟） ===== */
+.sheet-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 18, 20, 0.35);
+  z-index: 40;
+  animation: fadeIn 0.22s ease both;
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 41;
+  background: #ffffff;
+  border-radius: 40rpx 40rpx 0 0;
+  padding: 28rpx 40rpx calc(40rpx + env(safe-area-inset-bottom));
+  animation: slideUp 0.32s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+.sheet__grabber {
+  width: 72rpx;
+  height: 8rpx;
+  border-radius: 4rpx;
+  background: #e2e4e8;
+  margin: 0 auto 24rpx;
+}
+
+.sheet__title {
+  text-align: center;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.sheet__sub {
+  text-align: center;
+  color: var(--cove-text-secondary);
+  font-size: 26rpx;
+  margin-top: 8rpx;
+}
+
+/* ===== 动效 ===== */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(26rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  70% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* 列表项逐条浮现：配合内联 animation-delay 使用 */
+.rise {
+  animation: fadeUp 0.45s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+.pop {
+  animation: pop 0.35s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}

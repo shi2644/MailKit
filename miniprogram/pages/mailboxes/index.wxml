@@ -1,0 +1,102 @@
+<view class="page mailbox-page" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="nav-row">
+    <view class="nav-back" hover-class="nav-back--pressed" bindtap="onBack">
+      <view class="nav-back__chevron"></view>
+    </view>
+    <view class="nav-row__label">账号设置 · 邮箱管理</view>
+  </view>
+
+  <view class="screen-title mailbox-page__title">管理邮箱</view>
+  <view class="head-sub mailbox-page__desc">一个账号可绑定多个邮箱，分别整理、并行管理。</view>
+
+  <view class="state" wx:if="{{loading}}">
+    <view class="skeleton" style="height: 120rpx; margin-bottom: 20rpx;"></view>
+    <view class="skeleton" style="height: 120rpx;"></view>
+  </view>
+
+  <view class="state" wx:elif="{{error}}">
+    <view class="state__text">{{error}}</view>
+    <button class="btn btn--ghost state__retry" hover-class="btn--pressed" bindtap="load">重试</button>
+  </view>
+
+  <block wx:else>
+    <view class="head-sub mailbox-page__group" wx:if="{{hasItems}}">已绑定（{{items.length}}）</view>
+
+    <view class="card bound-card rise" wx:if="{{hasItems}}">
+      <view
+        class="bound-row"
+        wx:for="{{items}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+      >
+        <view class="bound-row__avatar">{{item.letter}}</view>
+        <view class="bound-row__body">
+          <view class="bound-row__address">{{item.address}}</view>
+          <view class="bound-row__meta">{{item.meta}}</view>
+        </view>
+        <view
+          class="bound-row__unbind"
+          hover-class="bound-row__unbind--pressed"
+          catchtap="onUnbindTap"
+          data-id="{{item.id}}"
+        >取消绑定</view>
+      </view>
+
+      <view class="bound-row add-row" hover-class="bound-row--pressed" bindtap="onAddMailbox">
+        <view class="add-row__icon">+</view>
+        <view class="bound-row__body">
+          <view class="add-row__title">添加邮箱</view>
+          <view class="bound-row__meta">支持绑定多个，独立管理</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="state" wx:else>
+      <view class="state__emoji">📮</view>
+      <view class="state__title">还没有绑定邮箱</view>
+      <view class="state__text">绑定常用邮箱后，转发到 MailKit 的邮件会按邮箱自动归属。</view>
+      <button class="btn btn--ghost state__retry" hover-class="btn--pressed" bindtap="onAddMailbox">
+        添加邮箱
+      </button>
+    </view>
+  </block>
+
+  <view class="mailbox-page__footer">
+    <button
+      class="btn btn--primary {{hasItems ? '' : 'btn--disabled'}}"
+      hover-class="btn--pressed"
+      bindtap="onStartUsing"
+    >
+      开始使用
+    </button>
+  </view>
+
+  <!-- 服务商选择弹层（S16） -->
+  <view class="sheet-mask" wx:if="{{sheetVisible}}" bindtap="onCloseSheet"></view>
+  <view class="sheet" wx:if="{{sheetVisible}}">
+    <view class="sheet__grabber"></view>
+    <view class="sheet__title">添加邮箱</view>
+    <view class="sheet__sub">选择邮箱服务商，授权后进入绑定流程。</view>
+
+    <view class="provider-card">
+      <view
+        class="provider-row"
+        wx:for="{{providers}}"
+        wx:key="value"
+        data-value="{{item.value}}"
+        hover-class="provider-row--pressed"
+        bindtap="onProviderTap"
+      >
+        <view class="provider-row__icon provider-row__icon--{{item.tone}}">{{item.letter}}</view>
+        <view class="provider-row__body">
+          <view class="provider-row__name">{{item.name}}</view>
+          <view class="provider-row__desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+
+    <button class="btn btn--secondary provider-cancel" hover-class="btn--pressed" bindtap="onCloseSheet">
+      取消
+    </button>
+  </view>
+</view>

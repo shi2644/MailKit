@@ -1,0 +1,66 @@
+.qr-page {
+  min-height: 100vh;
+  padding-bottom: calc(60rpx + env(safe-area-inset-bottom));
+}
+
+.qr-nav {
+  padding-bottom: 18rpx;
+}
+
+.qr-title {
+  margin: 6rpx 8rpx 10rpx;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--cove-text);
+}
+
+.qr-subtitle {
+  margin: 0 8rpx 24rpx;
+  color: var(--cove-text-secondary);
+  font-size: 25rpx;
+  line-height: 1.6;
+}
+
+.qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24rpx;
+  padding: 40rpx 32rpx;
+}
+
+.qr-image {
+  width: 440rpx;
+  height: 440rpx;
+  border-radius: 16rpx;
+  background: #ffffff;
+}
+
+.qr-url {
+  max-width: 100%;
+  font-size: 22rpx;
+  color: var(--cove-text-secondary);
+  word-break: break-all;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.qr-actions {
+  margin-top: 30rpx;
+  padding: 0 60rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  box-sizing: border-box;
+}
+
+.qr-btn {
+  width: 100%;
+}
+
+.qr-tip {
+  margin: 20rpx 60rpx 0;
+  color: var(--cove-muted);
+  font-size: 22rpx;
+  text-align: center;
+}

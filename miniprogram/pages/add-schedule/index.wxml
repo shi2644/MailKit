@@ -1,0 +1,100 @@
+<view class="page" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="nav-row">
+    <view class="nav-back" hover-class="nav-back--pressed" bindtap="onBack">
+      <view class="nav-back__chevron"></view>
+    </view>
+  </view>
+
+  <view class="screen-head">
+    <view class="screen-title">添加日程</view>
+  </view>
+
+  <view class="card input-card rise">
+    <textarea
+      class="input-card__textarea"
+      value="{{input}}"
+      placeholder="下周三下午 3 点和导师开会，之后去健身一小时。"
+      placeholder-class="placeholder"
+      maxlength="500"
+      bindinput="onInput"
+    ></textarea>
+    <view class="input-card__footer">
+      <view class="input-card__hint">AI 会把描述拆成一条或多条日程</view>
+      <button
+        class="btn btn--primary input-card__btn"
+        hover-class="btn--pressed"
+        loading="{{generating}}"
+        bindtap="onGenerate"
+      >
+        生成日程
+      </button>
+    </view>
+  </view>
+
+  <view class="example-link" wx:if="{{!generated}}" hover-class="btn-link--pressed" bindtap="onExampleTap">
+    不知道怎么开头？点一句试试
+  </view>
+
+  <view class="state" wx:if="{{generated && drafts.length === 0}}">
+    <view class="state__title">没有可生成的日程</view>
+    <view class="state__text">{{parseReason || '请补充明确的日期和时间后重试'}}</view>
+  </view>
+
+  <block wx:if="{{generated && drafts.length > 0}}">
+    <view class="gen-label rise">AI 生成 · {{drafts.length}} 条日程 · 点日期和时间可修改</view>
+    <view class="card drafts-card rise" style="animation-delay: 60ms">
+      <view
+        class="draft-row-schedule"
+        wx:for="{{drafts}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        hover-class="email-row--pressed"
+        bindtap="onDraftToggle"
+      >
+        <view class="check-circle {{item.selected ? 'check-circle--done' : ''}}"></view>
+        <view class="draft-row-schedule__body">
+          <view class="draft-row-schedule__title">{{item.title}}</view>
+          <view class="draft-row-schedule__pickers">
+            <picker
+              mode="date"
+              value="{{item.date}}"
+              start="2020-01-01"
+              end="2100-12-31"
+              data-id="{{item.id}}"
+              catchtap="onPickerTap"
+              bindchange="onDraftDateChange"
+            >
+              <view class="picker-chip">{{item.dateLabel}}</view>
+            </picker>
+            <view class="picker-chip picker-chip--allday" wx:if="{{item.allDay}}">全天</view>
+            <block wx:else>
+              <picker
+                mode="time"
+                value="{{item.startTime}}"
+                data-id="{{item.id}}"
+                catchtap="onPickerTap"
+                bindchange="onDraftTimeChange"
+              >
+                <view class="picker-chip">{{item.startTime}}</view>
+              </picker>
+              <text class="draft-row-schedule__duration">至 {{item.endTime || "未设置"}}</text>
+            </block>
+          </view>
+        </view>
+        <view class="dot dot--{{item.urgency}}"></view>
+      </view>
+    </view>
+
+    <view class="parse-reason" wx:if="{{parseReason}}">{{parseReason}}</view>
+
+    <button
+      class="btn btn--primary add-all"
+      hover-class="btn--pressed"
+      disabled="{{adding}}"
+      loading="{{adding}}"
+      bindtap="onAddAll"
+    >
+      全部添加到日程
+    </button>
+  </block>
+</view>

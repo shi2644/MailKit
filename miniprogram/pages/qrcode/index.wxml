@@ -1,0 +1,46 @@
+<view class="page qr-page" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="nav-row qr-nav">
+    <view class="nav-back" hover-class="nav-back--pressed" bindtap="onBack">
+      <view class="nav-back__chevron"></view>
+    </view>
+  </view>
+
+  <view class="qr-title rise">扫码打开链接</view>
+  <view class="qr-subtitle rise">小程序内无法直接打开该链接，用手机相机扫码即可访问。</view>
+
+  <view class="card qr-card rise" wx:if="{{qrPath}}">
+    <image
+      class="qr-image"
+      src="{{qrPath}}"
+      mode="aspectFit"
+      show-menu-by-longpress="{{true}}"
+    ></image>
+    <view class="qr-url">{{url}}</view>
+  </view>
+
+  <view class="state" wx:elif="{{loading}}">
+    <view class="state__text">正在生成二维码…</view>
+  </view>
+
+  <view class="state" wx:else>
+    <view class="state__title">二维码生成失败</view>
+    <view class="state__text">可以直接复制链接，到浏览器打开。</view>
+  </view>
+
+  <view class="qr-actions" wx:if="{{!loading}}">
+    <button
+      class="btn btn--primary qr-btn"
+      hover-class="btn--pressed"
+      bindtap="onCopyLink"
+      disabled="{{!url}}"
+    >复制链接</button>
+    <button
+      class="btn btn--secondary qr-btn"
+      hover-class="btn--pressed"
+      bindtap="onRetry"
+      wx:if="{{failed}}"
+    >重试</button>
+  </view>
+
+  <view class="qr-tip" wx:if="{{qrPath}}">长按二维码图片可保存，发给他人扫码。</view>
+</view>

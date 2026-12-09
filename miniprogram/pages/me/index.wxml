@@ -1,0 +1,89 @@
+<view class="page page--tab me-page" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="screen-head">
+    <view class="screen-title">我的</view>
+  </view>
+
+  <view class="card user-card rise" hover-class="user-card--pressed" bindtap="onEditName">
+    <view class="user-avatar">
+      <view class="user-avatar__head"></view>
+      <view class="user-avatar__body"></view>
+    </view>
+    <view class="user-card__body">
+      <view class="user-card__name">{{name}}</view>
+      <view class="user-card__email">{{email}}</view>
+    </view>
+    <view class="user-card__edit">{{hasName ? '编辑' : '设置'}}</view>
+  </view>
+
+  <view class="stats-card rise" style="animation-delay: 80ms" wx:if="{{stats}}">
+    本月收到 {{stats.received}} 封邮件 · 建立 {{stats.scheduled}} 个日程 · 绑定 {{stats.mailboxes}} 个邮箱
+  </view>
+
+  <view class="card menu-card rise" style="animation-delay: 140ms">
+    <view class="menu-row" hover-class="menu-row--pressed" bindtap="onOpenProfile">
+      <text>我的画像</text>
+      <view class="menu-row__tail">
+        <text class="menu-row__hint">AI 学到的你</text>
+        <view class="menu-row__chevron"></view>
+      </view>
+    </view>
+    <view class="menu-row" hover-class="menu-row--pressed" bindtap="onOpenDigest">
+      <text>归档简报</text>
+      <view class="menu-row__tail">
+        <text class="menu-row__hint">总结近期已归档邮件</text>
+        <view class="menu-row__chevron"></view>
+      </view>
+    </view>
+    <view class="menu-row" hover-class="menu-row--pressed" bindtap="onOpenChat">
+      <text>邮件助手</text>
+      <view class="menu-row__tail">
+        <text class="menu-row__hint">用一句话处理邮件与日程</text>
+        <view class="menu-row__chevron"></view>
+      </view>
+    </view>
+    <view class="menu-row" hover-class="menu-row--pressed" bindtap="onOpenMailboxes">
+      <text>邮箱管理</text>
+      <view class="menu-row__tail">
+        <text class="menu-row__hint">绑定其他邮箱</text>
+        <view class="menu-row__chevron"></view>
+      </view>
+    </view>
+    <view class="menu-row" hover-class="menu-row--pressed" bindtap="onOpenSubscriptions">
+      <text>订阅与提醒</text>
+      <view class="menu-row__tail">
+        <text class="menu-row__hint">单次与周期订阅</text>
+        <view class="menu-row__chevron"></view>
+      </view>
+    </view>
+    <view class="menu-row" hover-class="menu-row--pressed" bindtap="onOpenNotifications">
+      <text>通知</text>
+      <view class="menu-row__tail">
+        <text class="menu-row__hint">提醒、早报、晚报</text>
+        <view class="menu-row__chevron"></view>
+      </view>
+    </view>
+    <view class="menu-row" hover-class="menu-row--pressed" bindtap="onOpenWeChatBind">
+      <text>绑定服务号</text>
+      <view class="menu-row__tail">
+        <text class="menu-row__hint">同步微信聊天</text>
+        <view class="menu-row__chevron"></view>
+      </view>
+    </view>
+    <view class="menu-row" hover-class="menu-row--pressed" bindtap="onOpenReminderSettings">
+      <text>提醒设置</text>
+      <view class="menu-row__tail">
+        <text class="menu-row__hint">提前提醒时间</text>
+        <view class="menu-row__chevron"></view>
+      </view>
+    </view>
+    <view class="menu-row" hover-class="menu-row--pressed" bindtap="onOpenSchedule">
+      <text>日程与提醒设置</text>
+      <view class="menu-row__tail">
+        <text class="menu-row__hint">提前时间与订阅</text>
+        <view class="menu-row__chevron"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="me-logout" hover-class="btn-link--pressed" bindtap="onLogout">退出登录</view>
+</view>

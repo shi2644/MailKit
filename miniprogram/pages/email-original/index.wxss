@@ -1,0 +1,301 @@
+.original-page {
+  min-height: 100vh;
+  padding-bottom: calc(60rpx + env(safe-area-inset-bottom));
+}
+
+.original-nav {
+  padding-bottom: 18rpx;
+}
+
+.original-head {
+  margin: 6rpx 8rpx 24rpx;
+}
+
+/* 原文兜底操作栏 */
+.original-actions {
+  display: flex;
+  gap: 18rpx;
+  margin-bottom: 18rpx;
+  padding: 20rpx 30rpx;
+}
+
+.original-action {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  padding: 18rpx 0;
+  border-radius: 18rpx;
+  background: rgba(23, 89, 74, 0.08);
+  color: var(--cove-primary);
+  font-size: 26rpx;
+  font-weight: 600;
+  transition: opacity 0.18s ease;
+}
+
+.original-action--pressed {
+  opacity: 0.6;
+}
+
+.original-action--busy {
+  opacity: 0.55;
+}
+
+.original-action__icon {
+  font-size: 28rpx;
+}
+
+.original-truncate-hint {
+  margin: 18rpx 8rpx 0;
+  color: var(--cove-text-secondary);
+  font-size: 23rpx;
+  line-height: 1.6;
+}
+
+/* 邮件内链接 */
+.link-list {
+  overflow: hidden;
+  padding: 2rpx 30rpx;
+}
+
+.link-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 24rpx 0;
+  transition: opacity 0.18s ease;
+}
+
+.link-item + .link-item {
+  border-top: 1rpx solid var(--cove-divider);
+}
+
+.link-item--pressed {
+  opacity: 0.6;
+}
+
+.link-item__icon {
+  flex-shrink: 0;
+  font-size: 28rpx;
+}
+
+.link-item__url {
+  flex: 1;
+  min-width: 0;
+  font-size: 25rpx;
+  color: var(--cove-primary);
+  word-break: break-all;
+  line-height: 1.5;
+  text-decoration: underline;
+}
+
+/* 加载失败态兜底按钮 */
+.fallback-actions {
+  margin-top: 30rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  padding: 0 60rpx;
+  box-sizing: border-box;
+}
+
+.fallback-btn {
+  width: 100%;
+}
+
+.original-subject {
+  font-size: 34rpx;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--cove-text);
+  word-break: break-word;
+}
+
+.original-meta {
+  margin-top: 10rpx;
+  color: var(--cove-text-secondary);
+  font-size: 24rpx;
+  word-break: break-word;
+}
+
+.original-body {
+  padding: 30rpx 30rpx 36rpx;
+}
+
+.mail-html {
+  display: block;
+  font-size: 27rpx;
+  line-height: 1.75;
+  color: var(--cove-body);
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+.mail-body {
+  display: block;
+  font-size: 29rpx;
+  line-height: 1.8;
+  color: var(--cove-body);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.mail-body--empty {
+  color: var(--cove-text-secondary);
+}
+
+/* 附件 */
+.mail-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 34rpx 8rpx 14rpx;
+  color: var(--cove-text-secondary);
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.mail-section-count {
+  font-size: 22rpx;
+  font-weight: 400;
+  color: var(--cove-muted);
+}
+
+.attachment-list {
+  overflow: hidden;
+  padding: 2rpx 30rpx;
+}
+
+.attachment-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 26rpx 0;
+  transition: opacity 0.18s ease;
+}
+
+.attachment-item + .attachment-item {
+  border-top: 1rpx solid var(--cove-divider);
+}
+
+.attachment-item--pressed {
+  opacity: 0.6;
+}
+
+.attachment-icon {
+  position: relative;
+  width: 34rpx;
+  height: 42rpx;
+  border: 3rpx solid #9aa0a8;
+  border-radius: 6rpx;
+  flex-shrink: 0;
+}
+
+.attachment-icon::after {
+  content: "";
+  position: absolute;
+  right: -2rpx;
+  top: -2rpx;
+  width: 14rpx;
+  height: 14rpx;
+  border-left: 3rpx solid #9aa0a8;
+  border-bottom: 3rpx solid #9aa0a8;
+  background: var(--cove-card);
+  transform: rotate(45deg) translate(6rpx, -6rpx);
+}
+
+.attachment-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.attachment-name {
+  font-size: 28rpx;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.attachment-size {
+  color: var(--cove-text-secondary);
+  font-size: 22rpx;
+  margin-top: 4rpx;
+}
+
+.attachment-action {
+  flex-shrink: 0;
+  padding: 8rpx 24rpx;
+  border-radius: 999rpx;
+  background: rgba(23, 89, 74, 0.08);
+  color: var(--cove-primary);
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+/* 文本附件预览 */
+.text-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+
+.text-preview__mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 18, 20, 0.4);
+  animation: fadeIn 0.2s ease both;
+}
+
+.text-preview__sheet {
+  position: absolute;
+  left: 32rpx;
+  right: 32rpx;
+  top: calc(env(safe-area-inset-top) + 120rpx);
+  bottom: calc(env(safe-area-inset-bottom) + 80rpx);
+  display: flex;
+  flex-direction: column;
+  border-radius: 32rpx;
+  background: #ffffff;
+  box-shadow: 0 30rpx 80rpx -30rpx rgba(15, 74, 60, 0.5);
+  animation: scaleIn 0.28s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+  overflow: hidden;
+}
+
+.text-preview__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 26rpx 30rpx;
+  border-bottom: 1rpx solid var(--cove-divider);
+}
+
+.text-preview__name {
+  flex: 1;
+  min-width: 0;
+  font-size: 28rpx;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-preview__close {
+  color: var(--cove-primary);
+  font-size: 26rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.text-preview__body {
+  flex: 1;
+  padding: 26rpx 30rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: var(--cove-body);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}

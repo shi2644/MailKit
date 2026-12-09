@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/inbox/index",
+    "pages/schedule/index",
+    "pages/me/index",
+    "pages/welcome/index",
+    "pages/login/index",
+    "pages/register/index",
+    "pages/mailboxes/index",
+    "pages/mailbox-bind/index",
+    "pages/email-detail/index",
+    "pages/email-original/index",
+    "pages/calendar-sync/index",
+    "pages/add-schedule/index",
+    "pages/chat/index",
+    "pages/profile/index",
+    "pages/all-emails/index",
+    "pages/digest/index",
+    "pages/digest-detail/index",
+    "pages/all-schedules/index",
+    "pages/reminder-settings/index",
+    "pages/schedule-timeline/index",
+    "pages/webview/index",
+    "pages/qrcode/index",
+    "pages/wechat-bind/index",
+    "pages/notifications/index",
+    "pages/subscriptions/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "MailKit",
+    "navigationBarBackgroundColor": "#f3f4f5",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f3f4f5",
+    "backgroundColorTop": "#f3f4f5",
+    "backgroundColorBottom": "#f3f4f5",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#8a8f98",
+    "selectedColor": "#17594a",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/inbox/index",
+        "text": "收件箱"
+      },
+      {
+        "pagePath": "pages/schedule/index",
+        "text": "日程"
+      },
+      {
+        "pagePath": "pages/me/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

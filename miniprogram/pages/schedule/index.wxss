@@ -1,0 +1,506 @@
+.icon-search {
+  position: relative;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  border: 4rpx solid var(--cove-text);
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.icon-search::after {
+  content: "";
+  position: absolute;
+  right: -12rpx;
+  bottom: -10rpx;
+  width: 16rpx;
+  height: 4rpx;
+  border-radius: 2rpx;
+  background: var(--cove-text);
+  transform: rotate(45deg);
+}
+
+.icon-search--active {
+  border-color: var(--cove-primary);
+  transform: scale(1.06);
+}
+
+.search-bar {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.3s cubic-bezier(0.22, 0.9, 0.3, 1), opacity 0.25s ease,
+    margin 0.3s ease;
+}
+
+.search-bar--open {
+  max-height: 120rpx;
+  opacity: 1;
+  margin-bottom: 8rpx;
+}
+
+.search-bar__box {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 20rpx 28rpx;
+  box-shadow: var(--cove-shadow-soft);
+}
+
+.search-bar__input {
+  font-size: 28rpx;
+}
+
+.segment-row {
+  display: flex;
+  gap: 16rpx;
+  margin: 30rpx 0 22rpx;
+}
+
+.list-card {
+  overflow: hidden;
+}
+
+/* 列表视图的日期分组 */
+.schedule-group {
+  margin-bottom: 26rpx;
+}
+
+.schedule-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 10rpx 12rpx;
+}
+
+.schedule-group__label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--cove-text-secondary);
+}
+
+.schedule-group__count {
+  font-size: 22rpx;
+  color: var(--cove-muted);
+}
+
+/* 已过期 / 已完成分区 */
+.schedule-section {
+  margin-bottom: 26rpx;
+}
+
+.schedule-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 10rpx 12rpx;
+}
+
+.schedule-section__label {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--cove-text-secondary);
+}
+
+.schedule-section__label--expired {
+  color: #b4552d;
+}
+
+.schedule-section__label--done {
+  color: var(--cove-text-secondary);
+}
+
+.schedule-section__count {
+  font-size: 22rpx;
+  color: var(--cove-muted);
+}
+
+.schedule-row__meta--expired {
+  color: #b4552d;
+}
+
+.schedule-row__meta--done {
+  color: #a3a8af;
+}
+
+.schedule-row {
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+  padding: 28rpx 32rpx;
+  transition: background 0.2s ease;
+}
+
+.email-row--pressed {
+  background: var(--cove-pressed);
+}
+
+.schedule-row + .schedule-row {
+  border-top: 1rpx solid var(--cove-divider);
+}
+
+.check-circle {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  border: 3rpx solid #d3d6db;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  position: relative;
+  transition: background 0.24s ease, border-color 0.24s ease, transform 0.18s ease;
+}
+
+.check-circle--done {
+  background: var(--cove-primary);
+  border-color: var(--cove-primary);
+}
+
+.check-circle--done::after {
+  content: "";
+  position: absolute;
+  left: 13rpx;
+  top: 9rpx;
+  width: 12rpx;
+  height: 7rpx;
+  border-left: 4rpx solid #ffffff;
+  border-bottom: 4rpx solid #ffffff;
+  transform: rotate(-45deg);
+}
+
+.schedule-row__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.schedule-row__title {
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.schedule-row__title--done {
+  color: #a3a8af;
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+.schedule-row__meta {
+  color: var(--cove-text-secondary);
+  font-size: 24rpx;
+  margin-top: 6rpx;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.schedule-hint {
+  margin-top: 22rpx;
+  text-align: center;
+  color: var(--cove-text-secondary);
+  font-size: 23rpx;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 36rpx;
+  margin: 18rpx 0 30rpx;
+  color: var(--cove-text-secondary);
+  font-size: 23rpx;
+}
+
+.legend__item {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.button-row {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 8rpx;
+}
+
+.button-row__btn {
+  flex: 1;
+  min-width: 0;
+  font-size: 28rpx;
+  padding: 22rpx 0;
+}
+
+.import-hint {
+  margin-top: 16rpx;
+  text-align: center;
+  color: var(--cove-muted);
+  font-size: 21rpx;
+  line-height: 1.5;
+}
+
+.reminder-link {
+  margin-top: 14rpx;
+  text-align: center;
+  color: var(--cove-primary);
+  font-size: 23rpx;
+  font-weight: 500;
+}
+
+.feed-link {
+  margin-top: 18rpx;
+  text-align: center;
+  color: var(--cove-primary);
+  font-size: 25rpx;
+  font-weight: 600;
+}
+
+.utility-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 14rpx;
+}
+
+.utility-link {
+  color: var(--cove-text-secondary);
+  font-size: 22rpx;
+}
+
+.utility-dot {
+  color: #c3c7cd;
+  font-size: 22rpx;
+}
+
+/* 日历 */
+.calendar-card {
+  padding: 26rpx 24rpx 18rpx;
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12rpx 18rpx;
+}
+
+.calendar-nav__label {
+  font-size: 33rpx;
+  font-weight: 700;
+}
+
+.calendar-nav__arrow {
+  width: 18rpx;
+  height: 18rpx;
+  border-left: 4rpx solid #9aa0a8;
+  border-bottom: 4rpx solid #9aa0a8;
+  padding: 8rpx;
+}
+
+.calendar-nav__arrow--prev {
+  transform: rotate(45deg);
+}
+
+.calendar-nav__arrow--next {
+  transform: rotate(225deg);
+}
+
+.calendar-week {
+  display: flex;
+  padding-bottom: 8rpx;
+}
+
+.calendar-week__cell {
+  flex: 1;
+  text-align: center;
+  color: var(--cove-text-secondary);
+  font-size: 22rpx;
+}
+
+.calendar-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.calendar-day {
+  width: 14.285%;
+  height: 96rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  position: relative;
+  transition: background 0.2s ease;
+}
+
+.calendar-day__num {
+  font-size: 28rpx;
+}
+
+.calendar-day--blank {
+  pointer-events: none;
+}
+
+.calendar-day--selected .calendar-day__num {
+  color: #ffffff;
+}
+
+.calendar-day--selected::before {
+  content: "";
+  position: absolute;
+  top: 10rpx;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: var(--cove-ink);
+  transition: background 0.2s ease;
+}
+
+.calendar-day--today .calendar-day__num {
+  font-weight: 700;
+  color: var(--cove-primary);
+}
+
+.calendar-day--today.calendar-day--selected .calendar-day__num {
+  color: #ffffff;
+}
+
+.calendar-day__num {
+  position: relative;
+  z-index: 1;
+}
+
+.calendar-dot {
+  z-index: 1;
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+}
+
+.schedule-list-label {
+  margin: 26rpx 0 16rpx;
+  color: var(--cove-text-secondary);
+  font-size: 25rpx;
+}
+
+/* 全部日程入口 */
+.segment-row {
+  align-items: center;
+}
+
+.segment-all {
+  margin-left: auto;
+  color: var(--cove-muted);
+  font-size: 22rpx;
+  padding: 8rpx 0;
+}
+
+/* 已完成折叠区 */
+.schedule-section--completed {
+  margin-top: 4rpx;
+}
+
+.schedule-section__head--toggle {
+  padding: 12rpx 10rpx;
+  border-radius: 18rpx;
+  transition: background 0.2s ease;
+}
+
+.schedule-section__head--toggle:active {
+  background: rgba(23, 89, 74, 0.06);
+}
+
+.schedule-section__toggle-left {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+}
+
+.schedule-section__toggle {
+  font-size: 22rpx;
+  color: var(--cove-muted);
+}
+
+.completed-empty {
+  padding: 30rpx;
+  text-align: center;
+  color: var(--cove-muted);
+  font-size: 23rpx;
+}
+
+/* 日程类型标签 */
+.kind-tag {
+  display: inline-block;
+  margin-right: 8rpx;
+  padding: 1rpx 10rpx;
+  border-radius: 999rpx;
+  font-size: 19rpx;
+  font-weight: 600;
+  vertical-align: 1rpx;
+  color: #ffffff;
+  background: #2f6fed;
+}
+
+.kind-tag--exam,
+.kind-tag--payment,
+.kind-tag--academic {
+  background: #b3261e;
+}
+
+.kind-tag--assignment,
+.kind-tag--competition {
+  background: #d0483f;
+}
+
+.kind-tag--activity,
+.kind-tag--outdoor {
+  background: #2e7d32;
+}
+
+.kind-tag--notice {
+  background: #2f6fed;
+}
+
+.schedule-group__head--toggle {
+  padding: 12rpx 10rpx;
+  border-radius: 18rpx;
+  transition: background 0.2s ease;
+}
+
+.schedule-group__head--toggle:active {
+  background: rgba(23, 89, 74, 0.06);
+}
+
+.schedule-group__tail {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.schedule-group__chevron {
+  width: 14rpx;
+  height: 14rpx;
+  border-right: 3rpx solid #b7bcc3;
+  border-bottom: 3rpx solid #b7bcc3;
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+}
+
+.schedule-group__chevron--open {
+  transform: rotate(45deg);
+}
+
+.timeline-link {
+  margin: 8rpx 28rpx 20rpx;
+  padding: 20rpx 0;
+  text-align: center;
+  border-radius: 999rpx;
+  color: var(--cove-primary);
+  font-size: 26rpx;
+  font-weight: 600;
+  background: rgba(23, 89, 74, 0.06);
+  transition: background 0.2s ease;
+}
+
+.timeline-link--pressed {
+  background: rgba(23, 89, 74, 0.12);
+}

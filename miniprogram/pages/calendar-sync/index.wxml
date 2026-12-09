@@ -1,0 +1,124 @@
+<view class="page sync-page" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="nav-row sync-nav">
+    <view class="nav-back" hover-class="nav-back--pressed" bindtap="onBack">
+      <view class="nav-back__chevron"></view>
+    </view>
+  </view>
+
+  <view class="screen-head">
+    <view class="screen-title">系统日历同步</view>
+  </view>
+
+  <view class="card sync-intro rise">
+    <view class="sync-intro__title">添加一次账户，之后全自动</view>
+    <view class="sync-intro__text">
+      在手机系统日历里添加下面的 CalDAV 账户。之后 MailKit 的日程由服务器直接写入，
+      系统日历定时拉取，不再逐条弹出确认框。
+    </view>
+    <view class="sync-intro__meta">同步间隔由手机系统决定，通常 15–60 分钟。</view>
+  </view>
+
+  <view class="state" wx:if="{{loading}}">
+    <view class="state__text">正在读取账户…</view>
+  </view>
+
+  <view class="state" wx:elif="{{error}}">
+    <view class="state__title">账户暂不可用</view>
+    <view class="state__text">{{error}}</view>
+  </view>
+
+  <block wx:elif="{{account}}">
+    <view class="mail-section-head">
+      <text>账户信息</text>
+      <text class="mail-section-count">只在本页展示</text>
+    </view>
+    <view class="card sync-account rise">
+      <view class="sync-row">
+        <view class="sync-row__body">
+          <view class="sync-row__label">服务器</view>
+          <view class="sync-row__value">{{account.url}}</view>
+        </view>
+        <view
+          class="sync-copy"
+          hover-class="sync-copy--pressed"
+          data-value="{{account.url}}"
+          bindtap="onCopyField"
+        >复制</view>
+      </view>
+      <view class="sync-row">
+        <view class="sync-row__body">
+          <view class="sync-row__label">账号</view>
+          <view class="sync-row__value">{{account.username}}</view>
+        </view>
+        <view
+          class="sync-copy"
+          hover-class="sync-copy--pressed"
+          data-value="{{account.username}}"
+          bindtap="onCopyField"
+        >复制</view>
+      </view>
+      <view class="sync-row">
+        <view class="sync-row__body">
+          <view class="sync-row__label">密码</view>
+          <view class="sync-row__value sync-row__value--password">{{account.password}}</view>
+        </view>
+        <view
+          class="sync-copy"
+          hover-class="sync-copy--pressed"
+          data-value="{{account.password}}"
+          bindtap="onCopyField"
+        >复制</view>
+      </view>
+      <view class="sync-row">
+        <view class="sync-row__body">
+          <view class="sync-row__label">日历地址</view>
+          <view class="sync-row__value">{{account.calendar_url}}</view>
+        </view>
+        <view
+          class="sync-copy"
+          hover-class="sync-copy--pressed"
+          data-value="{{account.calendar_url}}"
+          bindtap="onCopyField"
+        >复制</view>
+      </view>
+    </view>
+
+    <view class="sync-actions">
+      <button
+        class="btn btn--primary sync-actions__btn"
+        hover-class="btn--pressed"
+        bindtap="onCopyAll"
+      >复制全部</button>
+      <button
+        class="btn btn--secondary sync-actions__btn"
+        hover-class="btn--pressed"
+        loading="{{syncing}}"
+        disabled="{{syncing}}"
+        bindtap="onSyncNow"
+      >立即同步</button>
+    </view>
+    <view class="sync-reset" hover-class="btn-link--pressed" bindtap="onResetPassword">
+      重置密码
+    </view>
+
+    <view class="mail-section-head"><text>添加步骤</text></view>
+    <view class="card sync-guide rise">
+      <view class="sync-guide__block">
+        <view class="sync-guide__title">鸿蒙 / 华为日历</view>
+        <view class="sync-guide__text">日历 → 左上角菜单 → 日历账户 → 添加日历账户 → CalDAV → 填入服务器、账号、密码。</view>
+      </view>
+      <view class="sync-guide__block">
+        <view class="sync-guide__title">安卓系统日历</view>
+        <view class="sync-guide__text">设置 → 账户 → 添加账户 → CalDAV；或安装 DAVx5，填服务器与账号密码后创建日历账户。部分品牌在「日历 → 设置 → 添加账户」。</view>
+      </view>
+      <view class="sync-guide__block">
+        <view class="sync-guide__title">同步说明</view>
+        <view class="sync-guide__text">日程增删改后服务端会立即写入；手机端由系统定期拉取。标记完成的日程会从手机日历中移除。删除账户即停止同步。</view>
+      </view>
+    </view>
+
+    <view class="sync-warning" wx:if="{{isHttp}}">
+      当前服务器地址为 HTTP，部分系统只接受 HTTPS 域名。若添加账户失败，需要先为服务器配置域名与证书。
+    </view>
+  </block>
+</view>

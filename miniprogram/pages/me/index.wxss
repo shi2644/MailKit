@@ -1,0 +1,135 @@
+.me-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 30rpx 32rpx;
+  transition: background 0.2s ease;
+}
+
+.user-card--pressed {
+  background: var(--cove-pressed);
+}
+
+.user-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-card__edit {
+  flex-shrink: 0;
+  color: var(--cove-primary);
+  font-size: 24rpx;
+}
+
+.user-avatar {
+  position: relative;
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  background: #e8eaec;
+  flex-shrink: 0;
+}
+
+.user-avatar__head {
+  position: absolute;
+  top: 20rpx;
+  left: 33rpx;
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 50%;
+  border: 3rpx solid #7c828a;
+  box-sizing: border-box;
+}
+
+.user-avatar__body {
+  position: absolute;
+  bottom: 16rpx;
+  left: 22rpx;
+  width: 52rpx;
+  height: 24rpx;
+  border: 3rpx solid #7c828a;
+  border-bottom: none;
+  border-radius: 24rpx 24rpx 0 0;
+  box-sizing: border-box;
+}
+
+.user-card__name {
+  font-size: 36rpx;
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.user-card__email {
+  color: var(--cove-text-secondary);
+  font-size: 25rpx;
+  margin-top: 6rpx;
+  word-break: break-all;
+}
+
+.stats-card {
+  margin-top: 22rpx;
+  border-radius: 28rpx;
+  padding: 30rpx 32rpx;
+  color: #ffffff;
+  font-size: 27rpx;
+  line-height: 1.6;
+  background: linear-gradient(135deg, #2a7a63 0%, #17594a 55%, #0f4a3c 100%);
+  box-shadow: 0 20rpx 40rpx -18rpx rgba(15, 74, 60, 0.5);
+}
+
+.menu-card {
+  margin-top: 22rpx;
+  overflow: hidden;
+  padding: 6rpx 0;
+}
+
+.menu-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx 32rpx;
+  font-size: 29rpx;
+  transition: background 0.2s ease;
+}
+
+.menu-row--pressed {
+  background: var(--cove-pressed);
+}
+
+.menu-row + .menu-row {
+  border-top: 1rpx solid var(--cove-divider);
+}
+
+.menu-row__tail {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.menu-row__hint {
+  color: var(--cove-text-secondary);
+  font-size: 23rpx;
+}
+
+.menu-row__chevron {
+  width: 16rpx;
+  height: 16rpx;
+  border-right: 3rpx solid #c3c7cd;
+  border-top: 3rpx solid #c3c7cd;
+  transform: rotate(45deg);
+}
+
+.me-logout {
+  margin-top: auto;
+  padding: 70rpx 0 20rpx;
+  text-align: center;
+  color: var(--cove-text-secondary);
+  font-size: 26rpx;
+}

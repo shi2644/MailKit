@@ -1,0 +1,64 @@
+.notifications-page {
+  padding: 24rpx 32rpx 60rpx;
+}
+
+.notify-loading,
+.notify-empty,
+.notify-error {
+  margin-top: 40rpx;
+  color: var(--cove-text-secondary);
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.notify-error {
+  color: var(--cove-red);
+}
+
+.notify-card {
+  margin-top: 22rpx;
+  padding: 28rpx 30rpx;
+  border-radius: 28rpx;
+  background: #ffffff;
+  box-shadow: var(--cove-shadow-soft);
+}
+
+.notify-card--pressed {
+  background: var(--cove-pressed);
+}
+
+.notify-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.notify-card__title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.notify-card__time {
+  flex-shrink: 0;
+  color: var(--cove-muted);
+  font-size: 22rpx;
+}
+
+.notify-card__body {
+  margin-top: 14rpx;
+  color: var(--cove-text-secondary);
+  font-size: 26rpx;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.notify-card__tag {
+  display: inline-block;
+  margin-top: 16rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  color: var(--cove-primary);
+  background: rgba(23, 89, 74, 0.08);
+  font-size: 22rpx;
+}

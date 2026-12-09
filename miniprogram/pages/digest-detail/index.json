@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "简报详情",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

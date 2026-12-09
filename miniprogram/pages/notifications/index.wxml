@@ -1,0 +1,27 @@
+<view class="page notifications-page">
+  <view class="screen-head">
+    <view class="screen-title">通知</view>
+  </view>
+
+  <view class="notify-loading" wx:if="{{loading && items.length === 0}}">加载中…</view>
+  <view class="notify-error" wx:if="{{error}}">{{error}}</view>
+  <view class="notify-empty" wx:if="{{!loading && !error && items.length === 0}}">
+    还没有提醒。日程提醒、早晚报和归档简报会出现在这里。
+  </view>
+
+  <view
+    class="notify-card rise"
+    wx:for="{{items}}"
+    wx:key="id"
+    data-index="{{index}}"
+    hover-class="notify-card--pressed"
+    bindtap="onOpenItem"
+  >
+    <view class="notify-card__head">
+      <view class="notify-card__title">{{item.title}}</view>
+      <view class="notify-card__time">{{item.timeText}}</view>
+    </view>
+    <view class="notify-card__body">{{item.body}}</view>
+    <view class="notify-card__tag">{{item.typeLabel}}</view>
+  </view>
+</view>

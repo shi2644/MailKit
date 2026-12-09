@@ -1,0 +1,66 @@
+<view class="page digest-page" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="digest-nav">
+    <view class="digest-nav__back" hover-class="digest-nav__back--pressed" bindtap="onBack">
+      <view class="digest-nav__chevron"></view>
+    </view>
+    <view class="digest-nav__title">归档简报</view>
+  </view>
+
+  <view class="state" wx:if="{{loading}}">
+    <view class="state__emoji">✦</view>
+    <view class="state__title">正在加载归档简报</view>
+    <view class="state__text">每天 12:00 和 20:00 自动整理新增归档邮件…</view>
+  </view>
+
+  <view class="state" wx:elif="{{error}}">
+    <view class="state__emoji">!</view>
+    <view class="state__title">归档简报还没生成</view>
+    <view class="state__text">{{error}}</view>
+    <view class="digest-retry" hover-class="digest-retry--pressed" bindtap="load">重试</view>
+  </view>
+
+  <block wx:else>
+    <view class="digest-hero rise">
+      <view class="digest-hero__glow"></view>
+      <view class="digest-hero__eyebrow">ARCHIVE DIGEST</view>
+      <view class="digest-hero__count">{{emailCount}} 封新归档</view>
+      <view class="digest-hero__time">更新于 {{generatedLabel}}</view>
+    </view>
+
+    <view class="digest-card rise" style="animation-delay: 80ms">
+      <view class="digest-card__head">
+        <view class="digest-card__spark">✦</view>
+        <text>本次摘要</text>
+      </view>
+      <view class="digest-card__body">{{summary}}</view>
+    </view>
+
+    <view class="digest-section" wx:if="{{items.length > 0}}">
+      <view class="digest-section__head">
+        <text class="digest-section__title">新增归档邮件</text>
+        <text class="digest-section__count">{{items.length}}</text>
+      </view>
+      <view class="card digest-list">
+        <view
+          class="digest-item rise"
+          wx:for="{{items}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          hover-class="digest-item--pressed"
+          bindtap="onEmailTap"
+        >
+          <view class="digest-item__dot"></view>
+          <view class="digest-item__body">
+            <view class="digest-item__subject">{{item.subject || '（无主题）'}}</view>
+            <view class="digest-item__meta">{{item.sender_name || item.sender_address}}</view>
+            <view class="digest-item__summary" wx:if="{{item.analysis_summary || item.snippet}}">
+              {{item.analysis_summary || item.snippet}}
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="digest-tip">归档简报只统计新增归档邮件；同一封邮件不会重复分析。</view>
+  </block>
+</view>

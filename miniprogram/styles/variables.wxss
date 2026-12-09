@@ -1,0 +1,36 @@
+/* 设计变量：与产品展示 v2 对齐，页面与组件统一引用。 */
+page {
+  --cove-bg: #f3f4f5;
+  --cove-card: #ffffff;
+  --cove-text: #17181a;
+  --cove-text-secondary: #8a8f98;
+  --cove-primary: #17594a;
+  --cove-primary-deep: #0f4a3c;
+  --cove-primary-soft: rgba(23, 89, 74, 0.08);
+  --cove-red: #e5484d;
+  --cove-orange: #f5a623;
+  --cove-green: #34c759;
+  /* 通用中性色：分隔线、按压底色、次级正文、深色反色、弱化文字 */
+  --cove-divider: #f0f1f3;
+  --cove-pressed: #f7f8f9;
+  --cove-body: #3d4248;
+  --cove-ink: #14181a;
+  --cove-muted: #a7abb2;
+  --cove-radius-card: 36rpx;
+  --cove-radius-input: 28rpx;
+  --cove-radius-btn: 30rpx;
+  --cove-page-padding: 40rpx;
+  --cove-shadow-card: 0 12rpx 40rpx -18rpx rgba(23, 40, 33, 0.18);
+  --cove-shadow-soft: 0 8rpx 24rpx -14rpx rgba(23, 40, 33, 0.22);
+  /* 苹果式缓动：快速启动、柔和收尾 */
+  --cove-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --cove-ease-gentle: cubic-bezier(0.25, 0.8, 0.35, 1);
+}
+
+/* 小屏（iPhone SE 等 320–350px）收紧留白与字号，避免拥挤换行 */
+@media (max-width: 350px) {
+  page {
+    --cove-page-padding: 28rpx;
+    --cove-radius-card: 30rpx;
+  }
+}

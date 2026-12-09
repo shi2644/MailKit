@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "全部日程",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

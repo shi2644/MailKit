@@ -1,0 +1,19 @@
+<web-view
+  wx:if="{{url && !failed}}"
+  src="{{url}}"
+  binderror="onWebviewError"
+></web-view>
+
+<view class="webview-fallback" wx:elif="{{failed}}">
+  <view class="webview-fallback__icon">🔗</view>
+  <view class="webview-fallback__title">无法在小程序内打开</view>
+  <view class="webview-fallback__text">
+    该网页可能未配置为小程序业务域名。复制链接后，可粘贴到微信聊天或浏览器中打开。
+  </view>
+  <view class="webview-fallback__url">{{url}}</view>
+  <button
+    class="btn btn--primary webview-fallback__btn"
+    hover-class="btn--pressed"
+    bindtap="onCopyLink"
+  >复制链接</button>
+</view>

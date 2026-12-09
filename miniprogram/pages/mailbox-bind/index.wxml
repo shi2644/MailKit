@@ -1,0 +1,123 @@
+<view class="page forward-page" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="nav-row">
+    <view class="nav-back" hover-class="nav-back--pressed" bindtap="onBack">
+      <view class="nav-back__chevron"></view>
+    </view>
+    <view class="nav-row__label">绑定 {{address || '你的邮箱'}}</view>
+  </view>
+
+  <view class="screen-title forward-page__title">配置邮箱转发</view>
+  <view class="head-sub forward-page__desc">三步完成：填写信息 → 设置转发 → 自动测试。</view>
+
+  <view class="step-label">
+    <text class="step-label__index">①</text>
+    <text>填写邮箱信息</text>
+  </view>
+  <view class="card step-card rise">
+    <view class="field__box step-card__input">
+      <input
+        class="field__input"
+        value="{{address}}"
+        placeholder="name@example.com"
+        placeholder-class="placeholder"
+        bindinput="onAddressInput"
+      />
+    </view>
+    <view class="field__box step-card__input">
+      <input
+        class="field__input"
+        type="number"
+        maxlength="6"
+        value="{{code}}"
+        placeholder="6 位验证码"
+        placeholder-class="placeholder"
+        bindinput="onCodeInput"
+      />
+      <view
+        class="code-btn {{canSendCode ? '' : 'code-btn--disabled'}}"
+        hover-class="btn-link--pressed"
+        bindtap="onSendCode"
+      >
+        {{codeButtonText}}
+      </view>
+    </view>
+  </view>
+
+  <view class="step-label">
+    <text class="step-label__index">②</text>
+    <text>设置转发规则</text>
+  </view>
+  <view class="card step-card step-card--locked {{step >= 2 ? 'step-card--unlocked' : ''}}">
+    <view class="forward-address">
+      <text class="forward-address__text">{{forwardTarget || '加载中心转发地址…'}}</text>
+      <view class="btn-link" wx:if="{{forwardTarget}}" hover-class="btn-link--pressed" bindtap="onCopyAddress">复制</view>
+    </view>
+
+    <view class="platform-row" wx:if="{{isOutlook}}">
+      <view
+        class="platform-pill {{platform === 'ios' ? 'platform-pill--active' : ''}}"
+        data-value="ios"
+        hover-class="platform-pill--pressed"
+        bindtap="onSwitchPlatform"
+      >iPhone</view>
+      <view
+        class="platform-pill {{platform === 'android' ? 'platform-pill--active' : ''}}"
+        data-value="android"
+        hover-class="platform-pill--pressed"
+        bindtap="onSwitchPlatform"
+      >Android</view>
+    </view>
+
+    <view class="forward-steps" wx:if="{{manualSteps.length}}">
+      <view class="forward-steps__title">{{isOutlook ? '手机上创建收件箱规则' : '设置步骤'}}</view>
+      <view class="forward-steps__item" wx:for="{{manualSteps}}" wx:key="*this">
+        <text class="forward-steps__index">{{index + 1}}</text>
+        <text class="forward-steps__text">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="forward-tip" wx:if="{{isOutlook}}">
+      微信里打不开登录页时，点右上角「…」→ 在浏览器打开。
+      请使用「规则转发」，不要使用邮箱级自动转发，否则会导致无法还原原收件人。
+    </view>
+    <view class="forward-tip" wx:else>
+      在邮箱「设置 → 转发」中，把转发地址填为上面这个地址，确认后选择「保留副本」。
+    </view>
+  </view>
+
+  <view class="step-label">
+    <text class="step-label__index">③</text>
+    <text>发送测试邮件，自动完成绑定</text>
+  </view>
+  <view class="card step-card step-card--locked {{step >= 2 ? 'step-card--unlocked' : ''}}">
+    <view class="forward-tip">
+      点击下方按钮后，服务器会向 {{address || '你的邮箱'}} 发送一封测试邮件。
+      测试邮件经你的邮箱转发回服务器后会自动完成绑定，并记住实际转发地址。
+    </view>
+
+    <view class="test-status" wx:if="{{testStatus}}">
+      <view class="test-status__spinner" wx:if="{{testing}}"></view>
+      <text class="test-status__text">{{testStatus}}</text>
+    </view>
+
+    <button
+      class="btn btn--primary test-bind__btn"
+      hover-class="btn--pressed"
+      disabled="{{testing || submitting}}"
+      loading="{{testing}}"
+      bindtap="onTestBinding"
+    >
+      发送测试邮件并完成绑定
+    </button>
+    <view
+      class="test-skip"
+      wx:if="{{!testing}}"
+      hover-class="btn-link--pressed"
+      bindtap="onFinish"
+    >
+      跳过测试，直接完成绑定
+    </view>
+  </view>
+
+  <view class="auth__error" wx:if="{{error}}">{{error}}</view>
+</view>

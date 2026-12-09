@@ -1,0 +1,49 @@
+<view class="page timeline-page" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="timeline-nav">
+    <view class="timeline-nav__back" hover-class="timeline-nav__back--pressed" bindtap="onBack">
+      <view class="timeline-nav__chevron"></view>
+    </view>
+    <view class="timeline-nav__title">完成时间线</view>
+  </view>
+
+  <view class="state" wx:if="{{loading}}">
+    <view class="state__title">正在整理完成记录</view>
+  </view>
+  <view class="state" wx:elif="{{error}}">
+    <view class="state__title">加载失败</view>
+    <view class="state__text">{{error}}</view>
+  </view>
+
+  <block wx:else>
+    <view class="timeline-hero rise">
+      <view class="timeline-hero__glow"></view>
+      <view class="timeline-hero__eyebrow">DONE TIMELINE</view>
+      <view class="timeline-hero__count">共完成 {{total}} 件日程</view>
+      <view class="timeline-hero__sub" wx:if="{{bestMonth}}">最充实的月份：{{bestMonth}}</view>
+    </view>
+
+    <view class="timeline" wx:if="{{months.length > 0}}">
+      <view class="timeline-month rise" wx:for="{{months}}" wx:key="key">
+        <view class="timeline-month__head">
+          <view class="timeline-month__dot"></view>
+          <text class="timeline-month__label">{{item.label}}</text>
+          <text class="timeline-month__count">{{item.count}} 件</text>
+        </view>
+        <view class="timeline-month__list">
+          <view class="timeline-item" wx:for="{{item.items}}" wx:for-item="event" wx:key="id">
+            <view class="timeline-item__line"></view>
+            <view class="timeline-item__body">
+              <view class="timeline-item__title">{{event.title}}</view>
+              <view class="timeline-item__meta">{{event.date}} · {{event.source}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="state" wx:else>
+      <view class="state__title">还没有完成的日程</view>
+      <view class="state__text">完成一条日程后，这里会留下你的记录。</view>
+    </view>
+  </block>
+</view>

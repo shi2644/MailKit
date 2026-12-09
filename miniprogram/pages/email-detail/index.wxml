@@ -1,0 +1,313 @@
+<view class="page detail-page" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="nav-row detail-nav">
+    <view class="nav-back" hover-class="nav-back--pressed" bindtap="onBack">
+      <view class="nav-back__chevron"></view>
+    </view>
+  </view>
+
+  <block wx:if="{{email}}">
+    <view class="mail-header rise">
+      <view class="mail-avatar">{{email.avatarText}}</view>
+      <view class="mail-header__body">
+        <view class="mail-sender">{{senderName || email.sender}}</view>
+        <view class="mail-address">{{email.senderAddress}}</view>
+      </view>
+    </view>
+
+    <view class="mail-subject rise" style="animation-delay: 50ms">{{email.subject}}</view>
+
+    <view class="mail-meta rise" style="animation-delay: 90ms">
+      <view class="mail-meta__chip">{{email.timeLabel}}</view>
+      <view class="mail-meta__chip mail-meta__chip--mailbox">{{email.mailbox}}</view>
+    </view>
+
+    <!-- 第 1 层：TL;DR，完整总结 -->
+    <view class="event-card rise" wx:if="{{hasAnalysis}}" style="animation-delay: 110ms">
+      <view class="event-card__title">{{summary || email.subject}}</view>
+      <view class="event-card__foot">
+        <text class="event-card__from">来自 {{senderName || email.sender}}</text>
+        <text
+          class="event-card__more"
+          wx:if="{{hasDetail}}"
+          hover-class="event-card__more--pressed"
+          catchtap="onToggleDetail"
+        >{{showDetail ? '收起详细摘要' : '显示详细摘要'}}</text>
+      </view>
+    </view>
+
+    <!-- 详细摘要：展开后统一放进一个完整卡片 -->
+    <block wx:if="{{hasDetail}}">
+      <block wx:if="{{showDetail}}">
+        <view class="card detail-expanded rise">
+          <view class="detail-expanded__section" wx:if="{{summaryTruncated}}">
+            <view class="detail-expanded__head">
+              <text class="detail-expanded__title">完整总结</text>
+            </view>
+            <text class="detail-expanded__summary" user-select="{{true}}">{{summary}}</text>
+          </view>
+
+          <view class="detail-expanded__section" wx:if="{{lowConfidenceTimes.length}}">
+            <view class="detail-expanded__head">
+              <text class="detail-expanded__title">其他时间线索</text>
+              <text class="detail-expanded__count">{{lowConfidenceTimes.length}} 条</text>
+            </view>
+            <view class="time-row" wx:for="{{lowConfidenceTimes}}" wx:key="index">
+              <view class="time-row__body">
+                <view class="time-row__label">{{item.label}}</view>
+                <view class="time-row__hint">AI 置信度较低，请核对原文后再加入日程</view>
+              </view>
+              <view
+                wx:if="{{item.canAdd}}"
+                class="time-row__add {{item.added ? 'time-row__add--added' : ''}}"
+                hover-class="time-row__add--pressed"
+                data-index="{{index}}"
+                catchtap="onAddLowTime"
+              >{{item.added ? '✓' : '+'}}</view>
+            </view>
+          </view>
+
+          <view class="detail-expanded__section" wx:if="{{keyPoints.length}}">
+            <view class="detail-expanded__head">
+              <text class="detail-expanded__title">事项明细</text>
+              <text class="detail-expanded__count">{{keyPoints.length}} 条</text>
+            </view>
+            <view class="kp" wx:for="{{keyPoints}}" wx:key="index">
+              <view class="kp__head" wx:if="{{item.subject}}">
+                <text class="kp__subject">{{item.subject}}</text>
+              </view>
+              <view class="kp__row" wx:if="{{item.channel}}">
+                <text class="kp__label">办理渠道</text>
+                <text class="kp__value">{{item.channel}}</text>
+              </view>
+              <view class="kp__row" wx:if="{{item.fee}}">
+                <text class="kp__label">费用</text>
+                <text class="kp__value">{{item.fee}}</text>
+              </view>
+              <view class="kp__row" wx:if="{{item.materialsText}}">
+                <text class="kp__label">材料</text>
+                <text class="kp__value">{{item.materialsText}}</text>
+              </view>
+            </view>
+          </view>
+
+          <view class="detail-expanded__section" wx:if="{{precautions.length}}">
+            <view class="detail-expanded__head">
+              <text class="detail-expanded__title">注意事项</text>
+              <text class="detail-expanded__count">{{precautions.length}} 条</text>
+            </view>
+            <view class="note-item" wx:for="{{precautions}}" wx:key="index">· {{item}}</view>
+          </view>
+
+          <view class="detail-expanded__section" wx:if="{{notes.length}}">
+            <view class="detail-expanded__head">
+              <text class="detail-expanded__title">补充信息</text>
+              <text class="detail-expanded__count">{{notes.length}} 条</text>
+            </view>
+            <view class="note-item" wx:for="{{notes}}" wx:key="index">· {{item}}</view>
+          </view>
+        </view>
+      </block>
+    </block>
+
+    <!-- 第 2 层：结构化字段（需要你/时间/截止/地点/链接），时间可一键加日程 -->
+    <block wx:if="{{fields.length}}">
+      <view class="mail-section-head">
+        <text>关键信息</text>
+        <text class="mail-section-count">{{fields.length}} 项</text>
+      </view>
+      <view class="card field-list rise">
+        <view
+          class="field-row {{item.key === 'link' ? 'field-row--link' : ''}}"
+          wx:for="{{fields}}"
+          wx:key="index"
+          data-key="{{item.key}}"
+          data-link="{{item.url}}"
+          bindtap="onOpenField"
+        >
+          <text class="field-row__label">{{item.label}}</text>
+          <view class="field-row__body">
+            <view class="field-row__value">{{item.value}}</view>
+            <view class="field-row__url" wx:if="{{item.key === 'link' && item.url}}">{{item.url}}</view>
+          </view>
+          <view
+            wx:if="{{item.key === 'time'}}"
+            class="time-row__add {{timeNodes[item.timeIndex].added ? 'time-row__add--added' : ''}}"
+            hover-class="time-row__add--pressed"
+            data-index="{{item.timeIndex}}"
+            catchtap="onAddTime"
+          >{{timeNodes[item.timeIndex].added ? '✓' : '+'}}</view>
+        </view>
+      </view>
+
+      <view class="time-bulk" wx:if="{{!isIos && hasBulkTimes}}">
+        <button
+          class="btn btn--secondary time-bulk__btn"
+          hover-class="btn--pressed"
+          loading="{{bulkAdding}}"
+          disabled="{{bulkAdding}}"
+          bindtap="onBulkAddTimes"
+        >
+          {{bulkButtonLabel}}
+        </button>
+        <view class="time-bulk__hint">{{bulkHint}}</view>
+      </view>
+    </block>
+
+    <!-- 多事件：每事件一张卡片，可单独加日程 -->
+    <block wx:if="{{multiEvent}}">
+      <view class="mail-section-head">
+        <text>邮件里的 {{eventCards.length}} 件事</text>
+      </view>
+      <view
+        class="event-card event-card--list rise"
+        wx:for="{{eventCards}}"
+        wx:key="index"
+      >
+        <view class="event-card__title">{{item.summary}}</view>
+        <view class="field-list field-list--flat">
+          <view
+            class="field-row {{field.key === 'link' ? 'field-row--link' : ''}}"
+            wx:for="{{item.fields}}"
+            wx:for-item="field"
+            wx:for-index="fi"
+            wx:key="fi"
+            data-card-index="{{index}}"
+            data-key="{{field.key}}"
+            data-link="{{field.url}}"
+            bindtap="onOpenEventField"
+          >
+            <text class="field-row__label">{{field.label}}</text>
+            <view class="field-row__body">
+              <view class="field-row__value">{{field.value}}</view>
+              <view class="field-row__url" wx:if="{{field.key === 'link' && field.url}}">{{field.url}}</view>
+            </view>
+            <view
+              wx:if="{{field.key === 'time'}}"
+              class="time-row__add {{item.timeNodes[field.timeIndex].added ? 'time-row__add--added' : ''}}"
+              hover-class="time-row__add--pressed"
+              data-card-index="{{index}}"
+              data-time-index="{{field.timeIndex}}"
+              catchtap="onAddEventTime"
+            >{{item.timeNodes[field.timeIndex].added ? '✓' : '+'}}</view>
+          </view>
+        </view>
+        <view class="kp" wx:for="{{item.keyPoints}}" wx:for-item="kp" wx:key="*this">
+          <view class="kp__row" wx:if="{{kp.channel}}">
+            <text class="kp__label">办理渠道</text>
+            <text class="kp__value">{{kp.channel}}</text>
+          </view>
+          <view class="kp__row" wx:if="{{kp.fee}}">
+            <text class="kp__label">费用</text>
+            <text class="kp__value">{{kp.fee}}</text>
+          </view>
+          <view class="kp__row" wx:if="{{kp.materialsText}}">
+            <text class="kp__label">材料</text>
+            <text class="kp__value">{{kp.materialsText}}</text>
+          </view>
+        </view>
+        <view class="note-item" wx:for="{{item.precautions}}" wx:for-item="note" wx:key="*this">· {{note}}</view>
+      </view>
+    </block>
+
+    <!-- 附件：紧贴关键信息，文件名与大小明确标注 -->
+    <block wx:if="{{email.attachments.length > 0}}">
+      <view class="mail-section-head">
+        <text>附件</text>
+        <text class="mail-section-count">{{email.attachments.length}} 个</text>
+      </view>
+      <view class="card attachment-list rise">
+        <view
+          class="attachment-item"
+          wx:for="{{email.attachments}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          hover-class="attachment-item--pressed"
+          bindtap="onOpenAttachment"
+        >
+          <view class="attachment-icon"></view>
+          <view class="attachment-info">
+            <view class="attachment-name">{{item.name}}</view>
+            <view class="attachment-size">{{item.size}}</view>
+          </view>
+          <view class="attachment-action">{{openingId === item.id ? '打开中…' : '打开'}}</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 原文按需加载：进入独立页面后才请求正文，详情页首屏不下载原文 -->
+    <view
+      class="original-entry rise"
+      hover-class="original-entry--pressed"
+      bindtap="onOpenOriginal"
+    >
+      <view class="original-entry__body">
+        <view class="original-entry__title">查看原邮件</view>
+        <view class="original-entry__hint">保留原始排版；Wi-Fi 下提前准备，流量下按需加载</view>
+      </view>
+      <view class="original-entry__chevron"></view>
+    </view>
+
+    <!-- 反馈纠错：一句话纠正 AI 判断 -->
+    <view class="feedback-row rise" hover-class="feedback-row--pressed" bindtap="onFeedback">
+      <text>这封邮件判得对吗？点此纠正</text>
+      <view class="original-divider__chevron"></view>
+    </view>
+
+    <!-- 页面最底部：AI 推荐/归档理由 -->
+    <view
+      class="ai-reason-card rise"
+      wx:if="{{email.aiRecommendReason || email.archiveReasonText}}"
+    >
+      <view class="ai-reason-card__head">
+        <view class="ai-reason-card__dot"></view>
+        <text class="ai-reason-card__title">
+          {{email.aiRecommendReason ? 'AI 推荐理由' : (email.archiveReason === 'ai' ? 'AI 归档理由' : '归档理由')}}
+        </text>
+      </view>
+      <view class="ai-reason-card__body">
+        {{email.aiRecommendReason || email.archiveReasonText}}
+      </view>
+    </view>
+
+    <view class="text-preview" wx:if="{{textPreview}}">
+      <view class="text-preview__mask" bindtap="onCloseTextPreview"></view>
+      <view class="text-preview__sheet">
+        <view class="text-preview__head">
+          <text class="text-preview__name">{{textPreviewName}}</text>
+          <text class="text-preview__close" bindtap="onCloseTextPreview">关闭</text>
+        </view>
+        <scroll-view class="text-preview__body" scroll-y>
+          <text user-select="{{true}}">{{textPreview}}</text>
+        </scroll-view>
+      </view>
+    </view>
+  </block>
+
+  <view class="detail-skeleton" wx:elif="{{loading}}">
+    <view class="detail-skeleton__head">
+      <view class="skeleton detail-skeleton__avatar"></view>
+      <view class="detail-skeleton__lines">
+        <view class="skeleton sk-line sk-line--60"></view>
+        <view class="skeleton sk-line sk-line--40"></view>
+      </view>
+    </view>
+    <view class="skeleton sk-line sk-line--90 detail-skeleton__subject"></view>
+    <view class="skeleton detail-skeleton__chip"></view>
+    <view class="card detail-skeleton__card">
+      <view class="skeleton sk-line sk-line--90"></view>
+      <view class="skeleton sk-line sk-line--75"></view>
+      <view class="skeleton sk-line sk-line--55"></view>
+    </view>
+    <view class="card detail-skeleton__card">
+      <view class="skeleton sk-line sk-line--70"></view>
+      <view class="skeleton sk-line sk-line--85"></view>
+      <view class="skeleton sk-line sk-line--50"></view>
+    </view>
+    <view class="detail-skeleton__hint">正在读取邮件研判…</view>
+  </view>
+
+  <view class="state" wx:else>
+    <view class="state__title">未找到这封邮件</view>
+    <view class="state__text">它可能已被删除或不属于当前账号。</view>
+  </view>
+</view>

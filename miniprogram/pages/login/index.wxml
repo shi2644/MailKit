@@ -1,0 +1,90 @@
+<view class="page auth" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="nav-row">
+    <view class="nav-back" hover-class="nav-back--pressed" bindtap="onBack">
+      <view class="nav-back__chevron"></view>
+    </view>
+    <view class="nav-row__label">欢迎回到 MailKit</view>
+  </view>
+
+  <view class="auth__head rise">
+    <view class="auth__title">登录</view>
+    <view class="auth__desc">微信一键登录，或使用注册邮箱与验证码。</view>
+  </view>
+
+  <button
+    class="btn btn--secondary wechat-btn rise"
+    hover-class="btn--pressed"
+    disabled="{{wechatLoggingIn || submitting}}"
+    loading="{{wechatLoggingIn}}"
+    bindtap="onWeChatLogin"
+  >
+    微信一键登录 / 注册
+  </button>
+
+  <view class="auth__divider rise" style="animation-delay: 40ms">
+    <view class="auth__divider-line"></view>
+    <text>或使用邮箱登录</text>
+    <view class="auth__divider-line"></view>
+  </view>
+
+  <view class="field rise" style="animation-delay: 60ms">
+    <text class="field__label">邮箱地址</text>
+    <view class="field__box {{focusField === 'email' ? 'field__box--focus' : ''}}">
+      <input
+        class="field__input"
+        value="{{email}}"
+        placeholder="name@example.com"
+        placeholder-class="placeholder"
+        data-field="email"
+        bindinput="onEmailInput"
+        bindfocus="onFieldFocus"
+        bindblur="onFieldBlur"
+      />
+    </view>
+  </view>
+
+  <view class="field rise" style="animation-delay: 120ms">
+    <text class="field__label">邮箱验证码</text>
+    <view class="field__box {{focusField === 'code' ? 'field__box--focus' : ''}}">
+      <input
+        class="field__input"
+        type="number"
+        maxlength="6"
+        value="{{code}}"
+        placeholder="6 位验证码"
+        placeholder-class="placeholder"
+        data-field="code"
+        bindinput="onCodeInput"
+        bindfocus="onFieldFocus"
+        bindblur="onFieldBlur"
+        bindconfirm="onSubmit"
+        confirm-type="done"
+      />
+      <view
+        class="code-btn {{canSendCode ? '' : 'code-btn--disabled'}}"
+        hover-class="btn-link--pressed"
+        bindtap="onSendCode"
+      >
+        {{codeButtonText}}
+      </view>
+    </view>
+    <view class="auth__hint">验证码 10 分钟内有效；仅支持已注册邮箱登录。</view>
+  </view>
+
+  <view class="auth__error" wx:if="{{error}}">{{error}}</view>
+  <view class="auth__loading" wx:if="{{submitting}}">正在登录…</view>
+
+  <view class="auth__footer rise" style="animation-delay: 240ms">
+    <button
+      class="btn btn--primary"
+      hover-class="btn--pressed"
+      disabled="{{submitting}}"
+      loading="{{submitting}}"
+      bindtap="onSubmit"
+    >
+      登录
+    </button>
+
+    <view class="auth__legal">登录即表示同意《服务条款》与《隐私政策》，我们不会读取无关邮件内容。</view>
+  </view>
+</view>

@@ -1,0 +1,86 @@
+<view class="page subscriptions-page">
+  <view class="screen-head">
+    <view class="screen-title">订阅与提醒</view>
+  </view>
+
+  <view class="sub-loading" wx:if="{{loading}}">加载中…</view>
+  <view class="sub-error" wx:if="{{error}}">{{error}}</view>
+
+  <view class="sub-section rise">
+    <view class="sub-section__head">
+      <text class="sub-section__title">定时事件</text>
+      <text class="sub-section__desc">未来 7 天的日程；打开开关后按事件提醒</text>
+    </view>
+    <view class="sub-empty" wx:if="{{!loading && events.length === 0}}">未来没有日程。</view>
+    <view class="event-row" wx:for="{{events}}" wx:key="id">
+      <view class="event-row__main">
+        <view class="event-row__title">{{item.title}}</view>
+        <view class="event-row__meta">{{item.date}} {{item.timeLabel}}</view>
+      </view>
+      <switch
+        checked="{{item.subscribed}}"
+        color="#17594a"
+        data-index="{{index}}"
+        bindchange="onToggleEvent"
+      />
+    </view>
+  </view>
+
+  <view class="sub-section rise">
+    <view class="sub-section__head">
+      <text class="sub-section__title">周期订阅</text>
+      <text class="sub-section__desc">每天/每周固定时间提醒</text>
+    </view>
+    <view class="sub-empty" wx:if="{{recurring.length === 0}}">还没有周期订阅。</view>
+    <view class="event-row" wx:for="{{recurring}}" wx:key="id">
+      <view class="event-row__main">
+        <view class="event-row__title">{{item.title}}</view>
+        <view class="event-row__meta">{{item.repeatLabel}}</view>
+      </view>
+      <switch
+        checked="{{item.enabled}}"
+        color="#17594a"
+        data-index="{{index}}"
+        bindchange="onToggleRecurring"
+      />
+      <view
+        class="event-row__delete"
+        data-index="{{index}}"
+        bindtap="onDeleteRecurring"
+      >删</view>
+    </view>
+
+    <view class="add-form">
+      <input
+        class="add-input"
+        value="{{title}}"
+        placeholder="提醒内容，例如：喝水"
+        placeholder-class="placeholder"
+        bindinput="onTitleInput"
+      />
+      <view class="add-row">
+        <picker mode="time" value="{{time}}" bindchange="onTimeChange">
+          <view class="add-pill">{{time}}</view>
+        </picker>
+        <picker range="{{repeatOptions}}" value="{{repeatIndex}}" bindchange="onRepeatChange">
+          <view class="add-pill">{{repeatOptions[repeatIndex]}}</view>
+        </picker>
+        <picker
+          wx:if="{{repeatIndex === 1}}"
+          range="{{weekdayOptions}}"
+          value="{{weekdayIndex}}"
+          bindchange="onWeekdayChange"
+        >
+          <view class="add-pill">{{weekdayOptions[weekdayIndex]}}</view>
+        </picker>
+      </view>
+      <button
+        class="btn btn--primary add-button"
+        hover-class="btn--pressed"
+        loading="{{adding}}"
+        disabled="{{adding}}"
+        bindtap="onAddRecurring"
+      >添加周期提醒</button>
+    </view>
+  </view>
+</view>

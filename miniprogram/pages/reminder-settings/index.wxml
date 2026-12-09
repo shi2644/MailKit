@@ -1,0 +1,74 @@
+<view class="page reminder-page" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="reminder-nav">
+    <view class="reminder-nav__back" hover-class="reminder-nav__back--pressed" bindtap="onBack">
+      <view class="reminder-nav__chevron"></view>
+    </view>
+    <view class="reminder-nav__title">提醒设置</view>
+  </view>
+
+  <view class="reminder-section rise">
+    <view class="reminder-switch-row">
+      <view class="reminder-switch-row__body">
+        <text class="reminder-switch-row__title">服务号主动提醒</text>
+        <text class="reminder-switch-row__desc">日程提醒、早报和晚报</text>
+      </view>
+      <switch
+        checked="{{enabled}}"
+        color="#17594a"
+        bindchange="onEnabledChange"
+      />
+    </view>
+  </view>
+
+  <view class="reminder-section rise">
+    <view class="reminder-section__head">
+      <text class="reminder-section__title">默认提前提醒</text>
+      <text class="reminder-section__desc">加入日程与手机日历的提前时间</text>
+    </view>
+    <view class="lead-grid">
+      <view
+        class="lead-chip {{item.active ? 'lead-chip--active' : ''}}"
+        wx:for="{{leadOptions}}"
+        wx:key="value"
+        data-lead="{{item.value}}"
+        hover-class="lead-chip--pressed"
+        bindtap="onLeadTap"
+      >
+        <text class="lead-chip__num">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="reminder-section rise">
+    <view class="reminder-switch-row">
+      <view class="reminder-switch-row__body">
+        <text class="reminder-switch-row__title">重要日程前一天提醒</text>
+        <text class="reminder-switch-row__desc">考试、缴费等紧急日程额外提前一天</text>
+      </view>
+      <switch
+        checked="{{dayBefore}}"
+        color="#17594a"
+        bindchange="onDayBeforeChange"
+      />
+    </view>
+  </view>
+
+  <view class="reminder-section rise">
+    <view class="reminder-section__head">
+      <text class="reminder-section__title">早晚报时间</text>
+      <text class="reminder-section__desc">服务号会按这个时间推送今日/明日日程</text>
+    </view>
+    <view class="time-row">
+      <text class="time-row__label">早报</text>
+      <picker mode="time" value="{{morning}}" bindchange="onMorningChange">
+        <view class="time-row__value">{{morning}}</view>
+      </picker>
+    </view>
+    <view class="time-row">
+      <text class="time-row__label">晚报</text>
+      <picker mode="time" value="{{evening}}" bindchange="onEveningChange">
+        <view class="time-row__value">{{evening}}</view>
+      </picker>
+    </view>
+  </view>
+</view>

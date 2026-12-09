@@ -1,0 +1,57 @@
+<view class="page digest-page" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="digest-nav">
+    <view class="digest-nav__back" hover-class="digest-nav__back--pressed" bindtap="onBack">
+      <view class="digest-nav__chevron"></view>
+    </view>
+    <view class="digest-nav__title">归档简报</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">
+    <view class="state__spinner"></view>
+    <view class="state__title">正在加载归档简报</view>
+  </view>
+
+  <view wx:elif="{{error}}" class="state">
+    <view class="state__title">{{error}}</view>
+    <view class="digest-retry" hover-class="digest-retry--pressed" bindtap="load">重试</view>
+  </view>
+
+  <view wx:elif="{{digests.length === 0}}" class="state">
+    <view class="state__title">归档简报还没生成</view>
+    <view class="state__hint">每天 12:00 和 20:00 会自动整理新增归档邮件。</view>
+  </view>
+
+  <block wx:else>
+    <view class="digest-hero">
+      <view class="digest-hero__glow"></view>
+      <view class="digest-hero__eyebrow">ARCHIVE DIGEST</view>
+      <view class="digest-hero__count">{{digests.length}} 期归档简报</view>
+      <view class="digest-hero__time">点开卡片查看该期全部邮件</view>
+    </view>
+
+    <view class="digest-list">
+      <view
+        wx:for="{{digests}}"
+        wx:key="id"
+        class="digest-card digest-card--tap"
+        hover-class="digest-card--pressed"
+        bindtap="onDigestTap"
+        data-id="{{item.id}}"
+      >
+        <view class="digest-card__head">
+          <view class="digest-card__spark">✦</view>
+          <view class="digest-card__eyebrow">ARCHIVE DIGEST</view>
+          <view class="digest-card__when">{{item.whenLabel}}</view>
+        </view>
+        <view class="digest-card__title">{{item.title || '归档简报'}}</view>
+        <view class="digest-card__body">{{item.summary}}</view>
+        <view class="digest-card__foot">
+          <text>{{item.email_count}} 封邮件</text>
+          <text class="digest-card__more">查看全部 ›</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="digest-tip">每期只统计新增归档邮件；同一封邮件不会重复分析。</view>
+  </block>
+</view>

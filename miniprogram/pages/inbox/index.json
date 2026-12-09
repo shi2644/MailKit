@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "enablePullDownRefresh": true,
+  "backgroundColor": "#f3f4f5",
+  "navigationBarTitleText": "收件箱"
+}

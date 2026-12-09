@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "全部邮件",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

@@ -1,0 +1,298 @@
+<view class="page page--tab" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="screen-head">
+    <view class="screen-title">日程</view>
+    <view class="round-icon-btn" hover-class="round-icon-btn--pressed" bindtap="onSearchToggle">
+      <view class="icon-search {{searchVisible ? 'icon-search--active' : ''}}"></view>
+    </view>
+  </view>
+
+  <view class="search-bar {{searchVisible ? 'search-bar--open' : ''}}">
+    <view class="search-bar__box">
+      <input
+        class="search-bar__input"
+        value="{{keyword}}"
+        placeholder="搜索日程"
+        placeholder-class="placeholder"
+        focus="{{searchVisible}}"
+        bindinput="onKeywordInput"
+      />
+    </view>
+  </view>
+
+  <view class="hero-card">
+    <view class="hero-card__eyebrow">今天 · {{todayLabel}}</view>
+    <view class="hero-card__title">{{pendingCount}} 件事待办</view>
+    <view class="hero-card__sub">{{doneCount}} 件已完成 · {{fromEmailCount}} 件来自邮件</view>
+  </view>
+
+  <view class="segment-row">
+    <view
+      class="segment {{viewMode === 'list' ? 'segment--active' : ''}}"
+      data-mode="list"
+      hover-class="segment--pressed"
+      bindtap="onViewModeTap"
+    >
+      列表
+    </view>
+    <view
+      class="segment {{viewMode === 'calendar' ? 'segment--active' : ''}}"
+      data-mode="calendar"
+      hover-class="segment--pressed"
+      bindtap="onViewModeTap"
+    >
+      日历
+    </view>
+    <view class="segment-all" hover-class="btn-link--pressed" bindtap="onOpenAllSchedules">
+      全部日程 ›
+    </view>
+  </view>
+
+  <!-- 日历视图 -->
+  <block wx:if="{{viewMode === 'calendar'}}">
+    <view class="card calendar-card rise">
+      <view class="calendar-nav">
+        <view class="calendar-nav__arrow calendar-nav__arrow--prev" hover-class="btn-link--pressed" bindtap="onPrevMonth"></view>
+        <view class="calendar-nav__label">{{monthLabel}}</view>
+        <view class="calendar-nav__arrow calendar-nav__arrow--next" hover-class="btn-link--pressed" bindtap="onNextMonth"></view>
+      </view>
+      <view class="calendar-week">
+        <text class="calendar-week__cell" wx:for="{{weekHeaders}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="calendar-grid">
+        <view
+          class="calendar-day {{item.selected ? 'calendar-day--selected' : ''}} {{item.today ? 'calendar-day--today' : ''}} {{item.day === 0 ? 'calendar-day--blank' : ''}}"
+          wx:for="{{days}}"
+          wx:key="key"
+          data-date="{{item.date}}"
+          bindtap="onDayTap"
+        >
+          <text class="calendar-day__num" wx:if="{{item.day > 0}}">{{item.day}}</text>
+          <view class="account-dot calendar-dot dot--{{item.dot}}" wx:if="{{item.dot}}"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="schedule-list-label">{{selectedLabel}}</view>
+  </block>
+
+  <!-- 列表视图：已完成(最近一周,折叠) → 已过期(可折叠) → 今天及以后按日期分组 -->
+  <block wx:if="{{viewMode === 'list'}}">
+    <view class="schedule-section schedule-section--completed rise" wx:if="{{completedItems.length > 0}}">
+      <view class="schedule-section__head schedule-section__head--toggle" bindtap="onToggleCompleted">
+        <view class="schedule-section__toggle-left">
+          <text class="schedule-section__label schedule-section__label--done">已完成</text>
+          <text class="schedule-section__count">{{completedItems.length}} 件</text>
+        </view>
+        <text class="schedule-section__toggle">{{completedExpanded ? '收起' : '展开最近一周'}}</text>
+      </view>
+      <view class="card list-card" wx:if="{{completedExpanded}}">
+        <view
+          class="schedule-row"
+          wx:for="{{completedRecent}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          data-email-id="{{item.emailId}}"
+          hover-class="email-row--pressed"
+          bindtap="onItemTap"
+          bindlongpress="onRowLongPress"
+        >
+          <view
+            class="check-circle check-circle--done"
+            data-id="{{item.id}}"
+            catchtap="onToggleDone"
+          ></view>
+          <view class="schedule-row__body">
+            <view class="schedule-row__title schedule-row__title--done">{{item.title}}</view>
+            <view class="schedule-row__meta schedule-row__meta--done">{{item.date}} <text class="kind-tag kind-tag--{{item.kind}}" wx:if="{{item.kind && item.kind !== 'notice'}}">{{kindLabels[item.kind]}}</text>{{item.timeLabel}} · {{item.source}}</view>
+          </view>
+        </view>
+        <view class="completed-empty" wx:if="{{completedRecent.length === 0}}">最近一周没有完成的日程</view>
+        <view class="timeline-link" hover-class="timeline-link--pressed" bindtap="onOpenTimeline">查看全部已完成 ›</view>
+      </view>
+    </view>
+
+    <view class="schedule-section rise" wx:if="{{expiredItems.length > 0}}">
+      <view class="schedule-section__head schedule-section__head--toggle" bindtap="onToggleExpired">
+        <view class="schedule-section__toggle-left">
+          <text class="schedule-section__label schedule-section__label--expired">已过期</text>
+          <text class="schedule-section__count">{{expiredItems.length}} 件未完成</text>
+        </view>
+        <text class="schedule-section__toggle">{{expiredExpanded ? '收起' : '展开'}}</text>
+      </view>
+      <view class="card list-card" wx:if="{{expiredExpanded}}">
+        <view
+          class="schedule-row"
+          wx:for="{{expiredItems}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          data-email-id="{{item.emailId}}"
+          hover-class="email-row--pressed"
+          bindtap="onItemTap"
+          bindlongpress="onRowLongPress"
+        >
+          <view
+            class="check-circle"
+            data-id="{{item.id}}"
+            catchtap="onToggleDone"
+          ></view>
+          <view class="schedule-row__body">
+            <view class="schedule-row__title">{{item.title}}</view>
+            <view class="schedule-row__meta schedule-row__meta--expired">{{item.date}} <text class="kind-tag kind-tag--{{item.kind}}" wx:if="{{item.kind && item.kind !== 'notice'}}">{{kindLabels[item.kind]}}</text>{{item.timeLabel}} · {{item.source}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <block wx:if="{{groups.length > 0}}">
+      <view
+        class="schedule-group"
+        wx:for="{{groups}}"
+        wx:for-item="group"
+        wx:key="date"
+      >
+        <view class="schedule-group__head schedule-group__head--toggle" bindtap="onToggleDate" data-date="{{group.date}}">
+          <text class="schedule-group__label">{{group.label}}</text>
+          <view class="schedule-group__tail">
+            <text class="schedule-group__count" wx:if="{{group.pending > 0}}">{{group.pending}} 件待办</text>
+            <text class="schedule-group__chevron {{collapsedDates[group.date] ? '' : 'schedule-group__chevron--open'}}"></text>
+          </view>
+        </view>
+        <view class="card list-card" wx:if="{{!collapsedDates[group.date]}}">
+          <view
+            class="schedule-row rise"
+            wx:for="{{group.items}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            data-email-id="{{item.emailId}}"
+            hover-class="email-row--pressed"
+            bindtap="onItemTap"
+            bindlongpress="onRowLongPress"
+          >
+            <view
+              class="check-circle {{item.done ? 'check-circle--done' : ''}}"
+              data-id="{{item.id}}"
+              catchtap="onToggleDone"
+            ></view>
+            <view class="schedule-row__body">
+              <view class="schedule-row__title {{item.done ? 'schedule-row__title--done' : ''}}">{{item.title}}</view>
+              <view class="schedule-row__meta"><text class="kind-tag kind-tag--{{item.kind}}" wx:if="{{item.kind && item.kind !== 'notice'}}">{{kindLabels[item.kind]}}</text>{{item.timeLabel}} · {{item.source}}</view>
+            </view>
+            <view class="dot dot--{{item.urgency}}" wx:if="{{!item.done}}"></view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view class="state" wx:if="{{loading && groups.length === 0 && expiredItems.length === 0 && completedItems.length === 0}}">
+      <view class="state__emoji">⏳</view>
+      <view class="state__title">正在同步日程</view>
+      <view class="state__text">正在从服务器获取最新待办…</view>
+    </view>
+
+    <view class="state" wx:if="{{!loading && groups.length === 0 && expiredItems.length === 0 && completedItems.length === 0}}">
+      <view class="state__emoji">🗓</view>
+      <view class="state__title">{{keyword ? '没有匹配的日程' : '还没有日程'}}</view>
+      <view class="state__text">{{keyword ? '换个关键词试试。' : '点下方「添加新日程」，或把邮件加入日程。'}}</view>
+    </view>
+  </block>
+
+  <!-- 日历视图：选中日期的日程 -->
+  <block wx:else>
+    <view class="card list-card" wx:if="{{items.length > 0}}">
+      <view
+        class="schedule-row rise"
+        wx:for="{{items}}"
+        wx:key="id"
+        style="animation-delay: {{index * 40}}ms"
+        data-id="{{item.id}}"
+        data-email-id="{{item.emailId}}"
+        hover-class="email-row--pressed"
+        bindtap="onItemTap"
+      >
+        <view
+          class="check-circle {{item.done ? 'check-circle--done' : ''}}"
+          data-id="{{item.id}}"
+          catchtap="onToggleDone"
+        ></view>
+        <view class="schedule-row__body">
+          <view class="schedule-row__title {{item.done ? 'schedule-row__title--done' : ''}}">{{item.title}}</view>
+          <view class="schedule-row__meta"><text class="kind-tag kind-tag--{{item.kind}}" wx:if="{{item.kind && item.kind !== 'notice'}}">{{kindLabels[item.kind]}}</text>{{item.timeLabel}} · {{item.source}}</view>
+        </view>
+        <view class="dot dot--{{item.urgency}}" wx:if="{{!item.done}}"></view>
+      </view>
+    </view>
+
+    <view class="state" wx:elif="{{loading}}">
+      <view class="state__emoji">⏳</view>
+      <view class="state__title">正在同步日程</view>
+      <view class="state__text">正在从服务器获取最新待办…</view>
+    </view>
+
+    <view class="state" wx:else>
+      <view class="state__emoji">🗓</view>
+      <view class="state__title">这一天还没有安排</view>
+      <view class="state__text">点击下方按钮，添加一条新日程。</view>
+    </view>
+  </block>
+
+  <view
+    class="schedule-hint"
+    wx:if="{{(viewMode === 'list' && (groups.length > 0 || expiredItems.length > 0 || completedItems.length > 0)) || (viewMode === 'calendar' && items.length > 0)}}"
+  >
+    点击日程前的空心圆即可标记完成；颜色代表紧急程度。
+  </view>
+
+  <view
+    class="legend"
+    wx:if="{{(viewMode === 'list' && (groups.length > 0 || expiredItems.length > 0 || completedItems.length > 0)) || (viewMode === 'calendar' && items.length > 0)}}"
+  >
+    <view class="legend__item" wx:for="{{weekLegend}}" wx:key="tone">
+      <view class="dot dot--{{item.tone}}"></view>
+      <text>{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="button-row">
+    <button class="btn btn--primary button-row__btn" hover-class="btn--pressed" bindtap="onAddSchedule">
+      + 添加新日程
+    </button>
+    <button
+      class="btn btn--secondary button-row__btn"
+      hover-class="btn--pressed"
+      loading="{{importing}}"
+      disabled="{{importing}}"
+      bindtap="onImportCalendar"
+    >
+      {{calendarButtonLabel}}
+    </button>
+  </view>
+  <view class="import-hint">{{calendarHint}}</view>
+  <view
+    class="feed-link"
+    hover-class="btn-link--pressed"
+    bindtap="onSubscribeCalendar"
+  >
+    {{calendarFeedLabel}}
+  </view>
+  <view class="feed-link" hover-class="btn-link--pressed" bindtap="onOpenCaldav">
+    系统日历自动同步（CalDAV）›
+  </view>
+  <view class="utility-row">
+    <view class="utility-link" hover-class="btn-link--pressed" bindtap="onReminderSettings">
+      {{leadLabel}}{{dayBeforeOn ? ' · 重要日程前一天提醒' : ''}}
+    </view>
+    <text class="utility-dot">·</text>
+    <view class="utility-link" hover-class="btn-link--pressed" bindtap="onCalendarRefreshHelp">
+      日历没更新？
+    </view>
+  </view>
+  <view
+    class="reminder-link"
+    wx:if="{{isIos}}"
+    hover-class="btn-link--pressed"
+    bindtap="onCopyReminderList"
+  >
+    复制清单到 iPhone「提醒事项」›
+  </view>
+</view>

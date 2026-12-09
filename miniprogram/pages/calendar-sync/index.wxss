@@ -1,0 +1,136 @@
+.sync-page {
+  min-height: 100vh;
+  padding-bottom: calc(60rpx + env(safe-area-inset-bottom));
+}
+
+.sync-nav {
+  padding-bottom: 18rpx;
+}
+
+.sync-intro {
+  padding: 30rpx 32rpx;
+  margin-bottom: 8rpx;
+}
+
+.sync-intro__title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: var(--cove-text);
+}
+
+.sync-intro__text {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: var(--cove-text-secondary);
+}
+
+.sync-intro__meta {
+  margin-top: 14rpx;
+  font-size: 23rpx;
+  color: var(--cove-muted);
+}
+
+.sync-account {
+  padding: 6rpx 30rpx;
+}
+
+.sync-row {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 22rpx 0;
+}
+
+.sync-row + .sync-row {
+  border-top: 1rpx solid var(--cove-divider);
+}
+
+.sync-row__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.sync-row__label {
+  font-size: 23rpx;
+  color: var(--cove-text-secondary);
+}
+
+.sync-row__value {
+  margin-top: 6rpx;
+  font-size: 27rpx;
+  line-height: 1.55;
+  color: var(--cove-text);
+  word-break: break-all;
+}
+
+.sync-row__value--password {
+  font-family: monospace;
+  letter-spacing: 1rpx;
+}
+
+.sync-copy {
+  flex-shrink: 0;
+  padding: 10rpx 24rpx;
+  border-radius: 999rpx;
+  background: rgba(23, 89, 74, 0.08);
+  color: var(--cove-primary);
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.sync-copy--pressed {
+  opacity: 0.6;
+}
+
+.sync-actions {
+  display: flex;
+  gap: 20rpx;
+  margin: 24rpx 8rpx 0;
+}
+
+.sync-actions__btn {
+  flex: 1;
+}
+
+.sync-reset {
+  margin: 20rpx auto 8rpx;
+  text-align: center;
+  font-size: 25rpx;
+  color: var(--cove-text-secondary);
+}
+
+.sync-guide {
+  padding: 8rpx 30rpx;
+}
+
+.sync-guide__block {
+  padding: 22rpx 0;
+}
+
+.sync-guide__block + .sync-guide__block {
+  border-top: 1rpx solid var(--cove-divider);
+}
+
+.sync-guide__title {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: var(--cove-text);
+}
+
+.sync-guide__text {
+  margin-top: 8rpx;
+  font-size: 25rpx;
+  line-height: 1.7;
+  color: var(--cove-text-secondary);
+}
+
+.sync-warning {
+  margin: 22rpx 8rpx 0;
+  padding: 18rpx 24rpx;
+  border-radius: 20rpx;
+  background: rgba(201, 52, 0, 0.08);
+  color: #a33a00;
+  font-size: 24rpx;
+  line-height: 1.65;
+}

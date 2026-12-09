@@ -1,0 +1,107 @@
+<view class="page emails-page" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="emails-nav">
+    <view class="emails-nav__back" hover-class="emails-nav__back--pressed" bindtap="onBack">
+      <view class="emails-nav__chevron"></view>
+    </view>
+    <view class="emails-nav__title">全部邮件</view>
+  </view>
+
+  <view class="search-hero">
+    <view class="search-hero__icon"></view>
+    <input
+      class="search-hero__input"
+      value="{{keyword}}"
+      placeholder="搜索发件人、标题、摘要或 AI 结论，空格分隔多个词"
+      placeholder-class="placeholder"
+      confirm-type="search"
+      bindinput="onKeywordInput"
+    />
+  </view>
+
+  <view class="filter-block">
+    <view class="filter-row">
+      <text class="filter-row__label">时间</text>
+      <view class="filter-chips">
+        <view
+          class="filter-chip {{timeRange === item.key ? 'filter-chip--active' : ''}}"
+          wx:for="{{timeOptions}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          hover-class="filter-chip--pressed"
+          bindtap="onTimeTap"
+        >{{item.label}}</view>
+      </view>
+    </view>
+    <view class="filter-row">
+      <text class="filter-row__label">状态</text>
+      <view class="filter-chips">
+        <view
+          class="filter-chip {{statusFilter === item.key ? 'filter-chip--active' : ''}}"
+          wx:for="{{statusOptions}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          hover-class="filter-chip--pressed"
+          bindtap="onStatusTap"
+        >{{item.label}}</view>
+      </view>
+    </view>
+    <view class="filter-row">
+      <text class="filter-row__label">排序</text>
+      <view class="filter-chips">
+        <view
+          class="filter-chip {{sort === item.key ? 'filter-chip--active' : ''}}"
+          wx:for="{{sortOptions}}"
+          wx:key="key"
+          data-key="{{item.key}}"
+          hover-class="filter-chip--pressed"
+          bindtap="onSortTap"
+        >{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="result-head">
+    <text class="result-head__count">找到 {{resultCount}} 封</text>
+    <text class="result-head__total">共 {{total}} 封</text>
+  </view>
+
+  <view class="card emails-card" wx:if="{{!loading && !error && emails.length > 0}}">
+    <view
+      class="email-item rise"
+      wx:for="{{emails}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      hover-class="email-item--pressed"
+      bindtap="onEmailTap"
+    >
+      <view class="email-item__top">
+        <text class="email-item__sender">{{item.sender}}</text>
+        <text class="email-item__tag" wx:if="{{item.status === 'pending'}}">待处理</text>
+        <text class="email-item__tag email-item__tag--archived" wx:elif="{{item.archived}}">已归档</text>
+        <text class="email-item__tag email-item__tag--done" wx:elif="{{item.completed}}">已完成</text>
+        <text class="email-item__tag email-item__tag--ni" wx:elif="{{item.notInterested}}">不感兴趣</text>
+        <text class="email-item__time">{{item.timeLabel}}</text>
+      </view>
+      <view class="email-item__subject">{{item.subject}}</view>
+      <view class="email-item__summary" wx:if="{{item.analysisSummary || item.snippet}}">
+        {{item.analysisSummary || item.snippet}}
+      </view>
+      <view class="email-item__meta">{{item.mailbox}}</view>
+    </view>
+  </view>
+
+  <view class="load-more" wx:if="{{!loading && hasMore}}" hover-class="load-more--pressed" bindtap="onLoadMore">加载更多</view>
+
+  <view class="state" wx:if="{{loading}}">
+    <view class="state__title">正在加载邮件</view>
+    <view class="state__text">稍等一下…</view>
+  </view>
+  <view class="state" wx:elif="{{error}}">
+    <view class="state__title">邮件加载失败</view>
+    <view class="state__text">{{error}}</view>
+  </view>
+  <view class="state" wx:elif="{{emails.length === 0}}">
+    <view class="state__title">没有找到匹配的邮件</view>
+    <view class="state__text">换个关键词，或放宽时间与状态筛选。</view>
+  </view>
+</view>

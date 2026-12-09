@@ -1,0 +1,229 @@
+<view class="page profile-page" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="profile-nav">
+    <view class="profile-nav__back" hover-class="profile-nav__back--pressed" bindtap="onBack">
+      <view class="profile-nav__chevron"></view>
+    </view>
+    <view class="profile-nav__title">我的画像</view>
+  </view>
+
+  <view class="state" wx:if="{{loading && !loaded}}">
+    <view class="state__emoji">✦</view>
+    <view class="state__title">正在整理你的画像</view>
+    <view class="state__text">从对话和行为里提取你最近关心的事…</view>
+  </view>
+
+  <view class="state" wx:elif="{{error}}">
+    <view class="state__emoji">!</view>
+    <view class="state__title">画像暂时没加载出来</view>
+    <view class="state__text">{{error}}</view>
+    <view class="profile-retry" hover-class="profile-retry--pressed" bindtap="load">重试</view>
+  </view>
+
+  <block wx:else>
+    <view class="profile-hero rise">
+      <view class="profile-hero__glow"></view>
+      <view class="profile-hero__eyebrow">AI 学到的你</view>
+      <view class="profile-hero__roles" wx:if="{{roles.length > 0}}">
+        <text class="profile-role" wx:for="{{roles}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="profile-hero__title" wx:else>还不了解你</view>
+      <view class="profile-hero__meta">已记录 {{factsCount}} 条 · 更新于 {{updatedLabel}}</view>
+      <view class="profile-progress">
+        <view class="profile-progress__bar">
+          <view class="profile-progress__fill" style="width: {{completionPercent}}%"></view>
+        </view>
+        <text class="profile-progress__value">{{completionPercent}}%</text>
+      </view>
+    </view>
+
+    <view class="profile-empty rise" wx:if="{{empty}}">
+      <view class="profile-empty__emoji">✦</view>
+      <view class="profile-empty__title">画像还是空的</view>
+      <view class="profile-empty__text">
+        和助手聊几句，它会记住你的角色、性格与 MBTI、喜欢和讨厌、最近在忙什么、想做的事。
+      </view>
+      <view class="profile-empty__btn" hover-class="profile-empty__btn--pressed" bindtap="onOpenChat">
+        和助手聊聊
+      </view>
+    </view>
+
+    <block wx:else>
+      <view class="profile-section rise" wx:if="{{mbti || personality.length > 0}}">
+        <view class="profile-section__head">
+          <text class="profile-section__title">性格底色</text>
+          <text class="profile-section__count">{{personality.length}} 个关键词</text>
+        </view>
+        <view class="persona-card">
+          <view class="persona-card__mbti" wx:if="{{mbti}}">
+            <text class="persona-card__mbti-code">{{mbti}}</text>
+            <text class="persona-card__mbti-label">MBTI</text>
+          </view>
+          <view class="persona-card__traits">
+            <view class="persona-chip" wx:for="{{personality}}" wx:key="*this">{{item}}</view>
+            <view class="persona-card__empty" wx:if="{{personality.length === 0}}">再聊聊你的性格，这里会更立体</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="profile-section rise" wx:if="{{hypotheses.length > 0}}">
+        <view class="profile-section__head">
+          <text class="profile-section__title">我猜的（待确认）</text>
+          <text class="profile-section__count">{{hypotheses.length}}</text>
+        </view>
+        <view class="hypothesis-card" wx:for="{{hypotheses}}" wx:key="id">
+          <view class="hypothesis-card__text">{{item.text}}</view>
+          <view class="hypothesis-card__actions">
+            <view
+              class="hypothesis-btn hypothesis-btn--ghost"
+              hover-class="hypothesis-btn--pressed"
+              data-id="{{item.id}}"
+              data-verdict="reject"
+              bindtap="onResolveHypothesis"
+            >不太对</view>
+            <view
+              class="hypothesis-btn hypothesis-btn--primary"
+              hover-class="hypothesis-btn--pressed"
+              data-id="{{item.id}}"
+              data-verdict="confirm"
+              bindtap="onResolveHypothesis"
+            >差不多</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="profile-section rise" wx:if="{{busyWith.length > 0}}">
+        <view class="profile-section__head">
+          <text class="profile-section__title">最近在忙</text>
+          <text class="profile-section__count">{{busyWith.length}} 件</text>
+        </view>
+        <view class="focus-card">
+          <view class="focus-item" wx:for="{{busyWith}}" wx:key="*this">
+            <view class="focus-item__dot"></view>
+            <text class="focus-item__text">{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="profile-section rise" wx:if="{{states.length > 0}}">
+        <view class="profile-section__head">
+          <text class="profile-section__title">当前状态</text>
+          <text class="profile-section__count">{{states.length}}</text>
+        </view>
+        <view class="state-list">
+          <view class="state-item" wx:for="{{states}}" wx:key="text">
+            <view class="state-item__dot"></view>
+            <view class="state-item__body">
+              <view class="state-item__label">{{item.text}}</view>
+              <view class="state-item__bar">
+                <view class="state-item__fill" style="width: {{item.strength * 10}}%"></view>
+              </view>
+            </view>
+            <text class="state-item__strength">{{item.strength}}/10</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="profile-section rise" wx:if="{{wants.length > 0}}">
+        <view class="profile-section__head">
+          <text class="profile-section__title">想做的事</text>
+          <text class="profile-section__count">{{wants.length}}</text>
+        </view>
+        <view class="chip-row">
+          <view class="chip chip--want" wx:for="{{wants}}" wx:key="*this">
+            <text class="chip__text">{{item}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="profile-section rise" wx:if="{{likes.length > 0}}">
+        <view class="profile-section__head">
+          <text class="profile-section__title">喜欢</text>
+          <text class="profile-section__count">{{likes.length}}</text>
+        </view>
+        <view class="chip-row">
+          <view class="chip chip--like" wx:for="{{likes}}" wx:key="text">
+            <text class="chip__text">{{item.text}}</text>
+            <view class="chip__meter">
+              <view class="chip__meter-fill" style="width: {{item.strength * 10}}%"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="profile-section rise" wx:if="{{dislikes.length > 0}}">
+        <view class="profile-section__head">
+          <text class="profile-section__title">不喜欢 / 讨厌</text>
+          <text class="profile-section__count">{{dislikes.length}}</text>
+        </view>
+        <view class="chip-row">
+          <view class="chip chip--dislike" wx:for="{{dislikes}}" wx:key="text">
+            <text class="chip__text">{{item.text}}</text>
+            <view class="chip__meter">
+              <view class="chip__meter-fill" style="width: {{item.strength * 10}}%"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="profile-section rise" wx:if="{{goals.length > 0}}">
+        <view class="profile-section__head">
+          <text class="profile-section__title">目标</text>
+          <text class="profile-section__count">{{goals.length}}</text>
+        </view>
+        <view class="chip-row">
+          <view class="chip chip--goal" wx:for="{{goals}}" wx:key="text">
+            <text class="chip__text">{{item.text}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="profile-section rise" wx:if="{{topics.length > 0}}">
+        <view class="profile-section__head">
+          <text class="profile-section__title">关注主题</text>
+          <text class="profile-section__count">影响邮件排序</text>
+        </view>
+        <view class="topic-list">
+          <view class="topic-row" wx:for="{{topics}}" wx:key="code">
+            <view class="topic-row__head">
+              <text class="topic-row__name">{{item.name}}</text>
+              <text class="topic-row__weight">{{item.weight}}/10</text>
+            </view>
+            <view class="topic-row__bar">
+              <view class="topic-row__fill" style="width: {{item.percent}}%"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="profile-section rise" wx:if="{{extraFacts.length > 0}}">
+        <view class="profile-section__head">
+          <text class="profile-section__title">AI 还记下了这些</text>
+          <text class="profile-section__count">{{extraFacts.length}}</text>
+        </view>
+        <view class="fact-list">
+          <view class="fact-item" wx:for="{{extraFacts}}" wx:key="text">
+            <view class="fact-item__dot fact-item__dot--{{item.category}}"></view>
+            <text class="fact-item__text">{{item.text}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="profile-section rise" wx:if="{{basics.length > 0}}">
+        <view class="profile-section__head">
+          <text class="profile-section__title">基本信息</text>
+        </view>
+        <view class="info-card">
+          <view class="info-row" wx:for="{{basics}}" wx:key="label">
+            <text class="info-row__label">{{item.label}}</text>
+            <text class="info-row__value">{{item.value}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="profile-tip">画像会随着对话慢慢更新。哪条不准，去助手说一声就能改。</view>
+      <view class="profile-chat-btn" hover-class="profile-chat-btn--pressed" bindtap="onOpenChat">
+        和助手聊聊
+      </view>
+    </block>
+  </block>
+</view>

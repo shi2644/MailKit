@@ -1,0 +1,47 @@
+.bind-page {
+  padding-left: 32rpx;
+  padding-right: 32rpx;
+  padding-top: 24rpx;
+}
+
+.bind-card {
+  margin-top: 32rpx;
+  padding: 40rpx 36rpx;
+  border-radius: 32rpx;
+  background: #ffffff;
+  box-shadow: var(--cove-shadow-soft);
+}
+
+.bind-title {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.bind-desc {
+  margin-top: 18rpx;
+  color: var(--cove-text-secondary);
+  font-size: 26rpx;
+  line-height: 1.65;
+}
+
+.bind-input {
+  letter-spacing: 12rpx;
+  font-size: 38rpx;
+  font-weight: 600;
+}
+
+.bind-hint {
+  margin-top: 14rpx;
+  color: var(--cove-muted);
+  font-size: 23rpx;
+}
+
+.bind-error {
+  margin-top: 24rpx;
+  color: var(--cove-red);
+  font-size: 25rpx;
+}
+
+.bind-submit {
+  margin-top: 40rpx;
+}

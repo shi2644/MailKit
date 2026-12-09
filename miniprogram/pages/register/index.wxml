@@ -1,0 +1,72 @@
+<view class="page auth" style="padding-top: {{statusBarHeight + 44}}px">
+  <view class="nav-row">
+    <view class="nav-back" hover-class="nav-back--pressed" bindtap="onBack">
+      <view class="nav-back__chevron"></view>
+    </view>
+    <view class="nav-row__label">邮箱验证码注册</view>
+  </view>
+
+  <view class="auth__head rise">
+    <view class="auth__title">创建账号</view>
+    <view class="auth__desc">使用邮箱验证码注册，下一步绑定收件箱后即可开始。</view>
+  </view>
+
+  <view class="field rise" style="animation-delay: 60ms">
+    <text class="field__label">邮箱地址</text>
+    <view class="field__box {{focusField === 'email' ? 'field__box--focus' : ''}}">
+      <input
+        class="field__input"
+        value="{{email}}"
+        placeholder="name@example.com"
+        placeholder-class="placeholder"
+        data-field="email"
+        bindinput="onEmailInput"
+        bindfocus="onFieldFocus"
+        bindblur="onFieldBlur"
+      />
+    </view>
+  </view>
+
+  <view class="field rise" style="animation-delay: 120ms">
+    <text class="field__label">邮箱验证码</text>
+    <view class="field__box {{focusField === 'code' ? 'field__box--focus' : ''}}">
+      <input
+        class="field__input"
+        type="number"
+        maxlength="6"
+        value="{{code}}"
+        placeholder="6 位验证码"
+        placeholder-class="placeholder"
+        data-field="code"
+        bindinput="onCodeInput"
+        bindfocus="onFieldFocus"
+        bindblur="onFieldBlur"
+        bindconfirm="onSubmit"
+        confirm-type="done"
+      />
+      <view
+        class="code-btn {{canSendCode ? '' : 'code-btn--disabled'}}"
+        hover-class="btn-link--pressed"
+        bindtap="onSendCode"
+      >
+        {{codeButtonText}}
+      </view>
+    </view>
+    <view class="auth__hint">未注册的邮箱将自动创建账号；已有账号请切换到登录。</view>
+  </view>
+
+  <view class="auth__error" wx:if="{{error}}">{{error}}</view>
+
+  <view class="auth__footer rise" style="animation-delay: 240ms">
+    <button
+      class="btn btn--primary"
+      hover-class="btn--pressed"
+      disabled="{{submitting}}"
+      loading="{{submitting}}"
+      bindtap="onSubmit"
+    >
+      注册
+    </button>
+    <view class="auth__legal">继续即表示同意《服务条款》与《隐私政策》，我们不会读取无关邮件内容。</view>
+  </view>
+</view>

@@ -1,0 +1,134 @@
+<view
+  class="page page--tab"
+  style="padding-top: {{statusBarHeight + 44}}px"
+>
+  <view class="screen-head">
+    <view class="screen-title">收件箱</view>
+  </view>
+
+  <!-- 账号指示（多邮箱时展示，S17） -->
+  <view class="account-row" wx:if="{{accountDots.length > 1}}">
+    <view class="account-dots" bindtap="onAccountTap">
+      <view
+        class="account-dot {{item.active ? 'account-dot--active' : ''}}"
+        wx:for="{{accountDots}}"
+        wx:key="index"
+      ></view>
+    </view>
+    <view class="account-row__tail">
+      <view class="account-row__label" bindtap="onAccountTap">当前 · {{accountLabel}}</view>
+      <view class="account-row__add" hover-class="account-row__add--pressed" bindtap="onBindMailbox">+</view>
+    </view>
+  </view>
+
+  <!-- 今日概览（S06） -->
+  <view class="hero-card" wx:if="{{!loading && !error}}">
+    <view class="hero-card__content">
+      <view class="hero-card__summary">今日收到 {{todayCount}} 封邮件，自动归档 {{todayArchivedCount}} 封，{{todayPendingCount}} 封待处理</view>
+      <view class="hero-card__title">{{pendingCount}} 封邮件待处理</view>
+    </view>
+    <view class="hero-add" hover-class="hero-add--pressed" bindtap="onAddSchedule">+</view>
+  </view>
+
+  <!-- 扁平页签 -->
+  <view class="flat-tabs" wx:if="{{!loading && !error}}">
+    <view
+      class="flat-tab {{item.active ? 'flat-tab--active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      hover-class="flat-tab--pressed"
+      bindtap="onTabTap"
+    >
+      <text class="flat-tab__label">{{item.label}}</text>
+      <text class="flat-tab__count">{{item.count}}</text>
+    </view>
+    <view class="flat-tabs__all" hover-class="btn-link--pressed" bindtap="onOpenAllEmails">
+      全部邮件 ›
+    </view>
+  </view>
+
+  <!-- 骨架屏 -->
+  <view class="card list-card skeleton-card" wx:if="{{loading}}">
+    <view class="skeleton skeleton-row" wx:for="{{[0, 1, 2]}}" wx:key="*this"></view>
+  </view>
+
+  <view class="state" wx:elif="{{error}}">
+    <view class="state__text">{{error}}</view>
+  </view>
+
+  <view class="state" wx:elif="{{emails.length === 0}}">
+    <view class="state__emoji">🍃</view>
+    <view class="state__title" wx:if="{{tab === 'pending'}}">今天没有需要你亲自处理的邮件</view>
+    <view class="state__title" wx:elif="{{tab === 'archived'}}">还没有归档邮件</view>
+    <view class="state__title" wx:else>还没有已完成的邮件</view>
+    <view class="state__text" wx:if="{{tab === 'pending'}}">已过最后活动时间的待处理邮件会自动归档。</view>
+    <view class="state__text" wx:elif="{{tab === 'archived'}}">左滑可删除，右滑可移回待处理或标记完成。</view>
+    <view class="state__text" wx:else>在待处理里左滑邮件，就能把它放进这里。</view>
+  </view>
+
+  <!-- 邮件列表：左右滑动直接执行对应操作 -->
+  <view class="card list-card" wx:else>
+    <view
+      class="swipe-cell rise"
+      wx:for="{{emails}}"
+      wx:key="id"
+      style="animation-delay: {{(index > 8 ? 8 : index) * 40}}ms"
+    >
+      <view class="swipe-hint swipe-hint--left {{tab === 'archived' ? 'swipe-hint--danger' : ''}}" wx:if="{{item.offsetX < -8}}">
+        {{tab === 'pending' ? '完成' : tab === 'archived' ? '删除' : '待处理'}}
+      </view>
+      <view class="swipe-hint swipe-hint--right" wx:if="{{item.offsetX > 8}}">
+        {{tab === 'pending' ? '归档 / 待办' : tab === 'archived' ? '待处理 / 已完成' : '待处理'}}
+      </view>
+      <view
+        class="email-row {{item.completed ? 'email-row--completed' : ''}}"
+        style="transform: translateX({{item.offsetX}}px)"
+        data-id="{{item.id}}"
+        data-index="{{index}}"
+        hover-class="email-row--pressed"
+        bindtouchstart="onRowTouchStart"
+        bindtouchmove="onRowTouchMove"
+        bindtouchend="onRowTouchEnd"
+        bindlongpress="onRowLongPress"
+        bindtap="onEmailTap"
+      >
+        <view class="email-row__top">
+          <view class="dot {{item.hasAttachments ? 'dot--soon' : 'dot--muted'}}"></view>
+          <text class="email-row__sender">{{item.sender}}</text>
+          <text class="email-row__time">{{item.timeLabel}}</text>
+        </view>
+        <view class="email-row__tags" wx:if="{{tab === 'pending' || item.assessed || item.archiveReason}}">
+          <text class="email-row__badge email-row__badge--pending" wx:if="{{tab === 'pending' && !item.assessed}}">待研判</text>
+          <text class="email-row__badge email-row__badge--important" wx:if="{{item.assessed && item.isImportant}}">重要</text>
+          <text class="email-row__badge email-row__badge--urgent" wx:if="{{item.assessed && item.isUrgent}}">紧急</text>
+          <text class="email-row__badge email-row__badge--ai" wx:if="{{item.showAiRecommend}}">AI推荐</text>
+          <text class="email-row__badge email-row__badge--archive" wx:if="{{item.archiveReason === 'ai'}}">AI归档</text>
+          <text class="email-row__badge email-row__badge--manual" wx:if="{{item.archiveReason === 'auto'}}">自动归档</text>
+          <text class="email-row__badge email-row__badge--manual" wx:if="{{item.archiveReason === 'manual'}}">手动归档</text>
+          <text class="email-row__badge email-row__badge--ni" wx:if="{{item.notInterested}}">不感兴趣</text>
+          <text class="email-row__badge email-row__badge--expired" wx:if="{{item.expired}}">已过期</text>
+        </view>
+        <view class="email-row__summary" wx:if="{{item.analysisSummary || item.snippet}}">{{item.analysisSummary || item.snippet}}</view>
+        <view class="email-row__reason email-row__reason--ai" wx:if="{{item.showAiRecommend && item.aiRecommendReason}}">
+          {{item.aiRecommendReason}}
+        </view>
+        <view class="email-row__reason email-row__reason--archive" wx:if="{{item.archiveReason && item.archiveReasonText}}">
+          {{item.archiveReasonText}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="load-more" wx:if="{{!loading && !error && hasMore}}" hover-class="load-more--pressed" bindtap="onLoadMore">加载更多邮件</view>
+
+  <view class="inbox-bottom" wx:if="{{!loading && !error}}">
+    <text class="inbox-footnote">共 {{allCount}} 封邮件 · 下拉可刷新</text>
+    <text
+      class="inbox-all-link"
+      wx:if="{{tab === 'archived' || tab === 'completed'}}"
+      hover-class="btn-link--pressed"
+      bindtap="onOpenMore"
+    >查看更多{{tab === 'archived' ? '已归档' : '已完成'}} ›</text>
+  </view>
+</view>

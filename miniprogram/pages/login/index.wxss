@@ -1,0 +1,85 @@
+.auth {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-bottom: calc(60rpx + env(safe-area-inset-bottom));
+}
+
+.auth__head {
+  margin: 26rpx 0 56rpx;
+}
+
+.auth__title {
+  font-size: 68rpx;
+  font-weight: 700;
+}
+
+.auth__desc {
+  margin-top: 14rpx;
+  color: var(--cove-text-secondary);
+  font-size: 29rpx;
+}
+
+.wechat-btn {
+  width: 100%;
+  margin-bottom: 36rpx;
+}
+
+.auth__divider {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  margin-bottom: 40rpx;
+  color: var(--cove-muted);
+  font-size: 24rpx;
+}
+
+.auth__divider-line {
+  flex: 1;
+  height: 1rpx;
+  background: rgba(15, 23, 42, 0.1);
+}
+
+.code-btn {
+  color: var(--cove-primary);
+  font-size: 28rpx;
+  font-weight: 600;
+  padding-left: 24rpx;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.code-btn--disabled {
+  color: #b6bac0;
+}
+
+.auth__hint {
+  margin-top: 16rpx;
+  color: var(--cove-text-secondary);
+  font-size: 24rpx;
+}
+
+.auth__error {
+  color: var(--cove-red);
+  font-size: 26rpx;
+  margin: -8rpx 0 24rpx;
+}
+
+.auth__loading {
+  color: var(--cove-text-secondary);
+  font-size: 24rpx;
+  margin: -8rpx 0 24rpx;
+}
+
+.auth__footer {
+  margin-top: auto;
+  padding-top: 80rpx;
+}
+
+.auth__legal {
+  margin-top: 36rpx;
+  text-align: center;
+  color: var(--cove-muted);
+  font-size: 22rpx;
+  line-height: 1.6;
+}

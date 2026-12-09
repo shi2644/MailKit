@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "完成时间线",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

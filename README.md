@@ -2,6 +2,8 @@
 
 AI 邮件守门人：读完每一封邮件，只把真正需要你处理的事推到面前，其余安静归档，并把重要事项自动写进日程与提醒。
 
+> **公开代码版**：已移除真实邮件数据、内网地址、部署记录与个人信息；示例数据为合成 / 演示数据。
+
 > 命名说明：产品对外名称统一为 **MailKit**。容器名、数据库名、Redis key、
 > 部署路径 `/opt/cove` 等沿用 `cove` 作为基础设施标识，避免影响线上数据与部署。
 
@@ -14,8 +16,16 @@ AI 邮件守门人：读完每一封邮件，只把真正需要你处理的事�
 - **已实现**：中心 QQ 邮箱 IMAP IDLE 实时监听 + 定时补拉 → 原始邮件写入 Redis 队列
 - **已实现**：单封邮件处理流水线 `worker/app/pipeline/`：外层发件人/学号别名归属、完整邮件（含附件）入库、未绑定黑名单与留档
 - **已实现**：Outlook 自动配置转发（Microsoft OAuth 设备码 + Graph 规则），待配置 Azure 应用 Client ID
-- **待实现**：AI 研判、真实邮件列表接口
-- **文档版本**：v1.3（2026-11-17）
+- **已实现**：AI 研判 worker（DeepSeek + Prompt / few-shot + JSON schema 修复 + 缓存 + 推理留痕）
+- **已实现**：Agent 编排（LLM 只路由 / 抽取，7 类白名单 handler）与 8 类 Agent 回归评测
+- **待实现**：真实邮件列表接口与端到端全量上线；小程序端邮件 / 日程 / 画像仍为演示数据
+- **文档版本**：v1.4（2026-12-09）
+
+## 界面预览
+
+| 欢迎 | 收件箱 |
+|---|---|
+| ![欢迎](docs/assets/showcase/v1/page_01.png) | ![收件箱](docs/assets/showcase/v1/page_06.png) |
 
 ## 工程结构
 
@@ -30,7 +40,7 @@ AI 邮件守门人：读完每一封邮件，只把真正需要你处理的事�
 │   ├── contracts/          # 状态枚举、队列主题
 │   └── queue/              # Redis Streams 队列
 ├── miniprogram/            # 小程序（微信原生）：15 个页面，见 miniprogram/README.md
-├── docs/                   # 产品、数据、运维文档
+├── docs/                   # 产品、数据与设计文档
 ├── scripts/                # 部署脚本
 └── docker-compose.yml      # api / back / postgres / redis / worker-ingest
 ```
